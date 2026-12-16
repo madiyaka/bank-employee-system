@@ -1,0 +1,18 @@
+Connected to MongoDB.
+
+--- CRUD demo on MongoDB ---
+Employees before: 6
+CREATE  -> #7   Madiyar Seilkhan       Teller             Operations        PTR-01     350,000.00 KZT  2026-12-16  active
+READ    -> #7   Madiyar Seilkhan       Teller             Operations        PTR-01     350,000.00 KZT  2026-12-16  active
+UPDATE  -> raise 10%: #7   Madiyar Seilkhan       Teller             Operations        PTR-01     385,000.00 KZT  2026-12-16  active
+UPDATE  -> transfer:  #7   Madiyar Seilkhan       Teller             Operations        AST-01     385,000.00 KZT  2026-12-16  active
+READ ALL:
+#1   Aidos Nurlanov         Branch Manager     Management        PTR-01     950,000.00 KZT  2019-03-11  active
+#2   Aruzhan Sadykova       Teller             Operations        PTR-01     320,000.00 KZT  2022-07-01  active
+#3   Timur Bekov            Loan Officer       Lending           PTR-02     540,000.00 KZT  2021-01-18  active
+#4   Dana Omarova           Risk Analyst       Risk              AST-01     680,000.00 KZT  2020-09-14  active
+#5   Ilya Petrov            IT Specialist      IT                AST-01     720,000.00 KZT  2023-02-06  active
+#6   Saule Akhmetova        Customer Advisor   Customer Service  PTR-02     380,000.00 KZT  2018-05-21  inactive
+#7   Madiyar Seilkhan       Teller             Operations        AST-01     385,000.00 KZT  2026-12-16  active
+Payroll: 3,595,000.00 KZT
+DELETE  -> #7 removed, employees now: 6

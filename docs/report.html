@@ -386,21 +386,49 @@ values are HTML-escaped before they are inserted.</p>
 <code>TEST_DB=postgres,mongo</code>. Passing the same tests on all storages shows that the service does not
 depend on the repository implementation.</p>
 <table class=""><thead><tr><th>Test</th><th>What it checks</th></tr></thead><tbody><tr><td>fullCrudCycle</td><td>hire → getById → listByDepartment → raiseSalary 10 % → transfer → fire; count returns to the start value</td></tr><tr><td>rulesAreCheckedBeforeSaving</td><td>duplicate e-mail, wrong branch code, negative salary and an 80 % raise are rejected</td></tr><tr><td>deactivatedEmployeeIsLeftOutOfPayroll</td><td>payroll grows by the new salary, then drops back after deactivate()</td></tr></tbody></table>
-<p>Result of <code>mvn test</code>: <b>Tests run: 9, Failures: 0, Errors: 0</b> (in-memory passed; the six
-database runs are skipped unless <code>TEST_DB</code> is set). Console demo
-(<code>mvn compile exec:java -Dexec.args="memory demo"</code>):</p>
-<pre><code>Connected to In-memory.
+<p>Result of <code>mvn test</code> with <code>TEST_DB=postgres,mongo</code> (local PostgreSQL 18 and
+MongoDB Atlas): <b>Tests run: 9, Failures: 0, Errors: 0, Skipped: 0</b>. The same console demo
+(<code>mvn compile exec:java -Dexec.args="&lt;db&gt; demo"</code>) gives identical results on both databases:</p>
+<p><b>PostgreSQL:</b></p>
+<pre><code>Connected to PostgreSQL.
 
---- CRUD demo on In-memory ---
-Employees before: 0
-CREATE  -&gt; #1   Madiyar Seilkhan       Teller             Operations        PTR-01     350,000.00 KZT  2026-12-16  active
-READ    -&gt; #1   Madiyar Seilkhan       Teller             Operations        PTR-01     350,000.00 KZT  2026-12-16  active
-UPDATE  -&gt; raise 10%: #1   Madiyar Seilkhan       Teller             Operations        PTR-01     385,000.00 KZT  2026-12-16  active
-UPDATE  -&gt; transfer:  #1   Madiyar Seilkhan       Teller             Operations        AST-01     385,000.00 KZT  2026-12-16  active
+--- CRUD demo on PostgreSQL ---
+Employees before: 6
+CREATE  -&gt; #10  Madiyar Seilkhan       Teller             Operations        PTR-01     350,000.00 KZT  2026-12-16  active
+READ    -&gt; #10  Madiyar Seilkhan       Teller             Operations        PTR-01     350,000.00 KZT  2026-12-16  active
+UPDATE  -&gt; raise 10%: #10  Madiyar Seilkhan       Teller             Operations        PTR-01     385,000.00 KZT  2026-12-16  active
+UPDATE  -&gt; transfer:  #10  Madiyar Seilkhan       Teller             Operations        AST-01     385,000.00 KZT  2026-12-16  active
 READ ALL:
-#1   Madiyar Seilkhan       Teller             Operations        AST-01     385,000.00 KZT  2026-12-16  active
-Payroll: 385,000.00 KZT
-DELETE  -&gt; #1 removed, employees now: 0</code></pre>
+#1   Aidos Nurlanov         Branch Manager     Management        PTR-01     950,000.00 KZT  2019-03-11  active
+#2   Aruzhan Sadykova       Teller             Operations        PTR-01     320,000.00 KZT  2022-07-01  active
+#3   Timur Bekov            Loan Officer       Lending           PTR-02     540,000.00 KZT  2021-01-18  active
+#4   Dana Omarova           Risk Analyst       Risk              AST-01     680,000.00 KZT  2020-09-14  active
+#5   Ilya Petrov            IT Specialist      IT                AST-01     720,000.00 KZT  2023-02-06  active
+#6   Saule Akhmetova        Customer Advisor   Customer Service  PTR-02     380,000.00 KZT  2018-05-21  inactive
+#10  Madiyar Seilkhan       Teller             Operations        AST-01     385,000.00 KZT  2026-12-16  active
+Payroll: 3,595,000.00 KZT
+DELETE  -&gt; #10 removed, employees now: 6</code></pre>
+<p><b>MongoDB (Atlas):</b></p>
+<pre><code>Connected to MongoDB.
+
+--- CRUD demo on MongoDB ---
+Employees before: 6
+CREATE  -&gt; #7   Madiyar Seilkhan       Teller             Operations        PTR-01     350,000.00 KZT  2026-12-16  active
+READ    -&gt; #7   Madiyar Seilkhan       Teller             Operations        PTR-01     350,000.00 KZT  2026-12-16  active
+UPDATE  -&gt; raise 10%: #7   Madiyar Seilkhan       Teller             Operations        PTR-01     385,000.00 KZT  2026-12-16  active
+UPDATE  -&gt; transfer:  #7   Madiyar Seilkhan       Teller             Operations        AST-01     385,000.00 KZT  2026-12-16  active
+READ ALL:
+#1   Aidos Nurlanov         Branch Manager     Management        PTR-01     950,000.00 KZT  2019-03-11  active
+#2   Aruzhan Sadykova       Teller             Operations        PTR-01     320,000.00 KZT  2022-07-01  active
+#3   Timur Bekov            Loan Officer       Lending           PTR-02     540,000.00 KZT  2021-01-18  active
+#4   Dana Omarova           Risk Analyst       Risk              AST-01     680,000.00 KZT  2020-09-14  active
+#5   Ilya Petrov            IT Specialist      IT                AST-01     720,000.00 KZT  2023-02-06  active
+#6   Saule Akhmetova        Customer Advisor   Customer Service  PTR-02     380,000.00 KZT  2018-05-21  inactive
+#7   Madiyar Seilkhan       Teller             Operations        AST-01     385,000.00 KZT  2026-12-16  active
+Payroll: 3,595,000.00 KZT
+DELETE  -&gt; #7 removed, employees now: 6</code></pre>
+<p>The web service was also checked on the real PostgreSQL database with curl: GET 200, POST 201,
+PATCH 200, PUT 200, duplicate e-mail 409, DELETE 204, then GET 404.</p>
 
 <h3>6.2 Web service (node:test)</h3>
 <p><code>npm test</code> starts the real Express app on a random port and calls it with <code>fetch</code>:</p>
@@ -542,13 +570,13 @@ const seed = [
 ];
 
 bank.employees.insertMany(seed.map((e, i) =&gt; ({
-  _id: NumberLong(i + 1),
+  _id: NumberLong(String(i + 1)),
   firstName: e[0], lastName: e[1], email: e[2], position: e[3],
   department: e[4], branchCode: e[5], salary: Double(e[6]), hireDate: e[7], active: e[8]
 })));
 
 // Sequence document used by the Java app to generate the next id
-bank.counters.insertOne({ _id: &quot;employees&quot;, seq: NumberLong(seed.length) });
+bank.counters.insertOne({ _id: &quot;employees&quot;, seq: NumberLong(String(seed.length)) });
 
 print(&quot;bankdb.employees ready: &quot; + bank.employees.countDocuments() + &quot; documents&quot;);
 </code></pre>

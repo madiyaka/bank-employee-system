@@ -319,10 +319,15 @@ values are HTML-escaped before they are inserted.</p>
 <code>TEST_DB=postgres,mongo</code>. Passing the same tests on all storages shows that the service does not
 depend on the repository implementation.</p>
 {table(["Test", "What it checks"], TEST_JAVA)}
-<p>Result of <code>mvn test</code>: <b>Tests run: 9, Failures: 0, Errors: 0</b> (in-memory passed; the six
-database runs are skipped unless <code>TEST_DB</code> is set). Console demo
-(<code>mvn compile exec:java -Dexec.args="memory demo"</code>):</p>
-<pre><code>{text_file("docs/java-demo-memory.txt")}</code></pre>
+<p>Result of <code>mvn test</code> with <code>TEST_DB=postgres,mongo</code> (local PostgreSQL 18 and
+MongoDB Atlas): <b>Tests run: 9, Failures: 0, Errors: 0, Skipped: 0</b>. The same console demo
+(<code>mvn compile exec:java -Dexec.args="&lt;db&gt; demo"</code>) gives identical results on both databases:</p>
+<p><b>PostgreSQL:</b></p>
+<pre><code>{text_file("docs/java-demo-postgres.txt")}</code></pre>
+<p><b>MongoDB (Atlas):</b></p>
+<pre><code>{text_file("docs/java-demo-mongo.txt")}</code></pre>
+<p>The web service was also checked on the real PostgreSQL database with curl: GET 200, POST 201,
+PATCH 200, PUT 200, duplicate e-mail 409, DELETE 204, then GET 404.</p>
 
 <h3>6.2 Web service (node:test)</h3>
 <p><code>npm test</code> starts the real Express app on a random port and calls it with <code>fetch</code>:</p>

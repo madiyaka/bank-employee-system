@@ -48,12 +48,12 @@ const seed = [
 ];
 
 bank.employees.insertMany(seed.map((e, i) => ({
-  _id: NumberLong(i + 1),
+  _id: NumberLong(String(i + 1)),
   firstName: e[0], lastName: e[1], email: e[2], position: e[3],
   department: e[4], branchCode: e[5], salary: Double(e[6]), hireDate: e[7], active: e[8]
 })));
 
 // Sequence document used by the Java app to generate the next id
-bank.counters.insertOne({ _id: "employees", seq: NumberLong(seed.length) });
+bank.counters.insertOne({ _id: "employees", seq: NumberLong(String(seed.length)) });
 
 print("bankdb.employees ready: " + bank.employees.countDocuments() + " documents");
