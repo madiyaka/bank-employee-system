@@ -10,7 +10,7 @@ import shutil
 import subprocess
 
 STUDENT_NAME = "Seilkhan Madiyar Kuanyshuly"
-STUDENT_ID = "________________"          # <-- write your student ID here
+STUDENT_ID = "10624227"
 GROUP = "ISU(US)-24-2-a"
 COURSE_NAME = "Information and Communication Technologies"
 TOPIC_NO = 19
