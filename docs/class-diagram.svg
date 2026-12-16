@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1026" width="1200" height="1026"
+     font-family="Consolas, 'Courier New', monospace" fill="#16212e">
+<title>UML class diagram — Employee in a Banking System</title>
+<defs>
+  <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" orient="auto">
+    <path d="M1 1 L11 6 L1 11 Z" fill="#fff" stroke="#44515f" stroke-width="1.2"/></marker>
+  <marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto">
+    <path d="M1 1 L11 6 L1 11" fill="none" stroke="#44515f" stroke-width="1.4"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<path d="M 605.0 240.0 L 605.0 172.0" fill="none" stroke="#44515f" stroke-width="1.4" marker-end="url(#tri)"/><text x="685" y="222" font-size="12" fill="#44515f" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">T = Employee, ID = Long</text>
+<path d="M 210.0 590.0 L 210.0 560.0 L 520.0 560.0 L 519.2 358.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M 605.0 590.0 L 605.0 358.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M 995.0 590.0 L 995.0 560.0 L 690.0 560.0 L 690.8 358.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M 390.0 171.9 L 415.0 171.9 L 415.0 281.3 L 440.0 281.3" fill="none" stroke="#44515f" stroke-width="1.4" marker-end="url(#open)"/><text x="428" y="275.3" font-size="12" fill="#44515f" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">1</text>
+<path d="M 770.0 275.4 L 810.0 275.4 L 810.0 203.8 L 850.0 203.8" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/><text x="810" y="290" font-size="12" fill="#44515f" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">«uses»</text>
+<path d="M 210.0 340.0 L 210.0 265.0" fill="none" stroke="#44515f" stroke-width="1.4" marker-end="url(#open)"/><text x="250" y="330" font-size="12" fill="#44515f" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">uses</text>
+<path d="M 390.0 472.8 L 405.0 472.8 L 405.0 820.0 L 330.0 820.0 L 330.0 840.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/><text x="405" y="800" font-size="12" fill="#44515f" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">«uses»</text>
+<path d="M 396.0 840.0 L 300.0 716.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<path d="M 564.0 840.0 L 560.6 750.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/><text x="558" y="815" font-size="12" fill="#44515f" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">«create»</text>
+<path d="M 732.0 840.0 L 925.0 699.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<path d="M 300.0 877.5 L 260.0 903.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<path d="M 780.0 877.5 L 810.0 876.8" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<rect x="440" y="20" width="330" height="152" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="440" y="20" width="330" height="42" fill="#e3f1ed" stroke="#16212e" stroke-width="1.4"/>
+<text x="605.0" y="37.0" text-anchor="middle" font-size="12" font-style="italic">«interface»</text>
+<text x="605.0" y="54.0" text-anchor="middle" font-size="14" font-weight="700" font-style="italic">Repository&lt;T, ID&gt;</text>
+<text x="448" y="79.0" font-size="12.5">+ save(entity: T): T</text>
+<text x="448" y="96.0" font-size="12.5">+ findById(id: ID): Optional&lt;T&gt;</text>
+<text x="448" y="113.0" font-size="12.5">+ findAll(): List&lt;T&gt;</text>
+<text x="448" y="130.0" font-size="12.5">+ update(entity: T): boolean</text>
+<text x="448" y="147.0" font-size="12.5">+ deleteById(id: ID): boolean</text>
+<text x="448" y="164.0" font-size="12.5">+ count(): long</text>
+<rect x="440" y="240" width="330" height="118" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="440" y="240" width="330" height="42" fill="#e3f1ed" stroke="#16212e" stroke-width="1.4"/>
+<text x="605.0" y="257.0" text-anchor="middle" font-size="12" font-style="italic">«interface»</text>
+<text x="605.0" y="274.0" text-anchor="middle" font-size="14" font-weight="700" font-style="italic">EmployeeRepository</text>
+<text x="448" y="299.0" font-size="12.5">+ findByDepartment(d: String): List&lt;Employee&gt;</text>
+<text x="448" y="316.0" font-size="12.5">+ findByEmail(e: String): Optional&lt;Employee&gt;</text>
+<text x="448" y="333.0" font-size="12.5">+ storageName(): String</text>
+<text x="448" y="350.0" font-size="12.5">+ close(): void</text>
+<rect x="850" y="20" width="320" height="245" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="850" y="20" width="320" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
+<text x="1010.0" y="37.0" text-anchor="middle" font-size="14" font-weight="700">Employee</text>
+<text x="858" y="62.0" font-size="12.5">- id: Long</text>
+<text x="858" y="79.0" font-size="12.5">- firstName: String</text>
+<text x="858" y="96.0" font-size="12.5">- lastName: String</text>
+<text x="858" y="113.0" font-size="12.5">- email: String</text>
+<text x="858" y="130.0" font-size="12.5">- position: String</text>
+<text x="858" y="147.0" font-size="12.5">- department: String</text>
+<text x="858" y="164.0" font-size="12.5">- branchCode: String</text>
+<text x="858" y="181.0" font-size="12.5">- salary: BigDecimal</text>
+<text x="858" y="198.0" font-size="12.5">- hireDate: LocalDate</text>
+<text x="858" y="215.0" font-size="12.5">- active: boolean</text>
+<line x1="850" y1="223" x2="1170" y2="223" stroke="#16212e" stroke-width="1.2"/>
+<text x="858" y="240.0" font-size="12.5">+ getFullName(): String</text>
+<text x="858" y="257.0" font-size="12.5">+ getters / setters, toString()</text>
+<rect x="30" y="20" width="360" height="245" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="30" y="20" width="360" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
+<text x="210.0" y="37.0" text-anchor="middle" font-size="14" font-weight="700">EmployeeService</text>
+<text x="38" y="62.0" font-size="12.5">- repository: EmployeeRepository</text>
+<line x1="30" y1="70" x2="390" y2="70" stroke="#16212e" stroke-width="1.2"/>
+<text x="38" y="87.0" font-size="12.5">+ EmployeeService(repo: EmployeeRepository)</text>
+<text x="38" y="104.0" font-size="12.5">+ hire(e: Employee): Employee</text>
+<text x="38" y="121.0" font-size="12.5">+ listAll(): List&lt;Employee&gt;</text>
+<text x="38" y="138.0" font-size="12.5">+ getById(id: long): Employee</text>
+<text x="38" y="155.0" font-size="12.5">+ listByDepartment(d: String): List&lt;Employee&gt;</text>
+<text x="38" y="172.0" font-size="12.5">+ updateEmployee(e: Employee): Employee</text>
+<text x="38" y="189.0" font-size="12.5">+ raiseSalary(id: long, pct: double): Employee</text>
+<text x="38" y="206.0" font-size="12.5">+ transfer(id: long, branch: String): Employee</text>
+<text x="38" y="223.0" font-size="12.5">+ deactivate(id: long): Employee</text>
+<text x="38" y="240.0" font-size="12.5">+ fire(id: long): void</text>
+<text x="38" y="257.0" font-size="12.5">+ monthlyPayroll(): BigDecimal</text>
+<rect x="30" y="340" width="360" height="177" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="30" y="340" width="360" height="42" fill="#f3eefb" stroke="#16212e" stroke-width="1.4"/>
+<text x="210.0" y="357.0" text-anchor="middle" font-size="12" font-style="italic">«client / console UI»</text>
+<text x="210.0" y="374.0" text-anchor="middle" font-size="14" font-weight="700">Main</text>
+<text x="38" y="399.0" font-size="12.5">- config: AppConfig</text>
+<text x="38" y="416.0" font-size="12.5">- repository: EmployeeRepository</text>
+<text x="38" y="433.0" font-size="12.5">- service: EmployeeService</text>
+<line x1="30" y1="441" x2="390" y2="441" stroke="#16212e" stroke-width="1.2"/>
+<text x="38" y="458.0" font-size="12.5">+ main(args: String[]): void</text>
+<text x="38" y="475.0" font-size="12.5">- connect(type: StorageType): void</text>
+<text x="38" y="492.0" font-size="12.5">- menu(): void</text>
+<text x="38" y="509.0" font-size="12.5">~ runDemo(s: EmployeeService): void</text>
+<rect x="30" y="590" width="360" height="126" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="30" y="590" width="360" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
+<text x="210.0" y="607.0" text-anchor="middle" font-size="14" font-weight="700">PostgresEmployeeRepository</text>
+<text x="38" y="632.0" font-size="12.5">- connection: java.sql.Connection</text>
+<line x1="30" y1="640" x2="390" y2="640" stroke="#16212e" stroke-width="1.2"/>
+<text x="38" y="657.0" font-size="12.5">+ PostgresEmployeeRepository(url, user, pwd)</text>
+<text x="38" y="674.0" font-size="12.5">+ save / findById / findAll / update</text>
+<text x="38" y="691.0" font-size="12.5">+ deleteById / count / findByDepartment</text>
+<text x="38" y="708.0" font-size="12.5">- mapRow(rs: ResultSet): Employee</text>
+<rect x="420" y="590" width="370" height="160" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="420" y="590" width="370" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
+<text x="605.0" y="607.0" text-anchor="middle" font-size="14" font-weight="700">MongoEmployeeRepository</text>
+<text x="428" y="632.0" font-size="12.5">- client: MongoClient</text>
+<text x="428" y="649.0" font-size="12.5">- employees: MongoCollection&lt;Document&gt;</text>
+<text x="428" y="666.0" font-size="12.5">- counters: MongoCollection&lt;Document&gt;</text>
+<line x1="420" y1="674" x2="790" y2="674" stroke="#16212e" stroke-width="1.2"/>
+<text x="428" y="691.0" font-size="12.5">+ MongoEmployeeRepository(uri, dbName)</text>
+<text x="428" y="708.0" font-size="12.5">+ save / findById / findAll / update ...</text>
+<text x="428" y="725.0" font-size="12.5">- nextId(): long   // $inc in counters</text>
+<text x="428" y="742.0" font-size="12.5">- toDocument(e) / toEmployee(d)</text>
+<rect x="820" y="590" width="350" height="109" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="820" y="590" width="350" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
+<text x="995.0" y="607.0" text-anchor="middle" font-size="14" font-weight="700">InMemoryEmployeeRepository</text>
+<text x="828" y="632.0" font-size="12.5">- store: Map&lt;Long, Employee&gt;</text>
+<text x="828" y="649.0" font-size="12.5">- sequence: AtomicLong</text>
+<line x1="820" y1="657" x2="1170" y2="657" stroke="#16212e" stroke-width="1.2"/>
+<text x="828" y="674.0" font-size="12.5">+ save / findById / findAll / update ...</text>
+<text x="828" y="691.0" font-size="12.5">// tests and demo without a database</text>
+<rect x="300" y="840" width="480" height="75" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="300" y="840" width="480" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
+<text x="540.0" y="857.0" text-anchor="middle" font-size="14" font-weight="700">RepositoryFactory</text>
+<line x1="300" y1="890" x2="780" y2="890" stroke="#16212e" stroke-width="1.2"/>
+<text x="308" y="907.0" font-size="12.5">+ create(type: StorageType, cfg: AppConfig): EmployeeRepository</text>
+<rect x="30" y="840" width="230" height="126" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="30" y="840" width="230" height="42" fill="#fdf3e1" stroke="#16212e" stroke-width="1.4"/>
+<text x="145.0" y="857.0" text-anchor="middle" font-size="12" font-style="italic">«enumeration»</text>
+<text x="145.0" y="874.0" text-anchor="middle" font-size="14" font-weight="700">StorageType</text>
+<text x="38" y="899.0" font-size="12.5">POSTGRES</text>
+<text x="38" y="916.0" font-size="12.5">MONGO</text>
+<text x="38" y="933.0" font-size="12.5">MEMORY</text>
+<line x1="30" y1="941" x2="260" y2="941" stroke="#16212e" stroke-width="1.2"/>
+<text x="38" y="958.0" font-size="12.5">+ parse(v: String): StorageType</text>
+<rect x="810" y="840" width="360" height="92" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="810" y="840" width="360" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
+<text x="990.0" y="857.0" text-anchor="middle" font-size="14" font-weight="700">AppConfig</text>
+<text x="818" y="882.0" font-size="12.5">- props: Properties</text>
+<line x1="810" y1="890" x2="1170" y2="890" stroke="#16212e" stroke-width="1.2"/>
+<text x="818" y="907.0" font-size="12.5">+ load(): AppConfig</text>
+<text x="818" y="924.0" font-size="12.5">+ get(key: String): String  // env wins</text>
+<text x="600.0" y="1006" text-anchor="middle" font-size="13" fill="#44515f">EmployeeService and Main depend only on the EmployeeRepository interface; RepositoryFactory is the single place that creates a concrete repository.</text>
+</svg>

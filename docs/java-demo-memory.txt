@@ -1,0 +1,12 @@
+Connected to In-memory.
+
+--- CRUD demo on In-memory ---
+Employees before: 0
+CREATE  -> #1   Madiyar Seilkhan       Teller             Operations        PTR-01     350,000.00 KZT  2026-12-16  active
+READ    -> #1   Madiyar Seilkhan       Teller             Operations        PTR-01     350,000.00 KZT  2026-12-16  active
+UPDATE  -> raise 10%: #1   Madiyar Seilkhan       Teller             Operations        PTR-01     385,000.00 KZT  2026-12-16  active
+UPDATE  -> transfer:  #1   Madiyar Seilkhan       Teller             Operations        AST-01     385,000.00 KZT  2026-12-16  active
+READ ALL:
+#1   Madiyar Seilkhan       Teller             Operations        AST-01     385,000.00 KZT  2026-12-16  active
+Payroll: 385,000.00 KZT
+DELETE  -> #1 removed, employees now: 0

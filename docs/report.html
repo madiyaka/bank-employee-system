@@ -1,0 +1,2833 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Employee in a Banking System — Seilkhan Madiyar Kuanyshuly</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 18mm 18mm; }
+body { font-family: 'Times New Roman', serif; font-size: 12.5pt; line-height: 1.45; color: #111; }
+h1 { font-size: 20pt; margin: 0 0 8pt; }
+h2 { font-size: 15pt; margin: 18pt 0 8pt; border-bottom: 1.5px solid #0f5c4d; padding-bottom: 3pt; break-after: avoid; }
+h3 { font-size: 13pt; margin: 12pt 0 6pt; break-after: avoid; }
+p { margin: 0 0 7pt; text-align: justify; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 10.5pt; break-inside: auto; }
+th, td { border: 1px solid #888; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #e3f1ed; }
+tr { break-inside: avoid; }
+code, pre { font-family: Consolas, 'Courier New', monospace; }
+p code, li code, td code { font-size: 10.5pt; background: #f2f4f6; padding: 0 2pt; }
+pre { font-size: 8.3pt; line-height: 1.3; background: #f7f8fa; border: 1px solid #d8dde3; padding: 6pt; white-space: pre-wrap; word-break: break-word; }
+h3.file { font-size: 11pt; margin-top: 14pt; }
+figure { margin: 8pt 0 14pt; text-align: center; break-inside: avoid; }
+figure svg { width: 100%; height: auto; }
+figure img { max-width: 100%; border: 1px solid #ccc; }
+figcaption { font-size: 10.5pt; font-style: italic; margin-top: 4pt; }
+.page-break { break-before: page; }
+.cover { height: 255mm; display: flex; flex-direction: column; text-align: center; }
+.cover .uni { font-size: 14pt; font-weight: bold; }
+.cover .mid { margin-top: 55mm; }
+.cover .title { font-size: 24pt; font-weight: bold; margin: 10pt 0; }
+.cover .sub { font-size: 14pt; }
+.cover .info { margin-top: auto; margin-left: auto; text-align: left; width: 105mm; font-size: 12.5pt; }
+.cover .info td { border: none; padding: 2pt 4pt; font-size: 12.5pt; }
+.cover .info td:first-child { white-space: nowrap; }
+.cover .city { margin-top: 18mm; }
+.toc li { margin: 2pt 0; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; }
+ul, ol { margin: 0 0 8pt; padding-left: 20pt; }
+.small { font-size: 10.5pt; }
+</style></head><body>
+
+<section class="cover">
+  <div class="uni">NpLC «Manash Kozybayev North Kazakhstan University»</div>
+  <div class="mid">
+    <div class="sub">Creative exam project · Topic №19</div>
+    <div class="title">Employee in a Banking System</div>
+    <div class="sub">Java Repository Pattern with PostgreSQL and MongoDB,<br>
+    Node.js REST web service and web CRUD interface</div>
+    <p style="text-align:center;margin-top:14pt">Discipline: «Information and Communication Technologies»</p>
+  </div>
+  <table class="info">
+    <tr><td>Student:</td><td><b>Seilkhan Madiyar Kuanyshuly</b></td></tr>
+    <tr><td>Student ID:</td><td>________________</td></tr>
+    <tr><td>Group:</td><td>ISU(US)-24-2-a</td></tr>
+    <tr><td>Course:</td><td>Information and Communication Technologies</td></tr>
+    <tr><td>Chairman:</td><td>Celal Ceken</td></tr>
+    <tr><td>Submitted:</td><td>December 2026</td></tr>
+  </table>
+  <div class="city">Petropavl, 2026</div>
+</section>
+
+<section class="page-break">
+<h2>Contents</h2>
+<ol class="toc"><li>Objective</li><li>Requirement Analysis</li><li>UML Class Diagram</li><li>UML Deployment Diagram</li><li>Design and Implementation Notes</li><li>Testing and Results</li><li>How to Run</li><li>Conclusion</li><li>Source Code (Appendix A)</li></ol>
+
+<h2>1. Objective</h2>
+<p>The project models one object of a banking information system: the <b>employee</b>. A bank keeps
+a register of its staff — who works in which branch and department, in what position, for what salary,
+and whether the person is still active. The register is used by HR, by branch managers and for payroll.</p>
+<p>The goals of the work are:</p>
+<ol>
+  <li>Build a Java application that performs CRUD operations on employees using object-oriented design
+  and the <b>Repository Pattern</b> with interfaces.</li>
+  <li>Store the same entity in two real database systems, <b>PostgreSQL</b> (table) and <b>MongoDB</b>
+  (collection), and switch between them without changing the business logic.</li>
+  <li>Build a <b>Node.js</b> REST web service for the entity over PostgreSQL and a simple web interface in
+  HTML, CSS and JavaScript that performs all CRUD operations and shows results dynamically.</li>
+  <li>Document the design with UML class and deployment diagrams and test both applications.</li>
+</ol>
+
+<h2>2. Requirement Analysis</h2>
+<h3>2.1 Actors and use cases</h3>
+<p><b>HR officer / branch manager</b> — views the list of employees, searches and filters it, hires a new
+employee, edits data, raises a salary, transfers an employee to another branch, deactivates or deletes a
+record, and checks the monthly payroll. <b>Developer / administrator</b> — chooses the database
+(PostgreSQL or MongoDB) in the configuration and runs the applications.</p>
+
+<h3>2.2 Functional requirements</h3>
+<table class=""><thead><tr><th>ID</th><th>Requirement</th></tr></thead><tbody><tr><td>FR-1</td><td>Store bank employees with an id and nine attributes (name, e-mail, position, department, branch, salary, hire date, status).</td></tr><tr><td>FR-2</td><td>Create, read (all / by id / by department), update and delete employees from a Java application.</td></tr><tr><td>FR-3</td><td>The Java application works with PostgreSQL and MongoDB; the database is chosen by configuration, not by changing the business logic.</td></tr><tr><td>FR-4</td><td>Business operations: hire, raise salary by a percentage, transfer to another branch, deactivate, fire, monthly payroll of active staff.</td></tr><tr><td>FR-5</td><td>A Node.js web service offers the REST endpoints GET/POST /items and GET/PUT/PATCH/DELETE /items/:id over PostgreSQL.</td></tr><tr><td>FR-6</td><td>A web page lets the user list, search, filter, sort, add, edit, activate/deactivate and delete employees and shows results without reloading.</td></tr></tbody></table>
+
+<h3>2.3 Non-functional requirements</h3>
+<table class=""><thead><tr><th>Quality</th><th>How it is met</th></tr></thead><tbody><tr><td>Correctness</td><td>Input is validated twice: in the service / API layer and by database constraints (UNIQUE, CHECK, $jsonSchema).</td></tr><tr><td>Security</td><td>All SQL uses parameters ($1, ?); sort columns come from a whitelist; HTML output is escaped; passwords live in .env / config.properties, not in Git.</td></tr><tr><td>Maintainability</td><td>Layers: model → repository → service → UI. Database code is only in repository classes.</td></tr><tr><td>Extensibility</td><td>A new storage needs one new class implementing EmployeeRepository and one line in RepositoryFactory.</td></tr><tr><td>Usability</td><td>One-page interface, inline form errors, confirmation before deletion, toast messages, works on narrow screens.</td></tr><tr><td>Testability</td><td>Automated tests: 3 Java tests × 3 storages, 11 HTTP API tests.</td></tr></tbody></table>
+
+<h3>2.4 Entity attributes</h3>
+<p>Each record has an <code>id</code> and nine further attributes (the task asks for at least three).
+The same structure is used in both databases; only the naming style differs (snake_case in SQL,
+camelCase in MongoDB and JSON).</p>
+<table class=""><thead><tr><th>Attribute</th><th>PostgreSQL column</th><th>MongoDB field</th><th>Java type</th><th>Rule</th></tr></thead><tbody><tr><td>id</td><td>id SERIAL PRIMARY KEY</td><td>_id (Int64, from counters)</td><td>Long</td><td>Unique identifier</td></tr><tr><td>firstName</td><td>first_name VARCHAR(50)</td><td>firstName</td><td>String</td><td>Required</td></tr><tr><td>lastName</td><td>last_name VARCHAR(50)</td><td>lastName</td><td>String</td><td>Required</td></tr><tr><td>email</td><td>email VARCHAR(100) UNIQUE</td><td>email (unique index)</td><td>String</td><td>Work e-mail, unique</td></tr><tr><td>position</td><td>position VARCHAR(50)</td><td>position</td><td>String</td><td>Teller, Loan Officer, ...</td></tr><tr><td>department</td><td>department VARCHAR(50)</td><td>department</td><td>String</td><td>Operations, Lending, Risk, ...</td></tr><tr><td>branchCode</td><td>branch_code VARCHAR(10)</td><td>branchCode</td><td>String</td><td>Format AAA-00, e.g. PTR-01</td></tr><tr><td>salary</td><td>salary NUMERIC(12,2) CHECK (≥ 0)</td><td>salary (Double)</td><td>BigDecimal</td><td>Monthly salary, KZT</td></tr><tr><td>hireDate</td><td>hire_date DATE</td><td>hireDate (yyyy-MM-dd)</td><td>LocalDate</td><td>Not in the future</td></tr><tr><td>active</td><td>active BOOLEAN</td><td>active (Boolean)</td><td>boolean</td><td>false = deactivated</td></tr></tbody></table>
+</section>
+
+<section class="page-break">
+<h2>3. UML Class Diagram</h2>
+<p>The diagram shows the Java application. <code>Repository&lt;T, ID&gt;</code> is a generic CRUD contract;
+<code>EmployeeRepository</code> extends it with employee-specific queries. Three classes implement the
+interface. <code>EmployeeService</code> holds a reference of the interface type only, so it calls the same
+methods whatever object is behind the reference — this is the polymorphism required by criterion 2.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1026" width="1200" height="1026"
+     font-family="Consolas, 'Courier New', monospace" fill="#16212e">
+<title>UML class diagram — Employee in a Banking System</title>
+<defs>
+  <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" orient="auto">
+    <path d="M1 1 L11 6 L1 11 Z" fill="#fff" stroke="#44515f" stroke-width="1.2"/></marker>
+  <marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto">
+    <path d="M1 1 L11 6 L1 11" fill="none" stroke="#44515f" stroke-width="1.4"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<path d="M 605.0 240.0 L 605.0 172.0" fill="none" stroke="#44515f" stroke-width="1.4" marker-end="url(#tri)"/><text x="685" y="222" font-size="12" fill="#44515f" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">T = Employee, ID = Long</text>
+<path d="M 210.0 590.0 L 210.0 560.0 L 520.0 560.0 L 519.2 358.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M 605.0 590.0 L 605.0 358.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M 995.0 590.0 L 995.0 560.0 L 690.0 560.0 L 690.8 358.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M 390.0 171.9 L 415.0 171.9 L 415.0 281.3 L 440.0 281.3" fill="none" stroke="#44515f" stroke-width="1.4" marker-end="url(#open)"/><text x="428" y="275.3" font-size="12" fill="#44515f" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">1</text>
+<path d="M 770.0 275.4 L 810.0 275.4 L 810.0 203.8 L 850.0 203.8" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/><text x="810" y="290" font-size="12" fill="#44515f" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">«uses»</text>
+<path d="M 210.0 340.0 L 210.0 265.0" fill="none" stroke="#44515f" stroke-width="1.4" marker-end="url(#open)"/><text x="250" y="330" font-size="12" fill="#44515f" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">uses</text>
+<path d="M 390.0 472.8 L 405.0 472.8 L 405.0 820.0 L 330.0 820.0 L 330.0 840.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/><text x="405" y="800" font-size="12" fill="#44515f" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">«uses»</text>
+<path d="M 396.0 840.0 L 300.0 716.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<path d="M 564.0 840.0 L 560.6 750.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/><text x="558" y="815" font-size="12" fill="#44515f" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">«create»</text>
+<path d="M 732.0 840.0 L 925.0 699.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<path d="M 300.0 877.5 L 260.0 903.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<path d="M 780.0 877.5 L 810.0 876.8" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<rect x="440" y="20" width="330" height="152" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="440" y="20" width="330" height="42" fill="#e3f1ed" stroke="#16212e" stroke-width="1.4"/>
+<text x="605.0" y="37.0" text-anchor="middle" font-size="12" font-style="italic">«interface»</text>
+<text x="605.0" y="54.0" text-anchor="middle" font-size="14" font-weight="700" font-style="italic">Repository&lt;T, ID&gt;</text>
+<text x="448" y="79.0" font-size="12.5">+ save(entity: T): T</text>
+<text x="448" y="96.0" font-size="12.5">+ findById(id: ID): Optional&lt;T&gt;</text>
+<text x="448" y="113.0" font-size="12.5">+ findAll(): List&lt;T&gt;</text>
+<text x="448" y="130.0" font-size="12.5">+ update(entity: T): boolean</text>
+<text x="448" y="147.0" font-size="12.5">+ deleteById(id: ID): boolean</text>
+<text x="448" y="164.0" font-size="12.5">+ count(): long</text>
+<rect x="440" y="240" width="330" height="118" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="440" y="240" width="330" height="42" fill="#e3f1ed" stroke="#16212e" stroke-width="1.4"/>
+<text x="605.0" y="257.0" text-anchor="middle" font-size="12" font-style="italic">«interface»</text>
+<text x="605.0" y="274.0" text-anchor="middle" font-size="14" font-weight="700" font-style="italic">EmployeeRepository</text>
+<text x="448" y="299.0" font-size="12.5">+ findByDepartment(d: String): List&lt;Employee&gt;</text>
+<text x="448" y="316.0" font-size="12.5">+ findByEmail(e: String): Optional&lt;Employee&gt;</text>
+<text x="448" y="333.0" font-size="12.5">+ storageName(): String</text>
+<text x="448" y="350.0" font-size="12.5">+ close(): void</text>
+<rect x="850" y="20" width="320" height="245" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="850" y="20" width="320" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
+<text x="1010.0" y="37.0" text-anchor="middle" font-size="14" font-weight="700">Employee</text>
+<text x="858" y="62.0" font-size="12.5">- id: Long</text>
+<text x="858" y="79.0" font-size="12.5">- firstName: String</text>
+<text x="858" y="96.0" font-size="12.5">- lastName: String</text>
+<text x="858" y="113.0" font-size="12.5">- email: String</text>
+<text x="858" y="130.0" font-size="12.5">- position: String</text>
+<text x="858" y="147.0" font-size="12.5">- department: String</text>
+<text x="858" y="164.0" font-size="12.5">- branchCode: String</text>
+<text x="858" y="181.0" font-size="12.5">- salary: BigDecimal</text>
+<text x="858" y="198.0" font-size="12.5">- hireDate: LocalDate</text>
+<text x="858" y="215.0" font-size="12.5">- active: boolean</text>
+<line x1="850" y1="223" x2="1170" y2="223" stroke="#16212e" stroke-width="1.2"/>
+<text x="858" y="240.0" font-size="12.5">+ getFullName(): String</text>
+<text x="858" y="257.0" font-size="12.5">+ getters / setters, toString()</text>
+<rect x="30" y="20" width="360" height="245" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="30" y="20" width="360" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
+<text x="210.0" y="37.0" text-anchor="middle" font-size="14" font-weight="700">EmployeeService</text>
+<text x="38" y="62.0" font-size="12.5">- repository: EmployeeRepository</text>
+<line x1="30" y1="70" x2="390" y2="70" stroke="#16212e" stroke-width="1.2"/>
+<text x="38" y="87.0" font-size="12.5">+ EmployeeService(repo: EmployeeRepository)</text>
+<text x="38" y="104.0" font-size="12.5">+ hire(e: Employee): Employee</text>
+<text x="38" y="121.0" font-size="12.5">+ listAll(): List&lt;Employee&gt;</text>
+<text x="38" y="138.0" font-size="12.5">+ getById(id: long): Employee</text>
+<text x="38" y="155.0" font-size="12.5">+ listByDepartment(d: String): List&lt;Employee&gt;</text>
+<text x="38" y="172.0" font-size="12.5">+ updateEmployee(e: Employee): Employee</text>
+<text x="38" y="189.0" font-size="12.5">+ raiseSalary(id: long, pct: double): Employee</text>
+<text x="38" y="206.0" font-size="12.5">+ transfer(id: long, branch: String): Employee</text>
+<text x="38" y="223.0" font-size="12.5">+ deactivate(id: long): Employee</text>
+<text x="38" y="240.0" font-size="12.5">+ fire(id: long): void</text>
+<text x="38" y="257.0" font-size="12.5">+ monthlyPayroll(): BigDecimal</text>
+<rect x="30" y="340" width="360" height="177" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="30" y="340" width="360" height="42" fill="#f3eefb" stroke="#16212e" stroke-width="1.4"/>
+<text x="210.0" y="357.0" text-anchor="middle" font-size="12" font-style="italic">«client / console UI»</text>
+<text x="210.0" y="374.0" text-anchor="middle" font-size="14" font-weight="700">Main</text>
+<text x="38" y="399.0" font-size="12.5">- config: AppConfig</text>
+<text x="38" y="416.0" font-size="12.5">- repository: EmployeeRepository</text>
+<text x="38" y="433.0" font-size="12.5">- service: EmployeeService</text>
+<line x1="30" y1="441" x2="390" y2="441" stroke="#16212e" stroke-width="1.2"/>
+<text x="38" y="458.0" font-size="12.5">+ main(args: String[]): void</text>
+<text x="38" y="475.0" font-size="12.5">- connect(type: StorageType): void</text>
+<text x="38" y="492.0" font-size="12.5">- menu(): void</text>
+<text x="38" y="509.0" font-size="12.5">~ runDemo(s: EmployeeService): void</text>
+<rect x="30" y="590" width="360" height="126" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="30" y="590" width="360" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
+<text x="210.0" y="607.0" text-anchor="middle" font-size="14" font-weight="700">PostgresEmployeeRepository</text>
+<text x="38" y="632.0" font-size="12.5">- connection: java.sql.Connection</text>
+<line x1="30" y1="640" x2="390" y2="640" stroke="#16212e" stroke-width="1.2"/>
+<text x="38" y="657.0" font-size="12.5">+ PostgresEmployeeRepository(url, user, pwd)</text>
+<text x="38" y="674.0" font-size="12.5">+ save / findById / findAll / update</text>
+<text x="38" y="691.0" font-size="12.5">+ deleteById / count / findByDepartment</text>
+<text x="38" y="708.0" font-size="12.5">- mapRow(rs: ResultSet): Employee</text>
+<rect x="420" y="590" width="370" height="160" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="420" y="590" width="370" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
+<text x="605.0" y="607.0" text-anchor="middle" font-size="14" font-weight="700">MongoEmployeeRepository</text>
+<text x="428" y="632.0" font-size="12.5">- client: MongoClient</text>
+<text x="428" y="649.0" font-size="12.5">- employees: MongoCollection&lt;Document&gt;</text>
+<text x="428" y="666.0" font-size="12.5">- counters: MongoCollection&lt;Document&gt;</text>
+<line x1="420" y1="674" x2="790" y2="674" stroke="#16212e" stroke-width="1.2"/>
+<text x="428" y="691.0" font-size="12.5">+ MongoEmployeeRepository(uri, dbName)</text>
+<text x="428" y="708.0" font-size="12.5">+ save / findById / findAll / update ...</text>
+<text x="428" y="725.0" font-size="12.5">- nextId(): long   // $inc in counters</text>
+<text x="428" y="742.0" font-size="12.5">- toDocument(e) / toEmployee(d)</text>
+<rect x="820" y="590" width="350" height="109" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="820" y="590" width="350" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
+<text x="995.0" y="607.0" text-anchor="middle" font-size="14" font-weight="700">InMemoryEmployeeRepository</text>
+<text x="828" y="632.0" font-size="12.5">- store: Map&lt;Long, Employee&gt;</text>
+<text x="828" y="649.0" font-size="12.5">- sequence: AtomicLong</text>
+<line x1="820" y1="657" x2="1170" y2="657" stroke="#16212e" stroke-width="1.2"/>
+<text x="828" y="674.0" font-size="12.5">+ save / findById / findAll / update ...</text>
+<text x="828" y="691.0" font-size="12.5">// tests and demo without a database</text>
+<rect x="300" y="840" width="480" height="75" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="300" y="840" width="480" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
+<text x="540.0" y="857.0" text-anchor="middle" font-size="14" font-weight="700">RepositoryFactory</text>
+<line x1="300" y1="890" x2="780" y2="890" stroke="#16212e" stroke-width="1.2"/>
+<text x="308" y="907.0" font-size="12.5">+ create(type: StorageType, cfg: AppConfig): EmployeeRepository</text>
+<rect x="30" y="840" width="230" height="126" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="30" y="840" width="230" height="42" fill="#fdf3e1" stroke="#16212e" stroke-width="1.4"/>
+<text x="145.0" y="857.0" text-anchor="middle" font-size="12" font-style="italic">«enumeration»</text>
+<text x="145.0" y="874.0" text-anchor="middle" font-size="14" font-weight="700">StorageType</text>
+<text x="38" y="899.0" font-size="12.5">POSTGRES</text>
+<text x="38" y="916.0" font-size="12.5">MONGO</text>
+<text x="38" y="933.0" font-size="12.5">MEMORY</text>
+<line x1="30" y1="941" x2="260" y2="941" stroke="#16212e" stroke-width="1.2"/>
+<text x="38" y="958.0" font-size="12.5">+ parse(v: String): StorageType</text>
+<rect x="810" y="840" width="360" height="92" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="810" y="840" width="360" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
+<text x="990.0" y="857.0" text-anchor="middle" font-size="14" font-weight="700">AppConfig</text>
+<text x="818" y="882.0" font-size="12.5">- props: Properties</text>
+<line x1="810" y1="890" x2="1170" y2="890" stroke="#16212e" stroke-width="1.2"/>
+<text x="818" y="907.0" font-size="12.5">+ load(): AppConfig</text>
+<text x="818" y="924.0" font-size="12.5">+ get(key: String): String  // env wins</text>
+<text x="600.0" y="1006" text-anchor="middle" font-size="13" fill="#44515f">EmployeeService and Main depend only on the EmployeeRepository interface; RepositoryFactory is the single place that creates a concrete repository.</text>
+</svg><figcaption>Figure 1. UML class diagram of the Java application</figcaption></figure>
+</section>
+
+<section class="page-break">
+<h2>4. UML Deployment Diagram</h2>
+<p>For the defense everything runs on one laptop: the browser, the Node.js process, the JVM and the
+database servers. MongoDB may also be the course Atlas cluster; then the Java application connects over
+TLS to the cloud instead of localhost, and only the connection string changes.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1290 650" width="1290" height="650"
+     font-family="Consolas, 'Courier New', monospace" fill="#16212e">
+<title>UML deployment diagram — Employee in a Banking System</title>
+<rect width="100%" height="100%" fill="#fff"/>
+
+<path d="M30 60 l14 -14 h300 v230 l-14 14" fill="#dfe6ee" stroke="#16212e" stroke-width="1.4"/>
+<path d="M330 60 l14 -14" stroke="#16212e" stroke-width="1.4"/>
+<rect x="30" y="60" width="300" height="230" fill="#f6f8fb" stroke="#16212e" stroke-width="1.4"/>
+<text x="180.0" y="82" text-anchor="middle" font-size="12" font-style="italic">«device»</text>
+<text x="180.0" y="100" text-anchor="middle" font-size="15" font-weight="700">Client PC</text>
+<rect x="50" y="120" width="260" height="78" rx="3" fill="#fff" stroke="#16212e" stroke-width="1.2"/>
+<path d="M288 126 h10 l6 6 v14 h-16 z M298 126 v6 h6" fill="#fff" stroke="#16212e" stroke-width="1"/>
+<text x="60" y="137" font-size="11.5" font-style="italic">«execution environment»</text>
+<text x="60" y="155" font-size="13.5" font-weight="700">Web browser</text>
+<text x="60" y="174" font-size="12">index.html, style.css, app.js</text>
+<text x="60" y="191" font-size="12">fetch() → JSON</text>
+
+<path d="M400 60 l14 -14 h420 v530 l-14 14" fill="#dfe6ee" stroke="#16212e" stroke-width="1.4"/>
+<path d="M820 60 l14 -14" stroke="#16212e" stroke-width="1.4"/>
+<rect x="400" y="60" width="420" height="530" fill="#f6f8fb" stroke="#16212e" stroke-width="1.4"/>
+<text x="610.0" y="82" text-anchor="middle" font-size="12" font-style="italic">«device» Windows 11</text>
+<text x="610.0" y="100" text-anchor="middle" font-size="15" font-weight="700">Application server (laptop)</text>
+<rect x="420" y="120" width="380" height="129" rx="3" fill="#fff" stroke="#16212e" stroke-width="1.2"/>
+<path d="M778 126 h10 l6 6 v14 h-16 z M788 126 v6 h6" fill="#fff" stroke="#16212e" stroke-width="1"/>
+<text x="430" y="137" font-size="11.5" font-style="italic">«execution environment»</text>
+<text x="430" y="155" font-size="13.5" font-weight="700">Node.js 22 runtime</text>
+<text x="430" y="174" font-size="12">server.js → Express 5 app (port 3000)</text>
+<text x="430" y="191" font-size="12">routes/items.js   REST /items</text>
+<text x="430" y="208" font-size="12">repository/employeeRepository.js</text>
+<text x="430" y="225" font-size="12">pg Pool (node-postgres)</text>
+<text x="430" y="242" font-size="12">public/  static frontend files</text>
+<rect x="420" y="340" width="380" height="112" rx="3" fill="#fff" stroke="#16212e" stroke-width="1.2"/>
+<path d="M778 346 h10 l6 6 v14 h-16 z M788 346 v6 h6" fill="#fff" stroke="#16212e" stroke-width="1"/>
+<text x="430" y="357" font-size="11.5" font-style="italic">«execution environment»</text>
+<text x="430" y="375" font-size="13.5" font-weight="700">JVM (Java 17+)</text>
+<text x="430" y="394" font-size="12">bank-employee-repository.jar</text>
+<text x="430" y="411" font-size="12">Main → EmployeeService → EmployeeRepository</text>
+<text x="430" y="428" font-size="12">PostgreSQL JDBC driver 42.7</text>
+<text x="430" y="445" font-size="12">MongoDB Java sync driver 5.6</text>
+
+<path d="M970 60 l14 -14 h290 v230 l-14 14" fill="#dfe6ee" stroke="#16212e" stroke-width="1.4"/>
+<path d="M1260 60 l14 -14" stroke="#16212e" stroke-width="1.4"/>
+<rect x="970" y="60" width="290" height="230" fill="#f6f8fb" stroke="#16212e" stroke-width="1.4"/>
+<text x="1115.0" y="82" text-anchor="middle" font-size="12" font-style="italic">«database server» 16/18</text>
+<text x="1115.0" y="100" text-anchor="middle" font-size="15" font-weight="700">PostgreSQL server</text>
+<rect x="990" y="120" width="250" height="95" rx="3" fill="#fff" stroke="#16212e" stroke-width="1.2"/>
+<path d="M1218 126 h10 l6 6 v14 h-16 z M1228 126 v6 h6" fill="#fff" stroke="#16212e" stroke-width="1"/>
+<text x="1000" y="137" font-size="11.5" font-style="italic">«schema»</text>
+<text x="1000" y="155" font-size="13.5" font-weight="700">bankdb</text>
+<text x="1000" y="174" font-size="12">table: employees</text>
+<text x="1000" y="191" font-size="12">id SERIAL PK, 9 columns</text>
+<text x="1000" y="208" font-size="12">UNIQUE(email), CHECK(salary≥0)</text>
+
+<path d="M970 360 l14 -14 h290 v230 l-14 14" fill="#dfe6ee" stroke="#16212e" stroke-width="1.4"/>
+<path d="M1260 360 l14 -14" stroke="#16212e" stroke-width="1.4"/>
+<rect x="970" y="360" width="290" height="230" fill="#f6f8fb" stroke="#16212e" stroke-width="1.4"/>
+<text x="1115.0" y="382" text-anchor="middle" font-size="12" font-style="italic">«database server» local / Atlas</text>
+<text x="1115.0" y="400" text-anchor="middle" font-size="15" font-weight="700">MongoDB server</text>
+<rect x="990" y="420" width="250" height="95" rx="3" fill="#fff" stroke="#16212e" stroke-width="1.2"/>
+<path d="M1218 426 h10 l6 6 v14 h-16 z M1228 426 v6 h6" fill="#fff" stroke="#16212e" stroke-width="1"/>
+<text x="1000" y="437" font-size="11.5" font-style="italic">«database»</text>
+<text x="1000" y="455" font-size="13.5" font-weight="700">bankdb</text>
+<text x="1000" y="474" font-size="12">collection: employees</text>
+<text x="1000" y="491" font-size="12">collection: counters</text>
+<text x="1000" y="508" font-size="12">$jsonSchema validator</text>
+<path d="M 330 175 L 400 175" fill="none" stroke="#44515f" stroke-width="1.6"/><text x="372" y="166" text-anchor="middle" font-size="12.5" fill="#16212e" paint-order="stroke" stroke="#fff" stroke-width="5">HTTP</text><text x="372" y="182" text-anchor="middle" font-size="11.5" fill="#44515f" paint-order="stroke" stroke="#fff" stroke-width="5">:3000</text>
+<path d="M 800 160 L 970 160" fill="none" stroke="#44515f" stroke-width="1.6"/><text x="900" y="151" text-anchor="middle" font-size="12.5" fill="#16212e" paint-order="stroke" stroke="#fff" stroke-width="5">TCP/IP (pg)</text><text x="900" y="167" text-anchor="middle" font-size="11.5" fill="#44515f" paint-order="stroke" stroke="#fff" stroke-width="5">:5432</text>
+<path d="M 800 400 L 900 400 L 900 240 L 970 240" fill="none" stroke="#44515f" stroke-width="1.6"/><text x="900" y="320" text-anchor="middle" font-size="12.5" fill="#16212e" paint-order="stroke" stroke="#fff" stroke-width="5">JDBC</text><text x="900" y="336" text-anchor="middle" font-size="11.5" fill="#44515f" paint-order="stroke" stroke="#fff" stroke-width="5">:5432</text>
+<path d="M 800 430 L 900 430 L 900 470 L 970 470" fill="none" stroke="#44515f" stroke-width="1.6"/><text x="900" y="491" text-anchor="middle" font-size="12.5" fill="#16212e" paint-order="stroke" stroke="#fff" stroke-width="5">MongoDB wire</text><text x="900" y="507" text-anchor="middle" font-size="11.5" fill="#44515f" paint-order="stroke" stroke="#fff" stroke-width="5">:27017 / TLS</text>
+<text x="645.0" y="628" text-anchor="middle" font-size="13" fill="#44515f">The web service uses PostgreSQL only; the Java application can use PostgreSQL or MongoDB (chosen by db.type).</text>
+</svg><figcaption>Figure 2. UML deployment diagram</figcaption></figure>
+
+<h2>5. Design and Implementation Notes</h2>
+<h3>5.1 Layers of the Java application</h3>
+<ul>
+  <li><b>Model</b> — <code>Employee</code> is a plain Java object with private fields, getters/setters and a
+  copy constructor. It contains no database code.</li>
+  <li><b>Repository</b> — the interfaces <code>Repository&lt;T, ID&gt;</code> and <code>EmployeeRepository</code>
+  and their implementations. Driver exceptions (<code>SQLException</code>, <code>MongoException</code>) are
+  wrapped into one unchecked <code>RepositoryException</code>, so upper layers do not depend on drivers.</li>
+  <li><b>Service</b> — <code>EmployeeService</code> has the business rules: required fields, e-mail format and
+  uniqueness, branch code format <code>AAA-00</code>, non-negative salary, no future hire date, raise limited
+  to 0–50 %, payroll counts only active employees.</li>
+  <li><b>Client</b> — <code>Main</code>: console menu (11 operations) and a scripted demo.</li>
+</ul>
+
+<h3>5.2 How switching works</h3>
+<p><code>RepositoryFactory.create(StorageType, AppConfig)</code> is the only place where the concrete
+classes are named. The type comes from <code>db.type</code> in <code>config.properties</code>, the
+<code>DB_TYPE</code> environment variable, the first program argument, or menu item 11 at runtime:</p>
+<pre><code>EmployeeRepository repository = RepositoryFactory.create(type, config); // Postgres, Mongo or memory
+EmployeeService service = new EmployeeService(repository);              // the same class every time
+service.hire(employee);                                                 // polymorphic call</code></pre>
+<p>Adding a fourth storage (for example MySQL) means writing one class that implements
+<code>EmployeeRepository</code> and adding one <code>case</code> to the factory; <code>EmployeeService</code>
+and <code>Main</code> stay unchanged (open/closed principle).</p>
+
+<h3>5.3 PostgreSQL implementation</h3>
+<p><code>PostgresEmployeeRepository</code> uses JDBC with <code>PreparedStatement</code> for every query,
+<code>INSERT … RETURNING id</code> to get the generated key, and maps rows with one <code>mapRow</code> method.
+Money is <code>NUMERIC(12,2)</code> ↔ <code>BigDecimal</code>, so there are no rounding errors. The table has a
+<code>UNIQUE</code> e-mail, a <code>CHECK (salary &gt;= 0)</code> and indexes on department and branch.</p>
+
+<h3>5.4 MongoDB implementation</h3>
+<p><code>MongoEmployeeRepository</code> stores one document per employee. To keep numeric ids like in
+PostgreSQL, the next id comes from a <code>counters</code> document with an atomic
+<code>findOneAndUpdate({_id:"employees"}, {$inc:{seq:1}})</code>. Department and e-mail searches use a
+case-insensitive collation. The <code>mongo-init.js</code> script creates the collection with a
+<code>$jsonSchema</code> validator, a unique index on e-mail and six sample documents.</p>
+
+<h3>5.5 Node.js web service</h3>
+<p>The service uses Express 5 and <code>pg</code>. The code is split the same way as in Java:
+<code>routes/items.js</code> (HTTP), <code>validation.js</code> (rules), <code>repository/employeeRepository.js</code>
+(the only file with SQL). The app object is created by <code>createApp(repository)</code>, which lets the
+tests run the real app on an in-memory PostgreSQL (<code>pg-mem</code>) built from the same schema file.</p>
+<table class="small"><thead><tr><th>Method</th><th>Endpoint</th><th>Body</th><th>Status codes</th><th>Purpose</th></tr></thead><tbody><tr><td>GET</td><td>/items</td><td>—</td><td>200</td><td>List employees. Optional ?search=, ?department=, ?active=, ?sort=, ?order=</td></tr><tr><td>GET</td><td>/items/:id</td><td>—</td><td>200 / 400 / 404</td><td>One employee</td></tr><tr><td>POST</td><td>/items</td><td>employee JSON</td><td>201 / 400 / 409</td><td>Create (hire). Returns the new row and a Location header</td></tr><tr><td>PUT</td><td>/items/:id</td><td>all fields</td><td>200 / 400 / 404 / 409</td><td>Replace every field</td></tr><tr><td>PATCH</td><td>/items/:id</td><td>some fields</td><td>200 / 400 / 404 / 409</td><td>Change only the fields sent, e.g. {&quot;active&quot;: false}</td></tr><tr><td>DELETE</td><td>/items/:id</td><td>—</td><td>204 / 400 / 404</td><td>Delete</td></tr><tr><td>GET</td><td>/items/stats</td><td>—</td><td>200</td><td>Totals for the dashboard: employees, active, departments, payroll</td></tr></tbody></table>
+<p>Errors always come back as JSON: 400 with a list of validation problems, 404 for a missing id,
+409 for a duplicate e-mail (PostgreSQL error 23505), 500 only for unexpected failures. PATCH builds the
+<code>SET</code> list from the fields that were actually sent; sorting uses a whitelist of columns so the
+query text never contains user input.</p>
+
+<h3>5.6 Web interface</h3>
+<p>One page (<code>public/index.html</code>, <code>style.css</code>, <code>app.js</code>) with summary cards
+(employees, active, departments, monthly payroll), search, department and status filters, sortable
+columns, “find by id”, and a dialog form for create/edit. Clicking the status badge sends a PATCH; delete
+asks for confirmation. All changes use <code>fetch</code> and redraw the table without reloading the page;
+values are HTML-escaped before they are inserted.</p>
+<div class="shots">
+  <figure><img src="screenshots/ui-list.jpg"><figcaption>Figure 3. Employee list after POST (new row #7)</figcaption></figure>
+  <figure><img src="screenshots/ui-edit.jpg"><figcaption>Figure 4. Edit form (GET /items/3, then PUT)</figcaption></figure>
+  <figure><img src="screenshots/ui-validation.jpg"><figcaption>Figure 5. Validation message from the API (400)</figcaption></figure>
+  <figure><img src="screenshots/ui-search.jpg"><figcaption>Figure 6. Search “teller”</figcaption></figure>
+</div>
+</section>
+
+<section class="page-break">
+<h2>6. Testing and Results</h2>
+<h3>6.1 Java (JUnit 5)</h3>
+<p><code>EmployeeServiceTest</code> is a parameterized test: each test method runs once for every
+<code>StorageType</code>. The in-memory run always executes; PostgreSQL and MongoDB runs are switched on with
+<code>TEST_DB=postgres,mongo</code>. Passing the same tests on all storages shows that the service does not
+depend on the repository implementation.</p>
+<table class=""><thead><tr><th>Test</th><th>What it checks</th></tr></thead><tbody><tr><td>fullCrudCycle</td><td>hire → getById → listByDepartment → raiseSalary 10 % → transfer → fire; count returns to the start value</td></tr><tr><td>rulesAreCheckedBeforeSaving</td><td>duplicate e-mail, wrong branch code, negative salary and an 80 % raise are rejected</td></tr><tr><td>deactivatedEmployeeIsLeftOutOfPayroll</td><td>payroll grows by the new salary, then drops back after deactivate()</td></tr></tbody></table>
+<p>Result of <code>mvn test</code>: <b>Tests run: 9, Failures: 0, Errors: 0</b> (in-memory passed; the six
+database runs are skipped unless <code>TEST_DB</code> is set). Console demo
+(<code>mvn compile exec:java -Dexec.args="memory demo"</code>):</p>
+<pre><code>Connected to In-memory.
+
+--- CRUD demo on In-memory ---
+Employees before: 0
+CREATE  -&gt; #1   Madiyar Seilkhan       Teller             Operations        PTR-01     350,000.00 KZT  2026-12-16  active
+READ    -&gt; #1   Madiyar Seilkhan       Teller             Operations        PTR-01     350,000.00 KZT  2026-12-16  active
+UPDATE  -&gt; raise 10%: #1   Madiyar Seilkhan       Teller             Operations        PTR-01     385,000.00 KZT  2026-12-16  active
+UPDATE  -&gt; transfer:  #1   Madiyar Seilkhan       Teller             Operations        AST-01     385,000.00 KZT  2026-12-16  active
+READ ALL:
+#1   Madiyar Seilkhan       Teller             Operations        AST-01     385,000.00 KZT  2026-12-16  active
+Payroll: 385,000.00 KZT
+DELETE  -&gt; #1 removed, employees now: 0</code></pre>
+
+<h3>6.2 Web service (node:test)</h3>
+<p><code>npm test</code> starts the real Express app on a random port and calls it with <code>fetch</code>:</p>
+<pre><code># pass 11
+# fail 0
+ok 1 - GET /items returns the seeded employees ordered by id
+ok 2 - GET /items supports search, department, status and sort
+ok 3 - GET /items/:id returns one employee, 404 and 400 otherwise
+ok 4 - POST /items creates an employee (201) and normalises input
+ok 5 - POST /items rejects invalid data with 400 and a list of problems
+ok 6 - POST /items with a duplicate e-mail returns 409
+ok 7 - PUT /items/:id replaces all fields
+ok 8 - PATCH /items/:id changes only the sent fields
+ok 9 - GET /items/stats summarises active staff and payroll
+ok 10 - DELETE /items/:id removes the employee (204), then 404
+ok 11 - unknown routes return JSON 404 and the UI is served</code></pre>
+
+<h2>7. How to Run</h2>
+<pre><code># 1. Databases
+psql -U postgres -c "CREATE DATABASE bankdb;"
+psql -U postgres -d bankdb -f database/postgres-schema.sql
+mongosh "mongodb://localhost:27017" database/mongo-init.js
+
+# 2. Java application
+cd java-app
+copy config.example.properties config.properties   (set pg.password, mongo.uri)
+mvn compile exec:java -Dexec.args="postgres"        menu on PostgreSQL
+mvn compile exec:java -Dexec.args="mongo"           menu on MongoDB
+mvn compile exec:java -Dexec.args="mongo demo"      scripted CRUD demo
+
+# 3. Web application
+cd web-app
+npm install
+copy .env.example .env          (set PGPASSWORD)
+npm run db:init                 creates bankdb + table + sample data
+npm start                       http://localhost:3000</code></pre>
+
+<h2>8. Conclusion</h2>
+<p>The project delivers the three required parts for the “Employee in a Banking System” topic. The Java
+application keeps all database code behind the <code>EmployeeRepository</code> interface; PostgreSQL, MongoDB
+and an in-memory store are interchangeable through one factory and a configuration value, while the
+business rules in <code>EmployeeService</code> and the console client stay the same. Both databases hold the
+same ten-field employee record, and each enforces it with its own tools: SQL constraints in PostgreSQL,
+a JSON-Schema validator and a unique index in MongoDB.</p>
+<p>The Node.js service exposes the five required REST endpoints plus PATCH and a statistics endpoint, and
+the web page performs every CRUD operation without page reloads. Automated tests cover the full CRUD
+cycle, validation and error codes.</p>
+<p>The main lessons were: an interface plus a factory is enough to make storage replaceable; MongoDB
+needs extra work (a counter collection) to imitate SQL auto-increment ids; and validating both in code
+and in the database catches mistakes the other layer misses. Possible next steps are authentication
+with roles (HR vs. read-only), a link to a Branch entity, and pagination for large registers.</p>
+
+<h2>9. Source Code</h2>
+<p>Git repository: <b>https://github.com/madiyaka/bank-employee-system</b>. The full source code is also included below as Appendix A.</p>
+</section>
+
+<section class="page-break">
+<h2>Appendix A. Source Code</h2>
+<h3 class="file">A.1 &nbsp;database/postgres-schema.sql</h3><pre><code>-- =====================================================================
+--  Employee in a Banking System — PostgreSQL schema
+--  Author : Seilkhan Madiyar Kuanyshuly, ISU(US)-24-2-a
+--  Usage  : psql -U postgres -c &quot;CREATE DATABASE bankdb;&quot;
+--           psql -U postgres -d bankdb -f database/postgres-schema.sql
+-- =====================================================================
+
+DROP TABLE IF EXISTS employees;
+
+CREATE TABLE employees (
+    id           SERIAL         PRIMARY KEY,
+    first_name   VARCHAR(50)    NOT NULL,
+    last_name    VARCHAR(50)    NOT NULL,
+    email        VARCHAR(100)   NOT NULL UNIQUE,
+    position     VARCHAR(50)    NOT NULL,
+    department   VARCHAR(50)    NOT NULL,
+    branch_code  VARCHAR(10)    NOT NULL,
+    salary       NUMERIC(12, 2) NOT NULL CHECK (salary &gt;= 0),
+    hire_date    DATE           NOT NULL DEFAULT CURRENT_DATE,
+    active       BOOLEAN        NOT NULL DEFAULT TRUE
+);
+
+CREATE INDEX idx_employees_department ON employees (department);
+CREATE INDEX idx_employees_branch     ON employees (branch_code);
+
+INSERT INTO employees (first_name, last_name, email, position, department, branch_code, salary, hire_date, active) VALUES
+ (&#x27;Aidos&#x27;,   &#x27;Nurlanov&#x27;,   &#x27;a.nurlanov@nkbank.kz&#x27;,   &#x27;Branch Manager&#x27;,    &#x27;Management&#x27;,     &#x27;PTR-01&#x27;, 950000.00, &#x27;2019-03-11&#x27;, TRUE),
+ (&#x27;Aruzhan&#x27;, &#x27;Sadykova&#x27;,   &#x27;a.sadykova@nkbank.kz&#x27;,   &#x27;Teller&#x27;,            &#x27;Operations&#x27;,     &#x27;PTR-01&#x27;, 320000.00, &#x27;2022-07-01&#x27;, TRUE),
+ (&#x27;Timur&#x27;,   &#x27;Bekov&#x27;,      &#x27;t.bekov@nkbank.kz&#x27;,      &#x27;Loan Officer&#x27;,      &#x27;Lending&#x27;,        &#x27;PTR-02&#x27;, 540000.00, &#x27;2021-01-18&#x27;, TRUE),
+ (&#x27;Dana&#x27;,    &#x27;Omarova&#x27;,    &#x27;d.omarova@nkbank.kz&#x27;,    &#x27;Risk Analyst&#x27;,      &#x27;Risk&#x27;,           &#x27;AST-01&#x27;, 680000.00, &#x27;2020-09-14&#x27;, TRUE),
+ (&#x27;Ilya&#x27;,    &#x27;Petrov&#x27;,     &#x27;i.petrov@nkbank.kz&#x27;,     &#x27;IT Specialist&#x27;,     &#x27;IT&#x27;,             &#x27;AST-01&#x27;, 720000.00, &#x27;2023-02-06&#x27;, TRUE),
+ (&#x27;Saule&#x27;,   &#x27;Akhmetova&#x27;,  &#x27;s.akhmetova@nkbank.kz&#x27;,  &#x27;Customer Advisor&#x27;,  &#x27;Customer Service&#x27;,&#x27;PTR-02&#x27;, 380000.00, &#x27;2018-05-21&#x27;, FALSE);
+</code></pre>
+<h3 class="file">A.2 &nbsp;database/mongo-init.js</h3><pre><code>// =====================================================================
+//  Employee in a Banking System — MongoDB collection setup
+//  Author : Seilkhan Madiyar Kuanyshuly, ISU(US)-24-2-a
+//  Usage  : mongosh &quot;mongodb://localhost:27017&quot; database/mongo-init.js
+//           (or paste into mongosh connected to your Atlas cluster)
+// =====================================================================
+
+const dbName = &quot;bankdb&quot;;
+const bank = db.getSiblingDB(dbName);
+
+bank.employees.drop();
+bank.counters.drop();
+
+// Collection with a JSON-Schema validator: every document must have
+// a numeric _id and the same attributes as the PostgreSQL table.
+bank.createCollection(&quot;employees&quot;, {
+  validator: {
+    $jsonSchema: {
+      bsonType: &quot;object&quot;,
+      required: [&quot;_id&quot;, &quot;firstName&quot;, &quot;lastName&quot;, &quot;email&quot;, &quot;position&quot;,
+                 &quot;department&quot;, &quot;branchCode&quot;, &quot;salary&quot;, &quot;hireDate&quot;, &quot;active&quot;],
+      properties: {
+        _id:        { bsonType: [&quot;int&quot;, &quot;long&quot;], description: &quot;numeric employee id&quot; },
+        firstName:  { bsonType: &quot;string&quot; },
+        lastName:   { bsonType: &quot;string&quot; },
+        email:      { bsonType: &quot;string&quot;, pattern: &quot;^.+@.+\\..+$&quot; },
+        position:   { bsonType: &quot;string&quot; },
+        department: { bsonType: &quot;string&quot; },
+        branchCode: { bsonType: &quot;string&quot; },
+        salary:     { bsonType: [&quot;double&quot;, &quot;int&quot;, &quot;long&quot;, &quot;decimal&quot;], minimum: 0 },
+        hireDate:   { bsonType: &quot;string&quot;, description: &quot;ISO date yyyy-MM-dd&quot; },
+        active:     { bsonType: &quot;bool&quot; }
+      }
+    }
+  }
+});
+
+bank.employees.createIndex({ email: 1 }, { unique: true });
+bank.employees.createIndex({ department: 1 });
+
+const seed = [
+  [&quot;Aidos&quot;,   &quot;Nurlanov&quot;,  &quot;a.nurlanov@nkbank.kz&quot;,  &quot;Branch Manager&quot;,   &quot;Management&quot;,       &quot;PTR-01&quot;, 950000, &quot;2019-03-11&quot;, true],
+  [&quot;Aruzhan&quot;, &quot;Sadykova&quot;,  &quot;a.sadykova@nkbank.kz&quot;,  &quot;Teller&quot;,           &quot;Operations&quot;,       &quot;PTR-01&quot;, 320000, &quot;2022-07-01&quot;, true],
+  [&quot;Timur&quot;,   &quot;Bekov&quot;,     &quot;t.bekov@nkbank.kz&quot;,     &quot;Loan Officer&quot;,     &quot;Lending&quot;,          &quot;PTR-02&quot;, 540000, &quot;2021-01-18&quot;, true],
+  [&quot;Dana&quot;,    &quot;Omarova&quot;,   &quot;d.omarova@nkbank.kz&quot;,   &quot;Risk Analyst&quot;,     &quot;Risk&quot;,             &quot;AST-01&quot;, 680000, &quot;2020-09-14&quot;, true],
+  [&quot;Ilya&quot;,    &quot;Petrov&quot;,    &quot;i.petrov@nkbank.kz&quot;,    &quot;IT Specialist&quot;,    &quot;IT&quot;,               &quot;AST-01&quot;, 720000, &quot;2023-02-06&quot;, true],
+  [&quot;Saule&quot;,   &quot;Akhmetova&quot;, &quot;s.akhmetova@nkbank.kz&quot;, &quot;Customer Advisor&quot;, &quot;Customer Service&quot;, &quot;PTR-02&quot;, 380000, &quot;2018-05-21&quot;, false]
+];
+
+bank.employees.insertMany(seed.map((e, i) =&gt; ({
+  _id: NumberLong(i + 1),
+  firstName: e[0], lastName: e[1], email: e[2], position: e[3],
+  department: e[4], branchCode: e[5], salary: Double(e[6]), hireDate: e[7], active: e[8]
+})));
+
+// Sequence document used by the Java app to generate the next id
+bank.counters.insertOne({ _id: &quot;employees&quot;, seq: NumberLong(seed.length) });
+
+print(&quot;bankdb.employees ready: &quot; + bank.employees.countDocuments() + &quot; documents&quot;);
+</code></pre>
+<h3 class="file">A.3 &nbsp;java-app/pom.xml</h3><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot;
+         xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;
+         xsi:schemaLocation=&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;&gt;
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+
+    &lt;groupId&gt;kz.nku.bank&lt;/groupId&gt;
+    &lt;artifactId&gt;bank-employee-repository&lt;/artifactId&gt;
+    &lt;version&gt;1.0.0&lt;/version&gt;
+    &lt;name&gt;Employee in a Banking System (Repository Pattern)&lt;/name&gt;
+
+    &lt;properties&gt;
+        &lt;maven.compiler.release&gt;17&lt;/maven.compiler.release&gt;
+        &lt;project.build.sourceEncoding&gt;UTF-8&lt;/project.build.sourceEncoding&gt;
+    &lt;/properties&gt;
+
+    &lt;dependencies&gt;
+        &lt;!-- PostgreSQL JDBC driver --&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.postgresql&lt;/groupId&gt;
+            &lt;artifactId&gt;postgresql&lt;/artifactId&gt;
+            &lt;version&gt;42.7.8&lt;/version&gt;
+        &lt;/dependency&gt;
+        &lt;!-- MongoDB synchronous Java driver --&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.mongodb&lt;/groupId&gt;
+            &lt;artifactId&gt;mongodb-driver-sync&lt;/artifactId&gt;
+            &lt;version&gt;5.6.0&lt;/version&gt;
+        &lt;/dependency&gt;
+        &lt;!-- Logging backend used by the Mongo driver --&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.slf4j&lt;/groupId&gt;
+            &lt;artifactId&gt;slf4j-simple&lt;/artifactId&gt;
+            &lt;version&gt;2.0.9&lt;/version&gt;
+        &lt;/dependency&gt;
+        &lt;!-- Unit tests --&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+            &lt;artifactId&gt;junit-jupiter&lt;/artifactId&gt;
+            &lt;version&gt;5.10.2&lt;/version&gt;
+            &lt;scope&gt;test&lt;/scope&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
+
+    &lt;build&gt;
+        &lt;plugins&gt;
+            &lt;plugin&gt;
+                &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+                &lt;artifactId&gt;maven-surefire-plugin&lt;/artifactId&gt;
+                &lt;version&gt;3.2.5&lt;/version&gt;
+            &lt;/plugin&gt;
+            &lt;!-- mvn compile exec:java  -&gt; starts the console application --&gt;
+            &lt;plugin&gt;
+                &lt;groupId&gt;org.codehaus.mojo&lt;/groupId&gt;
+                &lt;artifactId&gt;exec-maven-plugin&lt;/artifactId&gt;
+                &lt;version&gt;3.5.0&lt;/version&gt;
+                &lt;configuration&gt;
+                    &lt;mainClass&gt;kz.nku.bank.Main&lt;/mainClass&gt;
+                &lt;/configuration&gt;
+            &lt;/plugin&gt;
+        &lt;/plugins&gt;
+    &lt;/build&gt;
+&lt;/project&gt;
+</code></pre>
+<h3 class="file">A.4 &nbsp;java-app/src/main/resources/app.properties</h3><pre><code># Default settings. Put your own values (passwords, Atlas URI) into
+# java-app/config.properties (git-ignored) or into environment variables
+# (PG_PASSWORD, MONGO_URI, DB_TYPE ...). See config.example.properties.
+
+# Which repository implementation to use: postgres | mongo | memory
+db.type=postgres
+
+pg.url=jdbc:postgresql://localhost:5432/bankdb
+pg.user=postgres
+pg.password=
+
+mongo.uri=mongodb://localhost:27017
+mongo.database=bankdb
+</code></pre>
+<h3 class="file">A.5 &nbsp;java-app/src/main/java/kz/nku/bank/model/Employee.java</h3><pre><code>package kz.nku.bank.model;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.Objects;
+
+/**
+ * Domain entity: an employee of a bank.
+ * &lt;p&gt;
+ * The class is a plain Java object (POJO) with no database code inside it,
+ * so the same object can be stored in PostgreSQL or MongoDB by different
+ * repository implementations (encapsulation + separation of concerns).
+ */
+public class Employee {
+
+    private Long id;               // null until the employee is saved
+    private String firstName;
+    private String lastName;
+    private String email;
+    private String position;       // e.g. Teller, Loan Officer, Branch Manager
+    private String department;     // e.g. Operations, Lending, Risk
+    private String branchCode;     // e.g. PTR-01
+    private BigDecimal salary;     // monthly salary, KZT
+    private LocalDate hireDate;
+    private boolean active = true;
+
+    public Employee() {
+    }
+
+    public Employee(Long id, String firstName, String lastName, String email, String position,
+                    String department, String branchCode, BigDecimal salary,
+                    LocalDate hireDate, boolean active) {
+        this.id = id;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.position = position;
+        this.department = department;
+        this.branchCode = branchCode;
+        this.salary = salary;
+        this.hireDate = hireDate;
+        this.active = active;
+    }
+
+    /** Copy constructor: repositories return copies so callers cannot change stored state by accident. */
+    public Employee(Employee other) {
+        this(other.id, other.firstName, other.lastName, other.email, other.position,
+                other.department, other.branchCode, other.salary, other.hireDate, other.active);
+    }
+
+    public String getFullName() {
+        return firstName + &quot; &quot; + lastName;
+    }
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getFirstName() { return firstName; }
+    public void setFirstName(String firstName) { this.firstName = firstName; }
+
+    public String getLastName() { return lastName; }
+    public void setLastName(String lastName) { this.lastName = lastName; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getPosition() { return position; }
+    public void setPosition(String position) { this.position = position; }
+
+    public String getDepartment() { return department; }
+    public void setDepartment(String department) { this.department = department; }
+
+    public String getBranchCode() { return branchCode; }
+    public void setBranchCode(String branchCode) { this.branchCode = branchCode; }
+
+    public BigDecimal getSalary() { return salary; }
+    public void setSalary(BigDecimal salary) { this.salary = salary; }
+
+    public LocalDate getHireDate() { return hireDate; }
+    public void setHireDate(LocalDate hireDate) { this.hireDate = hireDate; }
+
+    public boolean isActive() { return active; }
+    public void setActive(boolean active) { this.active = active; }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Employee e)) return false;
+        return id != null &amp;&amp; id.equals(e.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
+    }
+
+    @Override
+    public String toString() {
+        return String.format(java.util.Locale.US, &quot;#%-3s %-22s %-18s %-17s %-7s %,13.2f KZT  %s  %s&quot;,
+                id, getFullName(), position, department, branchCode,
+                salary, hireDate, active ? &quot;active&quot; : &quot;inactive&quot;);
+    }
+}
+</code></pre>
+<h3 class="file">A.6 &nbsp;java-app/src/main/java/kz/nku/bank/repository/Repository.java</h3><pre><code>package kz.nku.bank.repository;
+
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * Generic CRUD contract of the Repository Pattern.
+ *
+ * @param &lt;T&gt;  entity type
+ * @param &lt;ID&gt; type of the entity identifier
+ */
+public interface Repository&lt;T, ID&gt; {
+
+    /** CREATE: stores a new entity and returns it with the generated id. */
+    T save(T entity);
+
+    /** READ one: empty Optional when nothing has this id. */
+    Optional&lt;T&gt; findById(ID id);
+
+    /** READ all, ordered by id. */
+    List&lt;T&gt; findAll();
+
+    /** UPDATE: replaces the stored entity that has entity.getId(); false if it does not exist. */
+    boolean update(T entity);
+
+    /** DELETE: false if nothing had this id. */
+    boolean deleteById(ID id);
+
+    long count();
+}
+</code></pre>
+<h3 class="file">A.7 &nbsp;java-app/src/main/java/kz/nku/bank/repository/EmployeeRepository.java</h3><pre><code>package kz.nku.bank.repository;
+
+import kz.nku.bank.model.Employee;
+
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * Repository for {@link Employee}. The business logic ({@code EmployeeService})
+ * depends only on this interface, never on PostgreSQL or MongoDB classes.
+ */
+public interface EmployeeRepository extends Repository&lt;Employee, Long&gt;, AutoCloseable {
+
+    /** All employees of one department (case-insensitive). */
+    List&lt;Employee&gt; findByDepartment(String department);
+
+    Optional&lt;Employee&gt; findByEmail(String email);
+
+    /** Short name of the storage, shown in the console menu. */
+    String storageName();
+
+    /** Releases the database connection. */
+    @Override
+    void close();
+}
+</code></pre>
+<h3 class="file">A.8 &nbsp;java-app/src/main/java/kz/nku/bank/repository/PostgresEmployeeRepository.java</h3><pre><code>package kz.nku.bank.repository;
+
+import kz.nku.bank.model.Employee;
+
+import java.sql.Connection;
+import java.sql.Date;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * {@link EmployeeRepository} backed by a PostgreSQL table {@code employees} (JDBC).
+ * Every query uses a PreparedStatement, so user input never becomes part of the SQL text.
+ */
+public class PostgresEmployeeRepository implements EmployeeRepository {
+
+    private static final String COLUMNS =
+            &quot;id, first_name, last_name, email, position, department, branch_code, salary, hire_date, active&quot;;
+
+    private final Connection connection;
+
+    public PostgresEmployeeRepository(String url, String user, String password) {
+        try {
+            this.connection = DriverManager.getConnection(url, user, password);
+        } catch (SQLException e) {
+            throw new RepositoryException(&quot;Cannot connect to PostgreSQL at &quot; + url, e);
+        }
+    }
+
+    @Override
+    public Employee save(Employee e) {
+        String sql = &quot;INSERT INTO employees (first_name, last_name, email, position, department, &quot;
+                + &quot;branch_code, salary, hire_date, active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id&quot;;
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            bindFields(ps, e);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                Employee saved = new Employee(e);
+                saved.setId(rs.getLong(&quot;id&quot;));
+                return saved;
+            }
+        } catch (SQLException ex) {
+            throw new RepositoryException(&quot;Insert failed: &quot; + ex.getMessage(), ex);
+        }
+    }
+
+    @Override
+    public Optional&lt;Employee&gt; findById(Long id) {
+        List&lt;Employee&gt; list = query(&quot;SELECT &quot; + COLUMNS + &quot; FROM employees WHERE id = ?&quot;, id);
+        return list.stream().findFirst();
+    }
+
+    @Override
+    public List&lt;Employee&gt; findAll() {
+        return query(&quot;SELECT &quot; + COLUMNS + &quot; FROM employees ORDER BY id&quot;);
+    }
+
+    @Override
+    public List&lt;Employee&gt; findByDepartment(String department) {
+        return query(&quot;SELECT &quot; + COLUMNS + &quot; FROM employees WHERE LOWER(department) = LOWER(?) ORDER BY id&quot;,
+                department);
+    }
+
+    @Override
+    public Optional&lt;Employee&gt; findByEmail(String email) {
+        return query(&quot;SELECT &quot; + COLUMNS + &quot; FROM employees WHERE LOWER(email) = LOWER(?)&quot;, email)
+                .stream().findFirst();
+    }
+
+    @Override
+    public boolean update(Employee e) {
+        String sql = &quot;UPDATE employees SET first_name = ?, last_name = ?, email = ?, position = ?, &quot;
+                + &quot;department = ?, branch_code = ?, salary = ?, hire_date = ?, active = ? WHERE id = ?&quot;;
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            bindFields(ps, e);
+            ps.setLong(10, e.getId());
+            return ps.executeUpdate() == 1;
+        } catch (SQLException ex) {
+            throw new RepositoryException(&quot;Update failed: &quot; + ex.getMessage(), ex);
+        }
+    }
+
+    @Override
+    public boolean deleteById(Long id) {
+        try (PreparedStatement ps = connection.prepareStatement(&quot;DELETE FROM employees WHERE id = ?&quot;)) {
+            ps.setLong(1, id);
+            return ps.executeUpdate() == 1;
+        } catch (SQLException ex) {
+            throw new RepositoryException(&quot;Delete failed: &quot; + ex.getMessage(), ex);
+        }
+    }
+
+    @Override
+    public long count() {
+        try (Statement st = connection.createStatement();
+             ResultSet rs = st.executeQuery(&quot;SELECT COUNT(*) FROM employees&quot;)) {
+            rs.next();
+            return rs.getLong(1);
+        } catch (SQLException ex) {
+            throw new RepositoryException(&quot;Count failed: &quot; + ex.getMessage(), ex);
+        }
+    }
+
+    @Override
+    public String storageName() {
+        return &quot;PostgreSQL&quot;;
+    }
+
+    @Override
+    public void close() {
+        try {
+            connection.close();
+        } catch (SQLException ignored) {
+            // nothing useful can be done when closing fails
+        }
+    }
+
+    // ----------------------------------------------------------------- helpers
+
+    /** Binds the 9 non-id fields to parameters 1..9 (same order as in INSERT/UPDATE). */
+    private static void bindFields(PreparedStatement ps, Employee e) throws SQLException {
+        ps.setString(1, e.getFirstName());
+        ps.setString(2, e.getLastName());
+        ps.setString(3, e.getEmail());
+        ps.setString(4, e.getPosition());
+        ps.setString(5, e.getDepartment());
+        ps.setString(6, e.getBranchCode());
+        ps.setBigDecimal(7, e.getSalary());
+        ps.setDate(8, Date.valueOf(e.getHireDate()));
+        ps.setBoolean(9, e.isActive());
+    }
+
+    private List&lt;Employee&gt; query(String sql, Object... params) {
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            for (int i = 0; i &lt; params.length; i++) {
+                ps.setObject(i + 1, params[i]);
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                List&lt;Employee&gt; result = new ArrayList&lt;&gt;();
+                while (rs.next()) {
+                    result.add(mapRow(rs));
+                }
+                return result;
+            }
+        } catch (SQLException ex) {
+            throw new RepositoryException(&quot;Query failed: &quot; + ex.getMessage(), ex);
+        }
+    }
+
+    private static Employee mapRow(ResultSet rs) throws SQLException {
+        return new Employee(
+                rs.getLong(&quot;id&quot;),
+                rs.getString(&quot;first_name&quot;),
+                rs.getString(&quot;last_name&quot;),
+                rs.getString(&quot;email&quot;),
+                rs.getString(&quot;position&quot;),
+                rs.getString(&quot;department&quot;),
+                rs.getString(&quot;branch_code&quot;),
+                rs.getBigDecimal(&quot;salary&quot;),
+                rs.getDate(&quot;hire_date&quot;).toLocalDate(),
+                rs.getBoolean(&quot;active&quot;));
+    }
+}
+</code></pre>
+<h3 class="file">A.9 &nbsp;java-app/src/main/java/kz/nku/bank/repository/MongoEmployeeRepository.java</h3><pre><code>package kz.nku.bank.repository;
+
+import com.mongodb.ConnectionString;
+import com.mongodb.MongoClientSettings;
+import com.mongodb.MongoException;
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoClients;
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.MongoDatabase;
+import com.mongodb.client.model.Collation;
+import com.mongodb.client.model.CollationStrength;
+import com.mongodb.client.model.FindOneAndUpdateOptions;
+import com.mongodb.client.model.ReturnDocument;
+import com.mongodb.client.model.Sorts;
+import com.mongodb.client.model.Updates;
+import kz.nku.bank.model.Employee;
+import org.bson.Document;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.concurrent.TimeUnit;
+
+import static com.mongodb.client.model.Filters.eq;
+
+/**
+ * {@link EmployeeRepository} backed by the MongoDB collection {@code employees}.
+ * &lt;p&gt;
+ * The numeric id is kept in {@code _id}. New ids come from the {@code counters}
+ * collection with an atomic {@code $inc}, the usual MongoDB way to get
+ * auto-increment ids like PostgreSQL SERIAL.
+ */
+public class MongoEmployeeRepository implements EmployeeRepository {
+
+    /** Case-insensitive comparison for department / email look-ups. */
+    private static final Collation CASE_INSENSITIVE =
+            Collation.builder().locale(&quot;en&quot;).collationStrength(CollationStrength.SECONDARY).build();
+
+    private final MongoClient client;
+    private final MongoCollection&lt;Document&gt; employees;
+    private final MongoCollection&lt;Document&gt; counters;
+
+    public MongoEmployeeRepository(String uri, String databaseName) {
+        try {
+            MongoClientSettings settings = MongoClientSettings.builder()
+                    .applyConnectionString(new ConnectionString(uri))
+                    .applyToClusterSettings(b -&gt; b.serverSelectionTimeout(5, TimeUnit.SECONDS))
+                    .build();
+            this.client = MongoClients.create(settings);
+            MongoDatabase db = client.getDatabase(databaseName);
+            this.employees = db.getCollection(&quot;employees&quot;);
+            this.counters = db.getCollection(&quot;counters&quot;);
+            db.runCommand(new Document(&quot;ping&quot;, 1)); // fail fast if the server is unreachable
+        } catch (MongoException e) {
+            throw new RepositoryException(&quot;Cannot connect to MongoDB at &quot; + uri, e);
+        }
+    }
+
+    @Override
+    public Employee save(Employee e) {
+        try {
+            Employee saved = new Employee(e);
+            saved.setId(nextId());
+            employees.insertOne(toDocument(saved));
+            return saved;
+        } catch (MongoException ex) {
+            throw new RepositoryException(&quot;Insert failed: &quot; + ex.getMessage(), ex);
+        }
+    }
+
+    @Override
+    public Optional&lt;Employee&gt; findById(Long id) {
+        return wrap(() -&gt; Optional.ofNullable(employees.find(eq(&quot;_id&quot;, id)).first())
+                .map(MongoEmployeeRepository::toEmployee));
+    }
+
+    @Override
+    public List&lt;Employee&gt; findAll() {
+        return wrap(() -&gt; toList(employees.find().sort(Sorts.ascending(&quot;_id&quot;))));
+    }
+
+    @Override
+    public List&lt;Employee&gt; findByDepartment(String department) {
+        return wrap(() -&gt; toList(employees.find(eq(&quot;department&quot;, department))
+                .collation(CASE_INSENSITIVE).sort(Sorts.ascending(&quot;_id&quot;))));
+    }
+
+    @Override
+    public Optional&lt;Employee&gt; findByEmail(String email) {
+        return wrap(() -&gt; Optional.ofNullable(
+                        employees.find(eq(&quot;email&quot;, email)).collation(CASE_INSENSITIVE).first())
+                .map(MongoEmployeeRepository::toEmployee));
+    }
+
+    @Override
+    public boolean update(Employee e) {
+        return wrap(() -&gt; employees.replaceOne(eq(&quot;_id&quot;, e.getId()), toDocument(e)).getMatchedCount() == 1);
+    }
+
+    @Override
+    public boolean deleteById(Long id) {
+        return wrap(() -&gt; employees.deleteOne(eq(&quot;_id&quot;, id)).getDeletedCount() == 1);
+    }
+
+    @Override
+    public long count() {
+        return wrap(employees::countDocuments);
+    }
+
+    @Override
+    public String storageName() {
+        return &quot;MongoDB&quot;;
+    }
+
+    @Override
+    public void close() {
+        client.close();
+    }
+
+    // ----------------------------------------------------------------- helpers
+
+    private long nextId() {
+        Document counter = counters.findOneAndUpdate(
+                eq(&quot;_id&quot;, &quot;employees&quot;),
+                Updates.inc(&quot;seq&quot;, 1L),
+                new FindOneAndUpdateOptions().upsert(true).returnDocument(ReturnDocument.AFTER));
+        return ((Number) counter.get(&quot;seq&quot;)).longValue();
+    }
+
+    private static Document toDocument(Employee e) {
+        return new Document(&quot;_id&quot;, e.getId())
+                .append(&quot;firstName&quot;, e.getFirstName())
+                .append(&quot;lastName&quot;, e.getLastName())
+                .append(&quot;email&quot;, e.getEmail())
+                .append(&quot;position&quot;, e.getPosition())
+                .append(&quot;department&quot;, e.getDepartment())
+                .append(&quot;branchCode&quot;, e.getBranchCode())
+                .append(&quot;salary&quot;, e.getSalary().doubleValue())
+                .append(&quot;hireDate&quot;, e.getHireDate().toString())
+                .append(&quot;active&quot;, e.isActive());
+    }
+
+    private static Employee toEmployee(Document d) {
+        return new Employee(
+                ((Number) d.get(&quot;_id&quot;)).longValue(),
+                d.getString(&quot;firstName&quot;),
+                d.getString(&quot;lastName&quot;),
+                d.getString(&quot;email&quot;),
+                d.getString(&quot;position&quot;),
+                d.getString(&quot;department&quot;),
+                d.getString(&quot;branchCode&quot;),
+                new BigDecimal(d.get(&quot;salary&quot;).toString()).setScale(2, java.math.RoundingMode.HALF_UP),
+                LocalDate.parse(d.getString(&quot;hireDate&quot;)),
+                Boolean.TRUE.equals(d.getBoolean(&quot;active&quot;)));
+    }
+
+    private static List&lt;Employee&gt; toList(Iterable&lt;Document&gt; docs) {
+        List&lt;Employee&gt; list = new ArrayList&lt;&gt;();
+        for (Document d : docs) {
+            list.add(toEmployee(d));
+        }
+        return list;
+    }
+
+    /** Runs a driver call and converts MongoException to RepositoryException. */
+    private static &lt;R&gt; R wrap(java.util.function.Supplier&lt;R&gt; action) {
+        try {
+            return action.get();
+        } catch (MongoException ex) {
+            throw new RepositoryException(&quot;MongoDB operation failed: &quot; + ex.getMessage(), ex);
+        }
+    }
+}
+</code></pre>
+<h3 class="file">A.10 &nbsp;java-app/src/main/java/kz/nku/bank/repository/InMemoryEmployeeRepository.java</h3><pre><code>package kz.nku.bank.repository;
+
+import kz.nku.bank.model.Employee;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.TreeMap;
+import java.util.concurrent.atomic.AtomicLong;
+
+/**
+ * {@link EmployeeRepository} that keeps data in a map. Used by the self-test and
+ * for a demo without any database; it also shows that a third storage can be
+ * added without touching the service layer.
+ */
+public class InMemoryEmployeeRepository implements EmployeeRepository {
+
+    private final Map&lt;Long, Employee&gt; store = new TreeMap&lt;&gt;();
+    private final AtomicLong sequence = new AtomicLong();
+
+    @Override
+    public Employee save(Employee e) {
+        Employee saved = new Employee(e);
+        saved.setId(sequence.incrementAndGet());
+        store.put(saved.getId(), saved);
+        return new Employee(saved);
+    }
+
+    @Override
+    public Optional&lt;Employee&gt; findById(Long id) {
+        return Optional.ofNullable(store.get(id)).map(Employee::new);
+    }
+
+    @Override
+    public List&lt;Employee&gt; findAll() {
+        return store.values().stream().map(Employee::new).toList();
+    }
+
+    @Override
+    public List&lt;Employee&gt; findByDepartment(String department) {
+        return store.values().stream()
+                .filter(e -&gt; e.getDepartment().equalsIgnoreCase(department))
+                .map(Employee::new).toList();
+    }
+
+    @Override
+    public Optional&lt;Employee&gt; findByEmail(String email) {
+        return store.values().stream()
+                .filter(e -&gt; e.getEmail().equalsIgnoreCase(email))
+                .findFirst().map(Employee::new);
+    }
+
+    @Override
+    public boolean update(Employee e) {
+        if (!store.containsKey(e.getId())) {
+            return false;
+        }
+        store.put(e.getId(), new Employee(e));
+        return true;
+    }
+
+    @Override
+    public boolean deleteById(Long id) {
+        return store.remove(id) != null;
+    }
+
+    @Override
+    public long count() {
+        return store.size();
+    }
+
+    @Override
+    public String storageName() {
+        return &quot;In-memory&quot;;
+    }
+
+    @Override
+    public void close() {
+        store.clear();
+    }
+}
+</code></pre>
+<h3 class="file">A.11 &nbsp;java-app/src/main/java/kz/nku/bank/repository/RepositoryException.java</h3><pre><code>package kz.nku.bank.repository;
+
+/**
+ * Unchecked wrapper for database errors (SQLException, MongoException), so that
+ * the service layer does not depend on driver-specific exception types.
+ */
+public class RepositoryException extends RuntimeException {
+    public RepositoryException(String message, Throwable cause) {
+        super(message, cause);
+    }
+}
+</code></pre>
+<h3 class="file">A.12 &nbsp;java-app/src/main/java/kz/nku/bank/repository/StorageType.java</h3><pre><code>package kz.nku.bank.repository;
+
+/** The storages the application can switch between. */
+public enum StorageType {
+    POSTGRES, MONGO, MEMORY;
+
+    public static StorageType parse(String value) {
+        return switch (value.trim().toLowerCase()) {
+            case &quot;postgres&quot;, &quot;postgresql&quot;, &quot;pg&quot; -&gt; POSTGRES;
+            case &quot;mongo&quot;, &quot;mongodb&quot; -&gt; MONGO;
+            case &quot;memory&quot;, &quot;inmemory&quot; -&gt; MEMORY;
+            default -&gt; throw new IllegalArgumentException(
+                    &quot;Unknown db.type &#x27;&quot; + value + &quot;&#x27;, use postgres, mongo or memory&quot;);
+        };
+    }
+}
+</code></pre>
+<h3 class="file">A.13 &nbsp;java-app/src/main/java/kz/nku/bank/repository/RepositoryFactory.java</h3><pre><code>package kz.nku.bank.repository;
+
+import kz.nku.bank.config.AppConfig;
+
+/**
+ * Factory: the only place that knows the concrete repository classes.
+ * Switching storage = changing {@code db.type}; the service and the console UI
+ * receive an {@link EmployeeRepository} and work the same way with any of them.
+ */
+public final class RepositoryFactory {
+
+    private RepositoryFactory() {
+    }
+
+    public static EmployeeRepository create(StorageType type, AppConfig config) {
+        return switch (type) {
+            case POSTGRES -&gt; new PostgresEmployeeRepository(
+                    config.get(&quot;pg.url&quot;), config.get(&quot;pg.user&quot;), config.get(&quot;pg.password&quot;));
+            case MONGO -&gt; new MongoEmployeeRepository(
+                    config.get(&quot;mongo.uri&quot;), config.get(&quot;mongo.database&quot;));
+            case MEMORY -&gt; new InMemoryEmployeeRepository();
+        };
+    }
+}
+</code></pre>
+<h3 class="file">A.14 &nbsp;java-app/src/main/java/kz/nku/bank/config/AppConfig.java</h3><pre><code>package kz.nku.bank.config;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.Reader;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Properties;
+
+/**
+ * Reads settings from (lowest to highest priority):
+ * &lt;ol&gt;
+ *   &lt;li&gt;{@code app.properties} on the classpath (defaults, no secrets),&lt;/li&gt;
+ *   &lt;li&gt;{@code config.properties} in the working directory (your local settings, git-ignored),&lt;/li&gt;
+ *   &lt;li&gt;environment variables, e.g. {@code PG_PASSWORD} for key {@code pg.password}.&lt;/li&gt;
+ * &lt;/ol&gt;
+ */
+public final class AppConfig {
+
+    private final Properties props = new Properties();
+
+    private AppConfig() {
+    }
+
+    public static AppConfig load() {
+        AppConfig config = new AppConfig();
+        try (InputStream in = AppConfig.class.getResourceAsStream(&quot;/app.properties&quot;)) {
+            if (in != null) {
+                config.props.load(in);
+            }
+            Path local = Path.of(&quot;config.properties&quot;);
+            if (Files.exists(local)) {
+                try (Reader reader = Files.newBufferedReader(local)) {
+                    config.props.load(reader);
+                }
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException(&quot;Cannot read configuration&quot;, e);
+        }
+        return config;
+    }
+
+    /** Value of a key; an environment variable (pg.password -&gt; PG_PASSWORD) wins over the files. */
+    public String get(String key) {
+        String env = System.getenv(key.toUpperCase().replace(&#x27;.&#x27;, &#x27;_&#x27;));
+        if (env != null &amp;&amp; !env.isBlank()) {
+            return env;
+        }
+        return props.getProperty(key, &quot;&quot;);
+    }
+}
+</code></pre>
+<h3 class="file">A.15 &nbsp;java-app/src/main/java/kz/nku/bank/service/EmployeeService.java</h3><pre><code>package kz.nku.bank.service;
+
+import kz.nku.bank.model.Employee;
+import kz.nku.bank.repository.EmployeeRepository;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.regex.Pattern;
+
+/**
+ * Business logic for bank employees.
+ * &lt;p&gt;
+ * It is written only against the {@link EmployeeRepository} interface
+ * (dependency injection through the constructor), so the same code runs on
+ * PostgreSQL, MongoDB or the in-memory store — this is the polymorphism the
+ * Repository Pattern gives us.
+ */
+public class EmployeeService {
+
+    private static final Pattern EMAIL = Pattern.compile(&quot;^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$&quot;);
+    private static final Pattern BRANCH_CODE = Pattern.compile(&quot;^[A-Z]{3}-\\d{2}$&quot;);
+
+    private final EmployeeRepository repository;
+
+    public EmployeeService(EmployeeRepository repository) {
+        this.repository = repository;
+    }
+
+    public String storageName() {
+        return repository.storageName();
+    }
+
+    /** Hires a new employee after validating the data; e-mail must be unique. */
+    public Employee hire(Employee e) {
+        validate(e);
+        repository.findByEmail(e.getEmail()).ifPresent(other -&gt; {
+            throw new ValidationException(&quot;E-mail &quot; + e.getEmail() + &quot; is already used by employee #&quot; + other.getId());
+        });
+        if (e.getHireDate() == null) {
+            e.setHireDate(LocalDate.now());
+        }
+        return repository.save(e);
+    }
+
+    public List&lt;Employee&gt; listAll() {
+        return repository.findAll();
+    }
+
+    public Employee getById(long id) {
+        return repository.findById(id).orElseThrow(() -&gt; new NotFoundException(id));
+    }
+
+    public List&lt;Employee&gt; listByDepartment(String department) {
+        return repository.findByDepartment(department);
+    }
+
+    /** Replaces the employee data (all fields). */
+    public Employee updateEmployee(Employee e) {
+        validate(e);
+        repository.findByEmail(e.getEmail())
+                .filter(other -&gt; !other.getId().equals(e.getId()))
+                .ifPresent(other -&gt; {
+                    throw new ValidationException(&quot;E-mail &quot; + e.getEmail() + &quot; is already used by employee #&quot; + other.getId());
+                });
+        if (!repository.update(e)) {
+            throw new NotFoundException(e.getId());
+        }
+        return e;
+    }
+
+    /** Raises the salary by a percentage (0 &lt; percent &lt;= 50), rounded to 2 decimals. */
+    public Employee raiseSalary(long id, double percent) {
+        if (percent &lt;= 0 || percent &gt; 50) {
+            throw new ValidationException(&quot;Raise must be between 0 and 50 percent&quot;);
+        }
+        Employee e = getById(id);
+        BigDecimal factor = BigDecimal.ONE.add(BigDecimal.valueOf(percent).movePointLeft(2));
+        e.setSalary(e.getSalary().multiply(factor).setScale(2, RoundingMode.HALF_UP));
+        repository.update(e);
+        return e;
+    }
+
+    /** Moves an employee to another branch. */
+    public Employee transfer(long id, String newBranchCode) {
+        Employee e = getById(id);
+        e.setBranchCode(newBranchCode.trim().toUpperCase());
+        return updateEmployee(e);
+    }
+
+    /** Soft delete: the employee stays in the database but becomes inactive. */
+    public Employee deactivate(long id) {
+        Employee e = getById(id);
+        e.setActive(false);
+        repository.update(e);
+        return e;
+    }
+
+    /** Hard delete. */
+    public void fire(long id) {
+        if (!repository.deleteById(id)) {
+            throw new NotFoundException(id);
+        }
+    }
+
+    /** Monthly payroll of all active employees. */
+    public BigDecimal monthlyPayroll() {
+        return repository.findAll().stream()
+                .filter(Employee::isActive)
+                .map(Employee::getSalary)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    public long count() {
+        return repository.count();
+    }
+
+    private static void validate(Employee e) {
+        requireText(e.getFirstName(), &quot;First name&quot;);
+        requireText(e.getLastName(), &quot;Last name&quot;);
+        requireText(e.getPosition(), &quot;Position&quot;);
+        requireText(e.getDepartment(), &quot;Department&quot;);
+        if (e.getEmail() == null || !EMAIL.matcher(e.getEmail()).matches()) {
+            throw new ValidationException(&quot;E-mail is not valid&quot;);
+        }
+        if (e.getBranchCode() == null || !BRANCH_CODE.matcher(e.getBranchCode()).matches()) {
+            throw new ValidationException(&quot;Branch code must look like PTR-01&quot;);
+        }
+        if (e.getSalary() == null || e.getSalary().signum() &lt; 0) {
+            throw new ValidationException(&quot;Salary must be 0 or more&quot;);
+        }
+        if (e.getHireDate() != null &amp;&amp; e.getHireDate().isAfter(LocalDate.now())) {
+            throw new ValidationException(&quot;Hire date cannot be in the future&quot;);
+        }
+    }
+
+    private static void requireText(String value, String field) {
+        if (value == null || value.isBlank()) {
+            throw new ValidationException(field + &quot; is required&quot;);
+        }
+    }
+
+    /** Thrown when input data breaks a business rule. */
+    public static class ValidationException extends RuntimeException {
+        public ValidationException(String message) {
+            super(message);
+        }
+    }
+
+    /** Thrown when no employee has the given id. */
+    public static class NotFoundException extends RuntimeException {
+        public NotFoundException(Long id) {
+            super(&quot;Employee #&quot; + id + &quot; not found&quot;);
+        }
+    }
+}
+</code></pre>
+<h3 class="file">A.16 &nbsp;java-app/src/main/java/kz/nku/bank/Main.java</h3><pre><code>package kz.nku.bank;
+
+import kz.nku.bank.config.AppConfig;
+import kz.nku.bank.model.Employee;
+import kz.nku.bank.repository.EmployeeRepository;
+import kz.nku.bank.repository.RepositoryException;
+import kz.nku.bank.repository.RepositoryFactory;
+import kz.nku.bank.repository.StorageType;
+import kz.nku.bank.service.EmployeeService;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.util.List;
+import java.util.Scanner;
+
+/**
+ * Console client: &quot;Employee in a Banking System&quot;.
+ * &lt;p&gt;
+ * Usage:
+ * &lt;pre&gt;
+ *   java ... kz.nku.bank.Main                 -&gt; menu, storage from db.type
+ *   java ... kz.nku.bank.Main mongo           -&gt; menu on MongoDB
+ *   java ... kz.nku.bank.Main postgres demo   -&gt; scripted CRUD demo on PostgreSQL
+ * &lt;/pre&gt;
+ * This class never names PostgresEmployeeRepository or MongoEmployeeRepository:
+ * it gets an {@link EmployeeRepository} from the factory and talks to the service.
+ *
+ * @author Seilkhan Madiyar Kuanyshuly, ISU(US)-24-2-a
+ */
+public class Main {
+
+    private final Scanner in = new Scanner(System.in);
+    private final AppConfig config;
+    private EmployeeRepository repository;
+    private EmployeeService service;
+
+    private Main(AppConfig config) {
+        this.config = config;
+    }
+
+    public static void main(String[] args) {
+        AppConfig config = AppConfig.load();
+        StorageType type = StorageType.parse(args.length &gt; 0 ? args[0] : config.get(&quot;db.type&quot;));
+        boolean demo = args.length &gt; 1 &amp;&amp; args[1].equalsIgnoreCase(&quot;demo&quot;);
+
+        Main app = new Main(config);
+        try {
+            app.connect(type);
+            if (demo) {
+                runDemo(app.service);
+            } else {
+                app.menu();
+            }
+        } catch (RepositoryException e) {
+            System.err.println(&quot;Database error: &quot; + e.getMessage());
+            if (e.getCause() != null) {
+                System.err.println(&quot;  cause: &quot; + e.getCause().getMessage());
+            }
+            System.exit(1);
+        } finally {
+            app.disconnect();
+        }
+    }
+
+    private void connect(StorageType type) {
+        // Open the new storage first: if it fails, the program keeps working with the old one.
+        EmployeeRepository next = RepositoryFactory.create(type, config);
+        disconnect();
+        repository = next;
+        service = new EmployeeService(repository);   // the same service class for every storage
+        System.out.println(&quot;Connected to &quot; + service.storageName() + &quot;.&quot;);
+    }
+
+    private void disconnect() {
+        if (repository != null) {
+            repository.close();
+            repository = null;
+        }
+    }
+
+    // ------------------------------------------------------------------ menu
+
+    private void menu() {
+        while (true) {
+            System.out.printf(&quot;%n===== Bank Employees [%s] =====%n&quot;, service.storageName());
+            System.out.println(&quot;1. List all employees&quot;);
+            System.out.println(&quot;2. Find employee by id&quot;);
+            System.out.println(&quot;3. List employees of a department&quot;);
+            System.out.println(&quot;4. Hire (add) employee&quot;);
+            System.out.println(&quot;5. Update employee&quot;);
+            System.out.println(&quot;6. Raise salary&quot;);
+            System.out.println(&quot;7. Transfer to another branch&quot;);
+            System.out.println(&quot;8. Deactivate employee&quot;);
+            System.out.println(&quot;9. Delete employee&quot;);
+            System.out.println(&quot;10. Monthly payroll&quot;);
+            System.out.println(&quot;11. Switch storage (PostgreSQL / MongoDB / memory)&quot;);
+            System.out.println(&quot;0. Exit&quot;);
+            String choice = ask(&quot;Choose&quot;);
+            try {
+                switch (choice) {
+                    case &quot;1&quot; -&gt; print(service.listAll());
+                    case &quot;2&quot; -&gt; System.out.println(service.getById(askLong(&quot;Id&quot;)));
+                    case &quot;3&quot; -&gt; print(service.listByDepartment(ask(&quot;Department&quot;)));
+                    case &quot;4&quot; -&gt; System.out.println(&quot;Hired: &quot; + service.hire(readEmployee(new Employee())));
+                    case &quot;5&quot; -&gt; {
+                        Employee e = service.getById(askLong(&quot;Id&quot;));
+                        System.out.println(&quot;Current: &quot; + e + &quot;\n(press Enter to keep a value)&quot;);
+                        System.out.println(&quot;Updated: &quot; + service.updateEmployee(readEmployee(e)));
+                    }
+                    case &quot;6&quot; -&gt; System.out.println(&quot;New salary: &quot;
+                            + service.raiseSalary(askLong(&quot;Id&quot;), Double.parseDouble(ask(&quot;Raise, %&quot;))));
+                    case &quot;7&quot; -&gt; System.out.println(&quot;Transferred: &quot;
+                            + service.transfer(askLong(&quot;Id&quot;), ask(&quot;New branch code (e.g. AST-01)&quot;)));
+                    case &quot;8&quot; -&gt; System.out.println(&quot;Deactivated: &quot; + service.deactivate(askLong(&quot;Id&quot;)));
+                    case &quot;9&quot; -&gt; {
+                        long id = askLong(&quot;Id&quot;);
+                        if (ask(&quot;Delete #&quot; + id + &quot; permanently? (y/n)&quot;).equalsIgnoreCase(&quot;y&quot;)) {
+                            service.fire(id);
+                            System.out.println(&quot;Deleted.&quot;);
+                        }
+                    }
+                    case &quot;10&quot; -&gt; System.out.printf(java.util.Locale.US, &quot;Monthly payroll of active employees: %,.2f KZT%n&quot;,
+                            service.monthlyPayroll());
+                    case &quot;11&quot; -&gt; connect(StorageType.parse(ask(&quot;postgres / mongo / memory&quot;)));
+                    case &quot;0&quot; -&gt; {
+                        return;
+                    }
+                    default -&gt; System.out.println(&quot;Unknown option.&quot;);
+                }
+            } catch (EmployeeService.ValidationException | EmployeeService.NotFoundException
+                     | IllegalArgumentException | DateTimeParseException e) {
+                System.out.println(&quot;! &quot; + e.getMessage());
+            } catch (RepositoryException e) {
+                System.out.println(&quot;! Database error: &quot; + e.getMessage());
+            }
+        }
+    }
+
+    /** Asks for every field; an empty answer keeps the current value (used by update). */
+    private Employee readEmployee(Employee e) {
+        e.setFirstName(askOr(&quot;First name&quot;, e.getFirstName()));
+        e.setLastName(askOr(&quot;Last name&quot;, e.getLastName()));
+        e.setEmail(askOr(&quot;E-mail&quot;, e.getEmail()));
+        e.setPosition(askOr(&quot;Position&quot;, e.getPosition()));
+        e.setDepartment(askOr(&quot;Department&quot;, e.getDepartment()));
+        e.setBranchCode(askOr(&quot;Branch code (e.g. PTR-01)&quot;, e.getBranchCode()).toUpperCase());
+        String salary = askOr(&quot;Salary, KZT&quot;, e.getSalary() == null ? null : e.getSalary().toPlainString());
+        e.setSalary(new BigDecimal(salary));
+        String date = askOr(&quot;Hire date yyyy-mm-dd&quot;, e.getHireDate() == null ? LocalDate.now().toString()
+                : e.getHireDate().toString());
+        e.setHireDate(LocalDate.parse(date));
+        return e;
+    }
+
+    private String ask(String label) {
+        System.out.print(label + &quot;: &quot;);
+        return in.hasNextLine() ? in.nextLine().trim() : &quot;0&quot;;
+    }
+
+    private String askOr(String label, String current) {
+        String value = ask(current == null ? label : label + &quot; [&quot; + current + &quot;]&quot;);
+        return value.isEmpty() &amp;&amp; current != null ? current : value;
+    }
+
+    private long askLong(String label) {
+        return Long.parseLong(ask(label));
+    }
+
+    private static void print(List&lt;Employee&gt; list) {
+        if (list.isEmpty()) {
+            System.out.println(&quot;(no employees)&quot;);
+        }
+        list.forEach(System.out::println);
+    }
+
+    // ------------------------------------------------------------------ demo
+
+    /** Non-interactive walk through every CRUD operation, used in the defense. */
+    static void runDemo(EmployeeService service) {
+        System.out.println(&quot;\n--- CRUD demo on &quot; + service.storageName() + &quot; ---&quot;);
+        System.out.println(&quot;Employees before: &quot; + service.count());
+
+        Employee hired = service.hire(new Employee(null, &quot;Madiyar&quot;, &quot;Seilkhan&quot;,
+                &quot;demo.&quot; + System.currentTimeMillis() + &quot;@nkbank.kz&quot;, &quot;Teller&quot;, &quot;Operations&quot;,
+                &quot;PTR-01&quot;, new BigDecimal(&quot;350000.00&quot;), LocalDate.now(), true));
+        System.out.println(&quot;CREATE  -&gt; &quot; + hired);
+
+        System.out.println(&quot;READ    -&gt; &quot; + service.getById(hired.getId()));
+
+        System.out.println(&quot;UPDATE  -&gt; raise 10%: &quot; + service.raiseSalary(hired.getId(), 10));
+        System.out.println(&quot;UPDATE  -&gt; transfer:  &quot; + service.transfer(hired.getId(), &quot;AST-01&quot;));
+
+        System.out.println(&quot;READ ALL:&quot;);
+        print(service.listAll());
+        System.out.printf(java.util.Locale.US, &quot;Payroll: %,.2f KZT%n&quot;, service.monthlyPayroll());
+
+        service.fire(hired.getId());
+        System.out.println(&quot;DELETE  -&gt; #&quot; + hired.getId() + &quot; removed, employees now: &quot; + service.count());
+    }
+}
+</code></pre>
+<h3 class="file">A.17 &nbsp;java-app/src/test/java/kz/nku/bank/EmployeeServiceTest.java</h3><pre><code>package kz.nku.bank;
+
+import kz.nku.bank.config.AppConfig;
+import kz.nku.bank.model.Employee;
+import kz.nku.bank.repository.EmployeeRepository;
+import kz.nku.bank.repository.InMemoryEmployeeRepository;
+import kz.nku.bank.repository.RepositoryFactory;
+import kz.nku.bank.repository.StorageType;
+import kz.nku.bank.service.EmployeeService;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assumptions;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * The same test runs against every storage. MEMORY always runs; POSTGRES and
+ * MONGO run when TEST_DB is set (e.g. TEST_DB=postgres,mongo) and the databases
+ * from config.properties are reachable. Identical results prove the business
+ * logic does not depend on the repository implementation.
+ */
+class EmployeeServiceTest {
+
+    private EmployeeRepository repository;
+
+    private EmployeeService serviceFor(StorageType type) {
+        if (type == StorageType.MEMORY) {
+            repository = new InMemoryEmployeeRepository();
+        } else {
+            String wanted = System.getenv().getOrDefault(&quot;TEST_DB&quot;, &quot;&quot;);
+            Assumptions.assumeTrue(wanted.toLowerCase().contains(type.name().toLowerCase()),
+                    &quot;set TEST_DB to include &quot; + type.name().toLowerCase());
+            repository = RepositoryFactory.create(type, AppConfig.load());
+        }
+        return new EmployeeService(repository);
+    }
+
+    @AfterEach
+    void close() {
+        if (repository != null) {
+            repository.close();
+        }
+    }
+
+    private static Employee sample(String email) {
+        return new Employee(null, &quot;Test&quot;, &quot;Employee&quot;, email, &quot;Teller&quot;, &quot;Operations&quot;,
+                &quot;PTR-01&quot;, new BigDecimal(&quot;300000.00&quot;), LocalDate.of(2024, 1, 15), true);
+    }
+
+    @ParameterizedTest
+    @EnumSource(StorageType.class)
+    void fullCrudCycle(StorageType type) {
+        EmployeeService service = serviceFor(type);
+        long before = service.count();
+        String email = &quot;junit.&quot; + System.nanoTime() + &quot;@nkbank.kz&quot;;
+
+        Employee hired = service.hire(sample(email));                 // CREATE
+        assertNotNull(hired.getId());
+        assertEquals(before + 1, service.count());
+
+        Employee read = service.getById(hired.getId());               // READ
+        assertEquals(email, read.getEmail());
+        assertEquals(0, new BigDecimal(&quot;300000.00&quot;).compareTo(read.getSalary()));
+        assertTrue(service.listByDepartment(&quot;operations&quot;).contains(read));
+
+        Employee raised = service.raiseSalary(hired.getId(), 10);     // UPDATE
+        assertEquals(0, new BigDecimal(&quot;330000.00&quot;).compareTo(service.getById(hired.getId()).getSalary()));
+        assertEquals(raised.getSalary(), service.getById(hired.getId()).getSalary());
+
+        service.transfer(hired.getId(), &quot;ast-01&quot;);
+        assertEquals(&quot;AST-01&quot;, service.getById(hired.getId()).getBranchCode());
+
+        service.fire(hired.getId());                                  // DELETE
+        assertEquals(before, service.count());
+        assertThrows(EmployeeService.NotFoundException.class, () -&gt; service.getById(hired.getId()));
+    }
+
+    @ParameterizedTest
+    @EnumSource(StorageType.class)
+    void rulesAreCheckedBeforeSaving(StorageType type) {
+        EmployeeService service = serviceFor(type);
+        String email = &quot;dup.&quot; + System.nanoTime() + &quot;@nkbank.kz&quot;;
+        Employee first = service.hire(sample(email));
+        try {
+            assertThrows(EmployeeService.ValidationException.class, () -&gt; service.hire(sample(email)));
+
+            Employee badBranch = sample(&quot;x&quot; + email);
+            badBranch.setBranchCode(&quot;Petropavl&quot;);
+            assertThrows(EmployeeService.ValidationException.class, () -&gt; service.hire(badBranch));
+
+            Employee negative = sample(&quot;y&quot; + email);
+            negative.setSalary(new BigDecimal(&quot;-1&quot;));
+            assertThrows(EmployeeService.ValidationException.class, () -&gt; service.hire(negative));
+
+            assertThrows(EmployeeService.ValidationException.class, () -&gt; service.raiseSalary(first.getId(), 80));
+        } finally {
+            service.fire(first.getId());
+        }
+    }
+
+    @ParameterizedTest
+    @EnumSource(StorageType.class)
+    void deactivatedEmployeeIsLeftOutOfPayroll(StorageType type) {
+        EmployeeService service = serviceFor(type);
+        BigDecimal before = service.monthlyPayroll();
+        Employee e = service.hire(sample(&quot;pay.&quot; + System.nanoTime() + &quot;@nkbank.kz&quot;));
+        try {
+            assertEquals(0, before.add(new BigDecimal(&quot;300000&quot;)).compareTo(service.monthlyPayroll()));
+            service.deactivate(e.getId());
+            assertEquals(0, before.compareTo(service.monthlyPayroll()));
+        } finally {
+            service.fire(e.getId());
+        }
+    }
+}
+</code></pre>
+<h3 class="file">A.18 &nbsp;web-app/package.json</h3><pre><code>{
+  &quot;name&quot;: &quot;bank-employee-web&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;description&quot;: &quot;Employee in a Banking System - REST web service (Node.js + Express + PostgreSQL) with HTML/CSS/JS CRUD interface&quot;,
+  &quot;main&quot;: &quot;src/server.js&quot;,
+  &quot;type&quot;: &quot;commonjs&quot;,
+  &quot;scripts&quot;: {
+    &quot;start&quot;: &quot;node src/server.js&quot;,
+    &quot;dev&quot;: &quot;node --watch src/server.js&quot;,
+    &quot;db:init&quot;: &quot;node scripts/init-db.js&quot;,
+    &quot;test&quot;: &quot;node --test tests/items.test.js&quot;,
+    &quot;demo&quot;: &quot;node scripts/demo-server.js&quot;
+  },
+  &quot;engines&quot;: {
+    &quot;node&quot;: &quot;&gt;=20.12&quot;
+  },
+  &quot;author&quot;: &quot;Seilkhan Madiyar Kuanyshuly&quot;,
+  &quot;license&quot;: &quot;MIT&quot;,
+  &quot;dependencies&quot;: {
+    &quot;dotenv&quot;: &quot;^16.6.1&quot;,
+    &quot;express&quot;: &quot;^5.3.0&quot;,
+    &quot;pg&quot;: &quot;^8.23.1&quot;
+  },
+  &quot;devDependencies&quot;: {
+    &quot;pg-mem&quot;: &quot;^3.0.14&quot;
+  }
+}
+</code></pre>
+<h3 class="file">A.19 &nbsp;web-app/src/server.js</h3><pre><code>// Entry point: npm start
+const { createPool } = require(&#x27;./db&#x27;);
+const { EmployeeRepository } = require(&#x27;./repository/employeeRepository&#x27;);
+const { createApp } = require(&#x27;./app&#x27;);
+
+const PORT = Number(process.env.PORT || 3000);
+
+async function main() {
+  const pool = createPool();
+  try {
+    await pool.query(&#x27;SELECT 1 FROM employees LIMIT 1&#x27;);
+  } catch (err) {
+    console.error(`Cannot use the database: ${err.message}`);
+    console.error(&#x27;Check .env and run &quot;npm run db:init&quot; to create the table.&#x27;);
+    process.exit(1);
+  }
+
+  const app = createApp(new EmployeeRepository(pool));
+  const server = app.listen(PORT, () =&gt; {
+    console.log(`Bank employee service: http://localhost:${PORT}`);
+  });
+
+  const stop = () =&gt; server.close(() =&gt; pool.end().then(() =&gt; process.exit(0)));
+  process.on(&#x27;SIGINT&#x27;, stop);
+  process.on(&#x27;SIGTERM&#x27;, stop);
+}
+
+main();
+</code></pre>
+<h3 class="file">A.20 &nbsp;web-app/src/app.js</h3><pre><code>// Builds the Express application. The repository is passed in, so tests can
+// use an in-memory PostgreSQL (pg-mem) and the server uses the real database.
+const path = require(&#x27;path&#x27;);
+const express = require(&#x27;express&#x27;);
+const { itemsRouter } = require(&#x27;./routes/items&#x27;);
+
+function createApp(repository) {
+  const app = express();
+  app.disable(&#x27;x-powered-by&#x27;);
+  app.use(express.json({ limit: &#x27;20kb&#x27; }));
+
+  // Frontend (HTML/CSS/JS)
+  app.use(express.static(path.join(__dirname, &#x27;..&#x27;, &#x27;public&#x27;)));
+
+  app.get(&#x27;/health&#x27;, (req, res) =&gt; res.json({ status: &#x27;ok&#x27; }));
+  app.use(&#x27;/items&#x27;, itemsRouter(repository));
+
+  app.use((req, res) =&gt; res.status(404).json({ error: `No route ${req.method} ${req.path}` }));
+
+  // Central error handler (Express 5 forwards rejected promises here)
+  // eslint-disable-next-line no-unused-vars
+  app.use((err, req, res, next) =&gt; {
+    if (err.type === &#x27;entity.parse.failed&#x27;) {
+      return res.status(400).json({ error: &#x27;Body is not valid JSON&#x27; });
+    }
+    if (err.code === &#x27;23505&#x27;) { // unique_violation
+      return res.status(409).json({ error: &#x27;An employee with this e-mail already exists&#x27; });
+    }
+    if (err.code === &#x27;23514&#x27; || err.code === &#x27;22P02&#x27;) { // check_violation / invalid text
+      return res.status(400).json({ error: &#x27;Value rejected by the database&#x27;, details: [err.message] });
+    }
+    console.error(err);
+    return res.status(500).json({ error: &#x27;Internal server error&#x27; });
+  });
+
+  return app;
+}
+
+module.exports = { createApp };
+</code></pre>
+<h3 class="file">A.21 &nbsp;web-app/src/db.js</h3><pre><code>// PostgreSQL connection pool. Settings come from .env (see .env.example).
+require(&#x27;dotenv&#x27;).config({ quiet: true });
+const { Pool, types } = require(&#x27;pg&#x27;);
+
+// Return DATE columns as &#x27;YYYY-MM-DD&#x27; text instead of a JS Date,
+// so the hire date never shifts because of the server time zone.
+types.setTypeParser(1082, (value) =&gt; value);
+
+function createPool() {
+  return new Pool({
+    host: process.env.PGHOST || &#x27;localhost&#x27;,
+    port: Number(process.env.PGPORT || 5432),
+    database: process.env.PGDATABASE || &#x27;bankdb&#x27;,
+    user: process.env.PGUSER || &#x27;postgres&#x27;,
+    password: process.env.PGPASSWORD || &#x27;&#x27;,
+    max: 10,
+  });
+}
+
+module.exports = { createPool };
+</code></pre>
+<h3 class="file">A.22 &nbsp;web-app/src/validation.js</h3><pre><code>// Input validation for employee data. Returns { value, errors }.
+// partial = true for PATCH: only the fields that were sent are checked.
+
+const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const BRANCH = /^[A-Z]{3}-\d{2}$/;
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+const TEXT_FIELDS = {
+  firstName: 50, lastName: 50, position: 50, department: 50,
+};
+
+function validateEmployee(body, { partial = false } = {}) {
+  const errors = [];
+  const value = {};
+
+  if (!body || typeof body !== &#x27;object&#x27; || Array.isArray(body)) {
+    return { value, errors: [&#x27;Request body must be a JSON object&#x27;] };
+  }
+
+  const has = (f) =&gt; body[f] !== undefined &amp;&amp; body[f] !== null &amp;&amp; body[f] !== &#x27;&#x27;;
+  const need = (f) =&gt; {
+    if (!partial &amp;&amp; !has(f)) errors.push(`${f} is required`);
+    return has(f);
+  };
+
+  for (const [field, max] of Object.entries(TEXT_FIELDS)) {
+    if (need(field)) {
+      const text = String(body[field]).trim();
+      if (!text) errors.push(`${field} is required`);
+      else if (text.length &gt; max) errors.push(`${field} must be at most ${max} characters`);
+      else value[field] = text;
+    }
+  }
+
+  if (need(&#x27;email&#x27;)) {
+    const email = String(body.email).trim().toLowerCase();
+    if (!EMAIL.test(email) || email.length &gt; 100) errors.push(&#x27;email is not valid&#x27;);
+    else value.email = email;
+  }
+
+  if (need(&#x27;branchCode&#x27;)) {
+    const code = String(body.branchCode).trim().toUpperCase();
+    if (!BRANCH.test(code)) errors.push(&#x27;branchCode must look like PTR-01&#x27;);
+    else value.branchCode = code;
+  }
+
+  if (need(&#x27;salary&#x27;)) {
+    const salary = Number(body.salary);
+    if (!Number.isFinite(salary) || salary &lt; 0 || salary &gt; 9_999_999_999) {
+      errors.push(&#x27;salary must be a number, 0 or more&#x27;);
+    } else {
+      value.salary = Math.round(salary * 100) / 100;
+    }
+  }
+
+  // hireDate is optional on create (database default = today)
+  if (has(&#x27;hireDate&#x27;)) {
+    const d = String(body.hireDate);
+    const parsed = new Date(`${d}T00:00:00Z`);
+    if (!DATE.test(d) || Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== d) {
+      errors.push(&#x27;hireDate must be a real date YYYY-MM-DD&#x27;);
+    } else if (parsed &gt; new Date()) {
+      errors.push(&#x27;hireDate cannot be in the future&#x27;);
+    } else {
+      value.hireDate = d;
+    }
+  }
+
+  if (body.active !== undefined) {
+    if (typeof body.active !== &#x27;boolean&#x27;) errors.push(&#x27;active must be true or false&#x27;);
+    else value.active = body.active;
+  }
+
+  if (partial &amp;&amp; Object.keys(value).length === 0 &amp;&amp; errors.length === 0) {
+    errors.push(&#x27;Send at least one field to change&#x27;);
+  }
+  return { value, errors };
+}
+
+/** Parses :id; returns a positive integer or null. */
+function parseId(raw) {
+  return /^[1-9]\d{0,9}$/.test(raw) ? Number(raw) : null;
+}
+
+module.exports = { validateEmployee, parseId };
+</code></pre>
+<h3 class="file">A.23 &nbsp;web-app/src/repository/employeeRepository.js</h3><pre><code>// Repository for the `employees` table: the only file that contains SQL.
+// Routes call these methods and never build queries themselves.
+
+const COLUMNS = `id, first_name, last_name, email, position, department,
+                 branch_code, salary, hire_date, active`;
+
+// Maps API (camelCase) field names to table columns.
+const FIELD_TO_COLUMN = {
+  firstName: &#x27;first_name&#x27;,
+  lastName: &#x27;last_name&#x27;,
+  email: &#x27;email&#x27;,
+  position: &#x27;position&#x27;,
+  department: &#x27;department&#x27;,
+  branchCode: &#x27;branch_code&#x27;,
+  salary: &#x27;salary&#x27;,
+  hireDate: &#x27;hire_date&#x27;,
+  active: &#x27;active&#x27;,
+};
+
+// Columns the list can be sorted by (whitelist: never put user text into ORDER BY).
+const SORTABLE = {
+  id: &#x27;id&#x27;, lastName: &#x27;last_name&#x27;, salary: &#x27;salary&#x27;, hireDate: &#x27;hire_date&#x27;, department: &#x27;department&#x27;,
+};
+
+function toDateString(value) {
+  if (value instanceof Date) {
+    const pad = (n) =&gt; String(n).padStart(2, &#x27;0&#x27;);
+    return `${value.getFullYear()}-${pad(value.getMonth() + 1)}-${pad(value.getDate())}`;
+  }
+  return value;
+}
+
+function toEmployee(row) {
+  return {
+    id: Number(row.id),
+    firstName: row.first_name,
+    lastName: row.last_name,
+    email: row.email,
+    position: row.position,
+    department: row.department,
+    branchCode: row.branch_code,
+    salary: Number(row.salary),
+    hireDate: toDateString(row.hire_date),
+    active: row.active,
+  };
+}
+
+class EmployeeRepository {
+  /** @param {import(&#x27;pg&#x27;).Pool} pool */
+  constructor(pool) {
+    this.pool = pool;
+  }
+
+  /**
+   * List with optional filters.
+   * @param {{search?: string, department?: string, active?: boolean, sort?: string, order?: string}} f
+   */
+  async findAll(f = {}) {
+    const where = [];
+    const params = [];
+    if (f.search) {
+      params.push(`%${f.search.toLowerCase()}%`);
+      where.push(`(LOWER(first_name) LIKE $${params.length} OR LOWER(last_name) LIKE $${params.length}
+                   OR LOWER(email) LIKE $${params.length} OR LOWER(position) LIKE $${params.length})`);
+    }
+    if (f.department) {
+      params.push(f.department.toLowerCase());
+      where.push(`LOWER(department) = $${params.length}`);
+    }
+    if (typeof f.active === &#x27;boolean&#x27;) {
+      params.push(f.active);
+      where.push(`active = $${params.length}`);
+    }
+    const sortColumn = SORTABLE[f.sort] || &#x27;id&#x27;;
+    const direction = f.order === &#x27;desc&#x27; ? &#x27;DESC&#x27; : &#x27;ASC&#x27;;
+    const sql = `SELECT ${COLUMNS} FROM employees
+                 ${where.length ? &#x27;WHERE &#x27; + where.join(&#x27; AND &#x27;) : &#x27;&#x27;}
+                 ORDER BY ${sortColumn} ${direction}, id ASC`;
+    const { rows } = await this.pool.query(sql, params);
+    return rows.map(toEmployee);
+  }
+
+  async findById(id) {
+    const { rows } = await this.pool.query(`SELECT ${COLUMNS} FROM employees WHERE id = $1`, [id]);
+    return rows[0] ? toEmployee(rows[0]) : null;
+  }
+
+  async create(data) {
+    const fields = Object.keys(FIELD_TO_COLUMN).filter((f) =&gt; data[f] !== undefined);
+    const columns = fields.map((f) =&gt; FIELD_TO_COLUMN[f]);
+    const placeholders = fields.map((_, i) =&gt; `$${i + 1}`);
+    const { rows } = await this.pool.query(
+      `INSERT INTO employees (${columns.join(&#x27;, &#x27;)}) VALUES (${placeholders.join(&#x27;, &#x27;)})
+       RETURNING ${COLUMNS}`,
+      fields.map((f) =&gt; data[f]),
+    );
+    return toEmployee(rows[0]);
+  }
+
+  /** Updates only the fields present in `data` (works for PUT and PATCH). */
+  async update(id, data) {
+    const fields = Object.keys(FIELD_TO_COLUMN).filter((f) =&gt; data[f] !== undefined);
+    if (fields.length === 0) return this.findById(id);
+    const sets = fields.map((f, i) =&gt; `${FIELD_TO_COLUMN[f]} = $${i + 1}`);
+    const { rows } = await this.pool.query(
+      `UPDATE employees SET ${sets.join(&#x27;, &#x27;)} WHERE id = $${fields.length + 1} RETURNING ${COLUMNS}`,
+      [...fields.map((f) =&gt; data[f]), id],
+    );
+    return rows[0] ? toEmployee(rows[0]) : null;
+  }
+
+  async delete(id) {
+    const { rowCount } = await this.pool.query(&#x27;DELETE FROM employees WHERE id = $1&#x27;, [id]);
+    return rowCount === 1;
+  }
+
+  /** Small summary for the dashboard cards. */
+  async stats() {
+    const { rows } = await this.pool.query(`
+      SELECT COUNT(*) AS total,
+             SUM(CASE WHEN active THEN 1 ELSE 0 END) AS active,
+             COALESCE(SUM(CASE WHEN active THEN salary ELSE 0 END), 0) AS payroll,
+             COUNT(DISTINCT department) AS departments
+      FROM employees`);
+    const r = rows[0];
+    return {
+      total: Number(r.total),
+      active: Number(r.active),
+      payroll: Number(r.payroll),
+      departments: Number(r.departments),
+    };
+  }
+}
+
+module.exports = { EmployeeRepository, FIELD_TO_COLUMN };
+</code></pre>
+<h3 class="file">A.24 &nbsp;web-app/src/routes/items.js</h3><pre><code>// REST endpoints required by the assignment:
+//   GET    /items          list (filters: ?search= &amp;department= &amp;active= &amp;sort= &amp;order=)
+//   GET    /items/:id      one employee
+//   POST   /items          create
+//   PUT    /items/:id      replace all fields
+//   PATCH  /items/:id      change some fields
+//   DELETE /items/:id      delete
+// &quot;items&quot; here are employees of the bank.
+const express = require(&#x27;express&#x27;);
+const { validateEmployee, parseId } = require(&#x27;../validation&#x27;);
+
+function itemsRouter(repository) {
+  const router = express.Router();
+
+  // Resolve :id once for every route that has it
+  router.param(&#x27;id&#x27;, (req, res, next, raw) =&gt; {
+    const id = parseId(raw);
+    if (id === null) return res.status(400).json({ error: &#x27;id must be a positive integer&#x27; });
+    req.employeeId = id;
+    return next();
+  });
+
+  router.get(&#x27;/&#x27;, async (req, res) =&gt; {
+    const { search, department, active, sort, order } = req.query;
+    const filters = { search, department, sort, order };
+    if (active === &#x27;true&#x27;) filters.active = true;
+    if (active === &#x27;false&#x27;) filters.active = false;
+    res.json(await repository.findAll(filters));
+  });
+
+  router.get(&#x27;/stats&#x27;, async (req, res) =&gt; {
+    res.json(await repository.stats());
+  });
+
+  router.get(&#x27;/:id&#x27;, async (req, res) =&gt; {
+    const employee = await repository.findById(req.employeeId);
+    if (!employee) return res.status(404).json({ error: `Employee ${req.employeeId} not found` });
+    return res.json(employee);
+  });
+
+  router.post(&#x27;/&#x27;, async (req, res) =&gt; {
+    const { value, errors } = validateEmployee(req.body);
+    if (errors.length) return res.status(400).json({ error: &#x27;Validation failed&#x27;, details: errors });
+    const created = await repository.create(value);
+    return res.status(201).location(`/items/${created.id}`).json(created);
+  });
+
+  const update = (partial) =&gt; async (req, res) =&gt; {
+    const { value, errors } = validateEmployee(req.body, { partial });
+    if (errors.length) return res.status(400).json({ error: &#x27;Validation failed&#x27;, details: errors });
+    if (!partial &amp;&amp; value.active === undefined) value.active = true;
+    const updated = await repository.update(req.employeeId, value);
+    if (!updated) return res.status(404).json({ error: `Employee ${req.employeeId} not found` });
+    return res.json(updated);
+  };
+  router.put(&#x27;/:id&#x27;, update(false));
+  router.patch(&#x27;/:id&#x27;, update(true));
+
+  router.delete(&#x27;/:id&#x27;, async (req, res) =&gt; {
+    const deleted = await repository.delete(req.employeeId);
+    if (!deleted) return res.status(404).json({ error: `Employee ${req.employeeId} not found` });
+    return res.status(204).end();
+  });
+
+  return router;
+}
+
+module.exports = { itemsRouter };
+</code></pre>
+<h3 class="file">A.25 &nbsp;web-app/scripts/init-db.js</h3><pre><code>// npm run db:init
+// Creates the database (if missing), the employees table and sample rows
+// from ../database/postgres-schema.sql.
+require(&#x27;dotenv&#x27;).config({ quiet: true });
+const fs = require(&#x27;fs&#x27;);
+const path = require(&#x27;path&#x27;);
+const { Client } = require(&#x27;pg&#x27;);
+
+const settings = {
+  host: process.env.PGHOST || &#x27;localhost&#x27;,
+  port: Number(process.env.PGPORT || 5432),
+  user: process.env.PGUSER || &#x27;postgres&#x27;,
+  password: process.env.PGPASSWORD || &#x27;&#x27;,
+};
+const database = process.env.PGDATABASE || &#x27;bankdb&#x27;;
+
+async function main() {
+  const admin = new Client({ ...settings, database: &#x27;postgres&#x27; });
+  await admin.connect();
+  const exists = await admin.query(&#x27;SELECT 1 FROM pg_database WHERE datname = $1&#x27;, [database]);
+  if (exists.rowCount === 0) {
+    await admin.query(`CREATE DATABASE &quot;${database.replace(/&quot;/g, &#x27;&#x27;)}&quot;`);
+    console.log(`Database ${database} created`);
+  }
+  await admin.end();
+
+  const sql = fs.readFileSync(path.join(__dirname, &#x27;..&#x27;, &#x27;..&#x27;, &#x27;database&#x27;, &#x27;postgres-schema.sql&#x27;), &#x27;utf8&#x27;);
+  const client = new Client({ ...settings, database });
+  await client.connect();
+  await client.query(sql);
+  const { rows } = await client.query(&#x27;SELECT COUNT(*) AS n FROM employees&#x27;);
+  console.log(`Table employees ready: ${rows[0].n} rows`);
+  await client.end();
+}
+
+main().catch((err) =&gt; {
+  console.error(&#x27;db:init failed:&#x27;, err.message);
+  process.exit(1);
+});
+</code></pre>
+<h3 class="file">A.26 &nbsp;web-app/public/index.html</h3><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Bank Employees · NK Bank&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class=&quot;topbar&quot;&gt;
+    &lt;div class=&quot;brand&quot;&gt;
+      &lt;span class=&quot;logo&quot; aria-hidden=&quot;true&quot;&gt;NK&lt;/span&gt;
+      &lt;div&gt;
+        &lt;h1&gt;Bank Employees&lt;/h1&gt;
+        &lt;p&gt;Staff register · PostgreSQL&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button id=&quot;addBtn&quot; class=&quot;btn primary&quot;&gt;+ Hire employee&lt;/button&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;section class=&quot;stats&quot; aria-label=&quot;Summary&quot;&gt;
+      &lt;div class=&quot;stat&quot;&gt;&lt;span class=&quot;label&quot;&gt;Employees&lt;/span&gt;&lt;strong id=&quot;statTotal&quot;&gt;–&lt;/strong&gt;&lt;/div&gt;
+      &lt;div class=&quot;stat&quot;&gt;&lt;span class=&quot;label&quot;&gt;Active&lt;/span&gt;&lt;strong id=&quot;statActive&quot;&gt;–&lt;/strong&gt;&lt;/div&gt;
+      &lt;div class=&quot;stat&quot;&gt;&lt;span class=&quot;label&quot;&gt;Departments&lt;/span&gt;&lt;strong id=&quot;statDepts&quot;&gt;–&lt;/strong&gt;&lt;/div&gt;
+      &lt;div class=&quot;stat&quot;&gt;&lt;span class=&quot;label&quot;&gt;Monthly payroll&lt;/span&gt;&lt;strong id=&quot;statPayroll&quot;&gt;–&lt;/strong&gt;&lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section class=&quot;toolbar&quot; aria-label=&quot;Filters&quot;&gt;
+      &lt;input id=&quot;search&quot; type=&quot;search&quot; placeholder=&quot;Search name, e-mail, position…&quot; aria-label=&quot;Search&quot;&gt;
+      &lt;select id=&quot;department&quot; aria-label=&quot;Department&quot;&gt;
+        &lt;option value=&quot;&quot;&gt;All departments&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;select id=&quot;active&quot; aria-label=&quot;Status&quot;&gt;
+        &lt;option value=&quot;&quot;&gt;Any status&lt;/option&gt;
+        &lt;option value=&quot;true&quot;&gt;Active&lt;/option&gt;
+        &lt;option value=&quot;false&quot;&gt;Inactive&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;form id=&quot;findForm&quot; class=&quot;find&quot;&gt;
+        &lt;input id=&quot;findId&quot; type=&quot;number&quot; min=&quot;1&quot; placeholder=&quot;Id&quot; aria-label=&quot;Find by id&quot;&gt;
+        &lt;button class=&quot;btn&quot;&gt;Find by id&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+
+    &lt;div class=&quot;table-wrap&quot;&gt;
+      &lt;table&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;
+            &lt;th data-sort=&quot;id&quot;&gt;Id&lt;/th&gt;
+            &lt;th data-sort=&quot;lastName&quot;&gt;Name&lt;/th&gt;
+            &lt;th&gt;Position&lt;/th&gt;
+            &lt;th data-sort=&quot;department&quot;&gt;Department&lt;/th&gt;
+            &lt;th&gt;Branch&lt;/th&gt;
+            &lt;th data-sort=&quot;salary&quot; class=&quot;num&quot;&gt;Salary, KZT&lt;/th&gt;
+            &lt;th data-sort=&quot;hireDate&quot;&gt;Hired&lt;/th&gt;
+            &lt;th&gt;Status&lt;/th&gt;
+            &lt;th class=&quot;actions-col&quot;&gt;&lt;span class=&quot;sr-only&quot;&gt;Actions&lt;/span&gt;&lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody id=&quot;rows&quot;&gt;&lt;/tbody&gt;
+      &lt;/table&gt;
+      &lt;p id=&quot;empty&quot; class=&quot;empty&quot; hidden&gt;No employees match these filters.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+
+  &lt;dialog id=&quot;dialog&quot;&gt;
+    &lt;form id=&quot;form&quot; method=&quot;dialog&quot; novalidate&gt;
+      &lt;h2 id=&quot;formTitle&quot;&gt;Hire employee&lt;/h2&gt;
+      &lt;div class=&quot;grid&quot;&gt;
+        &lt;label&gt;First name&lt;input name=&quot;firstName&quot; required maxlength=&quot;50&quot;&gt;&lt;/label&gt;
+        &lt;label&gt;Last name&lt;input name=&quot;lastName&quot; required maxlength=&quot;50&quot;&gt;&lt;/label&gt;
+        &lt;label class=&quot;wide&quot;&gt;E-mail&lt;input name=&quot;email&quot; type=&quot;email&quot; required maxlength=&quot;100&quot;&gt;&lt;/label&gt;
+        &lt;label&gt;Position
+          &lt;input name=&quot;position&quot; required maxlength=&quot;50&quot; list=&quot;positions&quot;&gt;
+        &lt;/label&gt;
+        &lt;label&gt;Department
+          &lt;input name=&quot;department&quot; required maxlength=&quot;50&quot; list=&quot;departments&quot;&gt;
+        &lt;/label&gt;
+        &lt;label&gt;Branch code&lt;input name=&quot;branchCode&quot; required placeholder=&quot;PTR-01&quot; pattern=&quot;[A-Za-z]{3}-\d{2}&quot;&gt;&lt;/label&gt;
+        &lt;label&gt;Salary, KZT&lt;input name=&quot;salary&quot; type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.01&quot; required&gt;&lt;/label&gt;
+        &lt;label&gt;Hire date&lt;input name=&quot;hireDate&quot; type=&quot;date&quot;&gt;&lt;/label&gt;
+        &lt;label class=&quot;check&quot;&gt;&lt;input name=&quot;active&quot; type=&quot;checkbox&quot; checked&gt; Active&lt;/label&gt;
+      &lt;/div&gt;
+      &lt;ul id=&quot;formErrors&quot; class=&quot;errors&quot; hidden&gt;&lt;/ul&gt;
+      &lt;div class=&quot;dialog-actions&quot;&gt;
+        &lt;button type=&quot;button&quot; id=&quot;cancelBtn&quot; class=&quot;btn&quot;&gt;Cancel&lt;/button&gt;
+        &lt;button type=&quot;submit&quot; class=&quot;btn primary&quot; id=&quot;saveBtn&quot;&gt;Save&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  &lt;/dialog&gt;
+
+  &lt;datalist id=&quot;positions&quot;&gt;
+    &lt;option&gt;Teller&lt;/option&gt;&lt;option&gt;Loan Officer&lt;/option&gt;&lt;option&gt;Branch Manager&lt;/option&gt;
+    &lt;option&gt;Risk Analyst&lt;/option&gt;&lt;option&gt;Customer Advisor&lt;/option&gt;&lt;option&gt;IT Specialist&lt;/option&gt;
+    &lt;option&gt;Accountant&lt;/option&gt;&lt;option&gt;Compliance Officer&lt;/option&gt;
+  &lt;/datalist&gt;
+  &lt;datalist id=&quot;departments&quot;&gt;
+    &lt;option&gt;Operations&lt;/option&gt;&lt;option&gt;Lending&lt;/option&gt;&lt;option&gt;Management&lt;/option&gt;
+    &lt;option&gt;Risk&lt;/option&gt;&lt;option&gt;Customer Service&lt;/option&gt;&lt;option&gt;IT&lt;/option&gt;&lt;option&gt;Finance&lt;/option&gt;
+  &lt;/datalist&gt;
+
+  &lt;div id=&quot;toast&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+  &lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h3 class="file">A.27 &nbsp;web-app/public/style.css</h3><pre><code>:root {
+  --ink: #16212e;
+  --muted: #5d6b7a;
+  --line: #dfe4ea;
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --brand: #0f5c4d;
+  --brand-ink: #ffffff;
+  --brand-soft: #e3f1ed;
+  --danger: #b3261e;
+  --danger-soft: #fbe9e7;
+  --radius: 10px;
+  font-family: &quot;Segoe UI&quot;, system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 32px; background: var(--card); border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.logo {
+  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 10px;
+  background: var(--brand); color: var(--brand-ink); font-weight: 700; letter-spacing: .5px;
+}
+.brand h1 { margin: 0; font-size: 20px; }
+.brand p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+
+main { max-width: 1200px; margin: 0 auto; padding: 24px 32px 48px; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+.stat {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 18px; display: flex; flex-direction: column; gap: 4px;
+}
+.stat .label { color: var(--muted); font-size: 13px; }
+.stat strong { font-size: 22px; font-variant-numeric: tabular-nums; }
+
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.toolbar #search { flex: 1 1 260px; }
+.find { display: flex; gap: 6px; margin-left: auto; }
+.find input { width: 80px; }
+
+input, select {
+  font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--card); color: var(--ink);
+}
+input:focus, select:focus, .btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+
+.btn {
+  font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); cursor: pointer;
+}
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.btn.primary:hover { filter: brightness(1.1); }
+.btn.small { padding: 4px 10px; font-size: 13px; }
+.btn.danger { color: var(--danger); }
+.btn.danger:hover { background: var(--danger-soft); border-color: var(--danger); }
+
+.table-wrap {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto;
+}
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); background: #fafbfc; }
+th[data-sort] { cursor: pointer; user-select: none; }
+th[data-sort]:hover { color: var(--ink); }
+th.sorted::after { content: &quot; ▲&quot;; }
+th.sorted.desc::after { content: &quot; ▼&quot;; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #f9fbfa; }
+tr.flash { animation: flash 1.6s ease-out; }
+@keyframes flash { from { background: var(--brand-soft); } to { background: transparent; } }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+td .sub { display: block; color: var(--muted); font-size: 12px; }
+.actions { display: flex; gap: 6px; justify-content: flex-end; }
+
+.badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 12px; border: 0; cursor: pointer; font: inherit; font-size: 12px; }
+.badge.on { background: var(--brand-soft); color: var(--brand); }
+.badge.off { background: #eceff2; color: var(--muted); }
+
+.empty { padding: 28px; text-align: center; color: var(--muted); margin: 0; }
+
+dialog {
+  border: none; border-radius: 14px; padding: 0; width: min(560px, 94vw);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+}
+dialog::backdrop { background: rgba(22, 33, 46, .45); }
+dialog form { padding: 22px 24px; }
+dialog h2 { margin: 0 0 16px; font-size: 18px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+.grid label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.grid label.wide { grid-column: 1 / -1; }
+.grid label.check { flex-direction: row; align-items: center; gap: 8px; color: var(--ink); }
+.errors { margin: 14px 0 0; padding: 10px 14px 10px 30px; border-radius: 8px; background: var(--danger-soft); color: var(--danger); font-size: 13px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+
+#toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 8px;
+  opacity: 0; transition: .25s; pointer-events: none; font-size: 14px;
+}
+#toast.show { opacity: 1; transform: translateX(-50%); }
+#toast.error { background: var(--danger); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+@media (max-width: 760px) {
+  .topbar, main { padding-left: 16px; padding-right: 16px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .grid { grid-template-columns: 1fr; }
+  .find { margin-left: 0; }
+}
+</code></pre>
+<h3 class="file">A.28 &nbsp;web-app/public/app.js</h3><pre><code>// Frontend for /items (bank employees): list, search, create, edit, delete.
+const API = &#x27;/items&#x27;;
+const $ = (id) =&gt; document.getElementById(id);
+
+const state = { sort: &#x27;id&#x27;, order: &#x27;asc&#x27;, editingId: null };
+const money = new Intl.NumberFormat(&#x27;ru-RU&#x27;, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+
+// ---------------------------------------------------------------- API helper
+async function api(method, url, body) {
+  const res = await fetch(url, {
+    method,
+    headers: body ? { &#x27;Content-Type&#x27;: &#x27;application/json&#x27; } : {},
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (res.status === 204) return null;
+  const data = await res.json().catch(() =&gt; ({}));
+  if (!res.ok) {
+    const err = new Error(data.error || `HTTP ${res.status}`);
+    err.details = data.details || [];
+    err.status = res.status;
+    throw err;
+  }
+  return data;
+}
+
+// ---------------------------------------------------------------- rendering
+function escapeHtml(text) {
+  return String(text).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g, (c) =&gt; ({
+    &#x27;&amp;&#x27;: &#x27;&amp;amp;&#x27;, &#x27;&lt;&#x27;: &#x27;&amp;lt;&#x27;, &#x27;&gt;&#x27;: &#x27;&amp;gt;&#x27;, &#x27;&quot;&#x27;: &#x27;&amp;quot;&#x27;, &quot;&#x27;&quot;: &#x27;&amp;#39;&#x27;,
+  }[c]));
+}
+
+function rowHtml(e) {
+  return `&lt;tr data-id=&quot;${e.id}&quot;&gt;
+    &lt;td&gt;${e.id}&lt;/td&gt;
+    &lt;td&gt;${escapeHtml(e.firstName)} ${escapeHtml(e.lastName)}&lt;span class=&quot;sub&quot;&gt;${escapeHtml(e.email)}&lt;/span&gt;&lt;/td&gt;
+    &lt;td&gt;${escapeHtml(e.position)}&lt;/td&gt;
+    &lt;td&gt;${escapeHtml(e.department)}&lt;/td&gt;
+    &lt;td&gt;${escapeHtml(e.branchCode)}&lt;/td&gt;
+    &lt;td class=&quot;num&quot;&gt;${money.format(e.salary)}&lt;/td&gt;
+    &lt;td&gt;${e.hireDate}&lt;/td&gt;
+    &lt;td&gt;&lt;button class=&quot;badge ${e.active ? &#x27;on&#x27; : &#x27;off&#x27;}&quot; data-act=&quot;toggle&quot;
+         title=&quot;Click to ${e.active ? &#x27;deactivate&#x27; : &#x27;activate&#x27;} (PATCH)&quot;&gt;${e.active ? &#x27;Active&#x27; : &#x27;Inactive&#x27;}&lt;/button&gt;&lt;/td&gt;
+    &lt;td&gt;&lt;div class=&quot;actions&quot;&gt;
+      &lt;button class=&quot;btn small&quot; data-act=&quot;edit&quot;&gt;Edit&lt;/button&gt;
+      &lt;button class=&quot;btn small danger&quot; data-act=&quot;delete&quot;&gt;Delete&lt;/button&gt;
+    &lt;/div&gt;&lt;/td&gt;
+  &lt;/tr&gt;`;
+}
+
+async function loadEmployees(flashId) {
+  const params = new URLSearchParams({ sort: state.sort, order: state.order });
+  if ($(&#x27;search&#x27;).value.trim()) params.set(&#x27;search&#x27;, $(&#x27;search&#x27;).value.trim());
+  if ($(&#x27;department&#x27;).value) params.set(&#x27;department&#x27;, $(&#x27;department&#x27;).value);
+  if ($(&#x27;active&#x27;).value) params.set(&#x27;active&#x27;, $(&#x27;active&#x27;).value);
+
+  try {
+    const list = await api(&#x27;GET&#x27;, `${API}?${params}`);
+    $(&#x27;rows&#x27;).innerHTML = list.map(rowHtml).join(&#x27;&#x27;);
+    $(&#x27;empty&#x27;).hidden = list.length &gt; 0;
+    if (flashId) document.querySelector(`tr[data-id=&quot;${flashId}&quot;]`)?.classList.add(&#x27;flash&#x27;);
+  } catch (err) {
+    toast(err.message, true);
+  }
+  loadStats();
+}
+
+async function loadStats() {
+  try {
+    const s = await api(&#x27;GET&#x27;, `${API}/stats`);
+    $(&#x27;statTotal&#x27;).textContent = s.total;
+    $(&#x27;statActive&#x27;).textContent = s.active;
+    $(&#x27;statDepts&#x27;).textContent = s.departments;
+    $(&#x27;statPayroll&#x27;).textContent = `${money.format(s.payroll)} ₸`;
+  } catch { /* cards just stay empty */ }
+}
+
+async function loadDepartments() {
+  const all = await api(&#x27;GET&#x27;, API).catch(() =&gt; []);
+  const current = $(&#x27;department&#x27;).value;
+  const names = [...new Set(all.map((e) =&gt; e.department))].sort();
+  $(&#x27;department&#x27;).innerHTML = &#x27;&lt;option value=&quot;&quot;&gt;All departments&lt;/option&gt;&#x27;
+    + names.map((d) =&gt; `&lt;option ${d === current ? &#x27;selected&#x27; : &#x27;&#x27;}&gt;${escapeHtml(d)}&lt;/option&gt;`).join(&#x27;&#x27;);
+}
+
+function markSortedHeader() {
+  document.querySelectorAll(&#x27;th[data-sort]&#x27;).forEach((th) =&gt; {
+    th.classList.toggle(&#x27;sorted&#x27;, th.dataset.sort === state.sort);
+    th.classList.toggle(&#x27;desc&#x27;, th.dataset.sort === state.sort &amp;&amp; state.order === &#x27;desc&#x27;);
+  });
+}
+
+let toastTimer;
+function toast(message, isError = false) {
+  const t = $(&#x27;toast&#x27;);
+  t.textContent = message;
+  t.className = `show${isError ? &#x27; error&#x27; : &#x27;&#x27;}`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() =&gt; { t.className = &#x27;&#x27;; }, 2800);
+}
+
+// ---------------------------------------------------------------- form
+function openForm(employee) {
+  const form = $(&#x27;form&#x27;);
+  form.reset();
+  $(&#x27;formErrors&#x27;).hidden = true;
+  state.editingId = employee ? employee.id : null;
+  $(&#x27;formTitle&#x27;).textContent = employee ? `Edit employee #${employee.id}` : &#x27;Hire employee&#x27;;
+  if (employee) {
+    for (const [key, value] of Object.entries(employee)) {
+      const input = form.elements[key];
+      if (!input) continue;
+      if (input.type === &#x27;checkbox&#x27;) input.checked = value;
+      else input.value = value;
+    }
+  } else {
+    form.elements.hireDate.value = new Date().toISOString().slice(0, 10);
+  }
+  $(&#x27;dialog&#x27;).showModal();
+  form.elements.firstName.focus();
+}
+
+function readForm() {
+  const f = $(&#x27;form&#x27;).elements;
+  const data = {
+    firstName: f.firstName.value,
+    lastName: f.lastName.value,
+    email: f.email.value,
+    position: f.position.value,
+    department: f.department.value,
+    branchCode: f.branchCode.value.toUpperCase(),
+    salary: f.salary.value === &#x27;&#x27; ? undefined : Number(f.salary.value),
+    active: f.active.checked,
+  };
+  if (f.hireDate.value) data.hireDate = f.hireDate.value;
+  return data;
+}
+
+function showErrors(messages) {
+  $(&#x27;formErrors&#x27;).innerHTML = messages.map((m) =&gt; `&lt;li&gt;${escapeHtml(m)}&lt;/li&gt;`).join(&#x27;&#x27;);
+  $(&#x27;formErrors&#x27;).hidden = false;
+}
+
+$(&#x27;form&#x27;).addEventListener(&#x27;submit&#x27;, async (ev) =&gt; {
+  ev.preventDefault();
+  const data = readForm();
+  try {
+    const saved = state.editingId
+      ? await api(&#x27;PUT&#x27;, `${API}/${state.editingId}`, data)
+      : await api(&#x27;POST&#x27;, API, data);
+    $(&#x27;dialog&#x27;).close();
+    toast(state.editingId ? `Employee #${saved.id} updated` : `Employee #${saved.id} hired`);
+    await loadDepartments();
+    loadEmployees(saved.id);
+  } catch (err) {
+    showErrors(err.details.length ? err.details : [err.message]);
+  }
+});
+
+$(&#x27;cancelBtn&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; $(&#x27;dialog&#x27;).close());
+$(&#x27;addBtn&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; openForm(null));
+
+// ---------------------------------------------------------------- table actions
+$(&#x27;rows&#x27;).addEventListener(&#x27;click&#x27;, async (ev) =&gt; {
+  const button = ev.target.closest(&#x27;button[data-act]&#x27;);
+  if (!button) return;
+  const id = Number(button.closest(&#x27;tr&#x27;).dataset.id);
+  try {
+    if (button.dataset.act === &#x27;edit&#x27;) {
+      openForm(await api(&#x27;GET&#x27;, `${API}/${id}`));
+    } else if (button.dataset.act === &#x27;toggle&#x27;) {
+      const active = button.classList.contains(&#x27;off&#x27;);
+      await api(&#x27;PATCH&#x27;, `${API}/${id}`, { active });
+      toast(`Employee #${id} ${active ? &#x27;activated&#x27; : &#x27;deactivated&#x27;}`);
+      loadEmployees(id);
+    } else if (button.dataset.act === &#x27;delete&#x27;) {
+      const name = button.closest(&#x27;tr&#x27;).children[1].firstChild.textContent.trim();
+      if (!confirm(`Delete employee #${id} (${name})? This cannot be undone.`)) return;
+      await api(&#x27;DELETE&#x27;, `${API}/${id}`);
+      toast(`Employee #${id} deleted`);
+      await loadDepartments();
+      loadEmployees();
+    }
+  } catch (err) {
+    toast(err.message, true);
+    if (err.status === 404) loadEmployees();
+  }
+});
+
+$(&#x27;findForm&#x27;).addEventListener(&#x27;submit&#x27;, async (ev) =&gt; {
+  ev.preventDefault();
+  const id = $(&#x27;findId&#x27;).value;
+  if (!id) return;
+  try {
+    openForm(await api(&#x27;GET&#x27;, `${API}/${id}`));
+  } catch (err) {
+    toast(err.message, true);
+  }
+});
+
+document.querySelectorAll(&#x27;th[data-sort]&#x27;).forEach((th) =&gt; th.addEventListener(&#x27;click&#x27;, () =&gt; {
+  if (state.sort === th.dataset.sort) state.order = state.order === &#x27;asc&#x27; ? &#x27;desc&#x27; : &#x27;asc&#x27;;
+  else { state.sort = th.dataset.sort; state.order = &#x27;asc&#x27;; }
+  markSortedHeader();
+  loadEmployees();
+}));
+
+let searchTimer;
+$(&#x27;search&#x27;).addEventListener(&#x27;input&#x27;, () =&gt; {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() =&gt; loadEmployees(), 250);
+});
+$(&#x27;department&#x27;).addEventListener(&#x27;change&#x27;, () =&gt; loadEmployees());
+$(&#x27;active&#x27;).addEventListener(&#x27;change&#x27;, () =&gt; loadEmployees());
+
+markSortedHeader();
+loadDepartments();
+loadEmployees();
+</code></pre>
+<h3 class="file">A.29 &nbsp;web-app/tests/items.test.js</h3><pre><code>// API tests: node --test tests/
+// Runs the real Express app against an in-memory PostgreSQL built from the same schema.
+const { test, before, after } = require(&#x27;node:test&#x27;);
+const assert = require(&#x27;node:assert/strict&#x27;);
+const { createMemoryPool } = require(&#x27;../scripts/memory-db&#x27;);
+const { EmployeeRepository } = require(&#x27;../src/repository/employeeRepository&#x27;);
+const { createApp } = require(&#x27;../src/app&#x27;);
+
+let server;
+let base;
+
+before(async () =&gt; {
+  const app = createApp(new EmployeeRepository(createMemoryPool()));
+  await new Promise((resolve) =&gt; { server = app.listen(0, resolve); });
+  base = `http://localhost:${server.address().port}`;
+});
+after(() =&gt; server.close());
+
+async function call(method, path, body) {
+  const res = await fetch(base + path, {
+    method,
+    headers: body !== undefined ? { &#x27;Content-Type&#x27;: &#x27;application/json&#x27; } : {},
+    body: body !== undefined ? (typeof body === &#x27;string&#x27; ? body : JSON.stringify(body)) : undefined,
+  });
+  const text = await res.text();
+  return { status: res.status, body: text ? JSON.parse(text) : null, headers: res.headers };
+}
+
+const newEmployee = {
+  firstName: &#x27;Madiyar&#x27;, lastName: &#x27;Seilkhan&#x27;, email: &#x27;m.seilkhan@nkbank.kz&#x27;,
+  position: &#x27;Teller&#x27;, department: &#x27;Operations&#x27;, branchCode: &#x27;ptr-01&#x27;,
+  salary: 350000, hireDate: &#x27;2025-09-01&#x27;,
+};
+
+test(&#x27;GET /items returns the seeded employees ordered by id&#x27;, async () =&gt; {
+  const r = await call(&#x27;GET&#x27;, &#x27;/items&#x27;);
+  assert.equal(r.status, 200);
+  assert.equal(r.body.length, 6);
+  assert.deepEqual(r.body.map((e) =&gt; e.id), [1, 2, 3, 4, 5, 6]);
+  assert.equal(r.body[0].firstName, &#x27;Aidos&#x27;);
+  assert.equal(typeof r.body[0].salary, &#x27;number&#x27;);
+  assert.equal(r.body[0].hireDate, &#x27;2019-03-11&#x27;);
+});
+
+test(&#x27;GET /items supports search, department, status and sort&#x27;, async () =&gt; {
+  assert.equal((await call(&#x27;GET&#x27;, &#x27;/items?search=teller&#x27;)).body.length, 1);
+  assert.equal((await call(&#x27;GET&#x27;, &#x27;/items?department=risk&#x27;)).body[0].lastName, &#x27;Omarova&#x27;);
+  assert.equal((await call(&#x27;GET&#x27;, &#x27;/items?active=false&#x27;)).body.length, 1);
+  const bySalary = (await call(&#x27;GET&#x27;, &#x27;/items?sort=salary&amp;order=desc&#x27;)).body;
+  assert.equal(bySalary[0].salary, 950000);
+  // unknown sort column is ignored, not injected into SQL
+  assert.equal((await call(&#x27;GET&#x27;, &#x27;/items?sort=salary;DROP TABLE employees&#x27;)).status, 200);
+});
+
+test(&#x27;GET /items/:id returns one employee, 404 and 400 otherwise&#x27;, async () =&gt; {
+  const ok = await call(&#x27;GET&#x27;, &#x27;/items/3&#x27;);
+  assert.equal(ok.status, 200);
+  assert.equal(ok.body.position, &#x27;Loan Officer&#x27;);
+  assert.equal((await call(&#x27;GET&#x27;, &#x27;/items/999&#x27;)).status, 404);
+  assert.equal((await call(&#x27;GET&#x27;, &#x27;/items/abc&#x27;)).status, 400);
+});
+
+test(&#x27;POST /items creates an employee (201) and normalises input&#x27;, async () =&gt; {
+  const r = await call(&#x27;POST&#x27;, &#x27;/items&#x27;, newEmployee);
+  assert.equal(r.status, 201);
+  assert.equal(r.body.id, 7);
+  assert.equal(r.body.branchCode, &#x27;PTR-01&#x27;);
+  assert.equal(r.body.active, true);
+  assert.equal(r.headers.get(&#x27;location&#x27;), &#x27;/items/7&#x27;);
+  assert.equal((await call(&#x27;GET&#x27;, &#x27;/items/7&#x27;)).body.email, &#x27;m.seilkhan@nkbank.kz&#x27;);
+});
+
+test(&#x27;POST /items rejects invalid data with 400 and a list of problems&#x27;, async () =&gt; {
+  const r = await call(&#x27;POST&#x27;, &#x27;/items&#x27;, { firstName: &#x27;X&#x27;, email: &#x27;not-an-email&#x27;, salary: -5, branchCode: &#x27;Petropavl&#x27; });
+  assert.equal(r.status, 400);
+  assert.ok(r.body.details.includes(&#x27;lastName is required&#x27;));
+  assert.ok(r.body.details.includes(&#x27;email is not valid&#x27;));
+  assert.ok(r.body.details.includes(&#x27;salary must be a number, 0 or more&#x27;));
+  assert.ok(r.body.details.includes(&#x27;branchCode must look like PTR-01&#x27;));
+
+  const future = await call(&#x27;POST&#x27;, &#x27;/items&#x27;, { ...newEmployee, email: &#x27;f@nkbank.kz&#x27;, hireDate: &#x27;2099-01-01&#x27; });
+  assert.equal(future.status, 400);
+  assert.equal((await call(&#x27;POST&#x27;, &#x27;/items&#x27;, &#x27;{broken json&#x27;)).status, 400);
+});
+
+test(&#x27;POST /items with a duplicate e-mail returns 409&#x27;, async () =&gt; {
+  const r = await call(&#x27;POST&#x27;, &#x27;/items&#x27;, newEmployee);
+  assert.equal(r.status, 409);
+});
+
+test(&#x27;PUT /items/:id replaces all fields&#x27;, async () =&gt; {
+  const r = await call(&#x27;PUT&#x27;, &#x27;/items/7&#x27;, {
+    ...newEmployee, position: &#x27;Loan Officer&#x27;, department: &#x27;Lending&#x27;, salary: 420000, active: true,
+  });
+  assert.equal(r.status, 200);
+  assert.equal(r.body.position, &#x27;Loan Officer&#x27;);
+  assert.equal(r.body.salary, 420000);
+  assert.equal((await call(&#x27;PUT&#x27;, &#x27;/items/7&#x27;, { firstName: &#x27;Only&#x27; })).status, 400);
+  assert.equal((await call(&#x27;PUT&#x27;, &#x27;/items/999&#x27;, newEmployee)).status, 404);
+});
+
+test(&#x27;PATCH /items/:id changes only the sent fields&#x27;, async () =&gt; {
+  const r = await call(&#x27;PATCH&#x27;, &#x27;/items/7&#x27;, { active: false, branchCode: &#x27;ast-01&#x27; });
+  assert.equal(r.status, 200);
+  assert.equal(r.body.active, false);
+  assert.equal(r.body.branchCode, &#x27;AST-01&#x27;);
+  assert.equal(r.body.position, &#x27;Loan Officer&#x27;);
+  assert.equal((await call(&#x27;PATCH&#x27;, &#x27;/items/7&#x27;, {})).status, 400);
+  assert.equal((await call(&#x27;PATCH&#x27;, &#x27;/items/999&#x27;, { active: true })).status, 404);
+});
+
+test(&#x27;GET /items/stats summarises active staff and payroll&#x27;, async () =&gt; {
+  const r = await call(&#x27;GET&#x27;, &#x27;/items/stats&#x27;);
+  assert.equal(r.status, 200);
+  assert.equal(r.body.total, 7);
+  assert.equal(r.body.active, 5);
+  assert.equal(r.body.payroll, 950000 + 320000 + 540000 + 680000 + 720000);
+});
+
+test(&#x27;DELETE /items/:id removes the employee (204), then 404&#x27;, async () =&gt; {
+  assert.equal((await call(&#x27;DELETE&#x27;, &#x27;/items/7&#x27;)).status, 204);
+  assert.equal((await call(&#x27;GET&#x27;, &#x27;/items/7&#x27;)).status, 404);
+  assert.equal((await call(&#x27;DELETE&#x27;, &#x27;/items/7&#x27;)).status, 404);
+});
+
+test(&#x27;unknown routes return JSON 404 and the UI is served&#x27;, async () =&gt; {
+  assert.equal((await call(&#x27;GET&#x27;, &#x27;/nope&#x27;)).status, 404);
+  const page = await fetch(`${base}/`);
+  assert.equal(page.status, 200);
+  assert.match(await page.text(), /Bank Employees/);
+});
+</code></pre>
+</section>
+</body></html>

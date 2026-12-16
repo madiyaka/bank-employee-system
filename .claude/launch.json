@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "bank-demo",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["web-app/scripts/demo-server.js"],
+      "port": 3000
+    },
+    {
+      "name": "bank-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "web-app", "start"],
+      "port": 3000
+    }
+  ]
+}

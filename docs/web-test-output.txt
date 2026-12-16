@@ -1,0 +1,13 @@
+# pass 11
+# fail 0
+ok 1 - GET /items returns the seeded employees ordered by id
+ok 2 - GET /items supports search, department, status and sort
+ok 3 - GET /items/:id returns one employee, 404 and 400 otherwise
+ok 4 - POST /items creates an employee (201) and normalises input
+ok 5 - POST /items rejects invalid data with 400 and a list of problems
+ok 6 - POST /items with a duplicate e-mail returns 409
+ok 7 - PUT /items/:id replaces all fields
+ok 8 - PATCH /items/:id changes only the sent fields
+ok 9 - GET /items/stats summarises active staff and payroll
+ok 10 - DELETE /items/:id removes the employee (204), then 404
+ok 11 - unknown routes return JSON 404 and the UI is served

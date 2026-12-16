@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bank Employees · NK Bank</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">NK</span>
+      <div>
+        <h1>Bank Employees</h1>
+        <p>Staff register · PostgreSQL</p>
+      </div>
+    </div>
+    <button id="addBtn" class="btn primary">+ Hire employee</button>
+  </header>
+
+  <main>
+    <section class="stats" aria-label="Summary">
+      <div class="stat"><span class="label">Employees</span><strong id="statTotal">–</strong></div>
+      <div class="stat"><span class="label">Active</span><strong id="statActive">–</strong></div>
+      <div class="stat"><span class="label">Departments</span><strong id="statDepts">–</strong></div>
+      <div class="stat"><span class="label">Monthly payroll</span><strong id="statPayroll">–</strong></div>
+    </section>
+
+    <section class="toolbar" aria-label="Filters">
+      <input id="search" type="search" placeholder="Search name, e-mail, position…" aria-label="Search">
+      <select id="department" aria-label="Department">
+        <option value="">All departments</option>
+      </select>
+      <select id="active" aria-label="Status">
+        <option value="">Any status</option>
+        <option value="true">Active</option>
+        <option value="false">Inactive</option>
+      </select>
+      <form id="findForm" class="find">
+        <input id="findId" type="number" min="1" placeholder="Id" aria-label="Find by id">
+        <button class="btn">Find by id</button>
+      </form>
+    </section>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="id">Id</th>
+            <th data-sort="lastName">Name</th>
+            <th>Position</th>
+            <th data-sort="department">Department</th>
+            <th>Branch</th>
+            <th data-sort="salary" class="num">Salary, KZT</th>
+            <th data-sort="hireDate">Hired</th>
+            <th>Status</th>
+            <th class="actions-col"><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" class="empty" hidden>No employees match these filters.</p>
+    </div>
+  </main>
+
+  <dialog id="dialog">
+    <form id="form" method="dialog" novalidate>
+      <h2 id="formTitle">Hire employee</h2>
+      <div class="grid">
+        <label>First name<input name="firstName" required maxlength="50"></label>
+        <label>Last name<input name="lastName" required maxlength="50"></label>
+        <label class="wide">E-mail<input name="email" type="email" required maxlength="100"></label>
+        <label>Position
+          <input name="position" required maxlength="50" list="positions">
+        </label>
+        <label>Department
+          <input name="department" required maxlength="50" list="departments">
+        </label>
+        <label>Branch code<input name="branchCode" required placeholder="PTR-01" pattern="[A-Za-z]{3}-\d{2}"></label>
+        <label>Salary, KZT<input name="salary" type="number" min="0" step="0.01" required></label>
+        <label>Hire date<input name="hireDate" type="date"></label>
+        <label class="check"><input name="active" type="checkbox" checked> Active</label>
+      </div>
+      <ul id="formErrors" class="errors" hidden></ul>
+      <div class="dialog-actions">
+        <button type="button" id="cancelBtn" class="btn">Cancel</button>
+        <button type="submit" class="btn primary" id="saveBtn">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <datalist id="positions">
+    <option>Teller</option><option>Loan Officer</option><option>Branch Manager</option>
+    <option>Risk Analyst</option><option>Customer Advisor</option><option>IT Specialist</option>
+    <option>Accountant</option><option>Compliance Officer</option>
+  </datalist>
+  <datalist id="departments">
+    <option>Operations</option><option>Lending</option><option>Management</option>
+    <option>Risk</option><option>Customer Service</option><option>IT</option><option>Finance</option>
+  </datalist>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "bank-employee-web",
+  "version": "1.0.0",
+  "description": "Employee in a Banking System - REST web service (Node.js + Express + PostgreSQL) with HTML/CSS/JS CRUD interface",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:init": "node scripts/init-db.js",
+    "test": "node --test tests/items.test.js",
+    "demo": "node scripts/demo-server.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "author": "Seilkhan Madiyar Kuanyshuly",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "pg-mem": "^3.0.14"
+  }
+}

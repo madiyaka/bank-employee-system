@@ -1,0 +1,8 @@
+node_modules/
+target/
+.env
+java-app/config.properties
+*.log
+.idea/
+*.iml
+out/

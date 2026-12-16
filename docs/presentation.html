@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>Employee in a Banking System — Seilkhan Madiyar</title><style>
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #1b2530; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; color: #16212e; }
+section { width: 1280px; height: 720px; padding: 56px 72px; background: #fff; position: relative;
+  overflow: hidden; break-after: page; margin: 0 auto 24px; display: flex; flex-direction: column; }
+section::after { content: counter(slide); counter-increment: slide; position: absolute; right: 32px; bottom: 22px; color: #8a96a3; font-size: 16px; }
+body { counter-reset: slide; }
+section::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: #0f5c4d; }
+h1 { font-size: 72px; line-height: 1.05; margin: 0 0 24px; }
+h2 { font-size: 40px; margin: 0 0 28px; }
+h3 { font-size: 24px; margin: 0 0 10px; color: #0f5c4d; }
+p { font-size: 22px; line-height: 1.45; margin: 0 0 12px; }
+code { font-family: Consolas, monospace; background: #eef3f1; padding: 0 5px; border-radius: 4px; font-size: .9em; }
+pre { margin: 0; background: #16212e; color: #e8eef4; padding: 20px 22px; border-radius: 10px; font-size: 17px; line-height: 1.5; }
+pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+pre .c { color: #8fd3bd; }
+.title { justify-content: center; background: linear-gradient(135deg, #ffffff 55%, #e3f1ed); }
+.kicker { color: #0f5c4d; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; font-size: 20px; }
+.lead { font-size: 28px; color: #3c4a58; }
+.who { margin-top: 40px; font-size: 22px; color: #3c4a58; }
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+.card { border: 1px solid #dfe4ea; border-radius: 14px; padding: 26px; background: #fafcfb; }
+.card p { font-size: 20px; }
+.num { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #0f5c4d; color: #fff; font-weight: 700; font-size: 20px; margin-bottom: 12px; }
+.note { margin-top: auto; color: #5d6b7a; font-size: 19px; }
+table { border-collapse: collapse; width: 100%; font-size: 21px; }
+th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid #dfe4ea; }
+th { color: #5d6b7a; font-size: 16px; text-transform: uppercase; letter-spacing: .5px; }
+.api td:nth-child(2) { font-family: Consolas, monospace; }
+.m { font-weight: 700; font-family: Consolas, monospace; width: 110px; }
+.get { color: #1a6fb5; } .post { color: #0f7a4d; } .put { color: #a86400; } .del { color: #b3261e; }
+.diagram { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.diagram svg { max-width: 100%; max-height: 560px; width: auto; height: 100%; }
+.points { margin: 0; padding-left: 26px; }
+.points li { font-size: 21px; line-height: 1.45; margin-bottom: 12px; }
+.big-list li { font-size: 26px; }
+.big { font-size: 34px; font-weight: 700; color: #0f5c4d; margin-top: 18px; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.shots img { width: 100%; border: 1px solid #dfe4ea; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+.end { justify-content: center; }
+@media screen { body { padding: 24px 0; } }
+@media print { body { background: #fff; } section { margin: 0; } }
+</style></head>
+<body><section class="title">
+  <p class="kicker">ICT creative exam · Topic №19</p>
+  <h1>Employee in a<br>Banking System</h1>
+  <p class="lead">Java Repository Pattern on PostgreSQL &amp; MongoDB<br>Node.js REST service with a web CRUD interface</p>
+  <p class="who"><b>Seilkhan Madiyar Kuanyshuly</b><br>ISU(US)-24-2-a · NKU named after M. Kozybayev · Petropavl 2026</p>
+</section><section>
+  <h2>Task and what I built</h2>
+  <div class="cols3">
+    <div class="card"><span class="num">1</span><h3>Java application</h3><p>CRUD on employees through the Repository Pattern. PostgreSQL ⇄ MongoDB switch without touching business logic.</p></div>
+    <div class="card"><span class="num">2</span><h3>Two databases</h3><p>PostgreSQL table <code>employees</code> and MongoDB collection <code>employees</code>, same 10 fields.</p></div>
+    <div class="card"><span class="num">3</span><h3>Web application</h3><p>Node.js + Express REST API <code>/items</code> over PostgreSQL, one-page HTML/CSS/JS interface.</p></div>
+  </div>
+  <p class="note">Everything runs locally on this laptop · tests: 9 JUnit runs + 11 API tests</p>
+</section><section>
+  <h2>The entity: Employee</h2>
+  <table class="attrs">
+    <tr><th>Field</th><th>Type</th><th>Rule</th></tr>
+    <tr><td>id</td><td>Long</td><td>SERIAL in PostgreSQL, counter in MongoDB</td></tr>
+    <tr><td>firstName, lastName</td><td>String</td><td>required</td></tr>
+    <tr><td>email</td><td>String</td><td>valid format, unique</td></tr>
+    <tr><td>position, department</td><td>String</td><td>Teller, Loan Officer… / Lending, Risk…</td></tr>
+    <tr><td>branchCode</td><td>String</td><td>format <code>PTR-01</code></td></tr>
+    <tr><td>salary</td><td>BigDecimal</td><td>≥ 0, NUMERIC(12,2)</td></tr>
+    <tr><td>hireDate</td><td>LocalDate</td><td>not in the future</td></tr>
+    <tr><td>active</td><td>boolean</td><td>inactive staff are left out of payroll</td></tr>
+  </table>
+</section><section>
+  <h2>Repository Pattern — class diagram</h2>
+  <div class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1026" width="1200" height="1026"
+     font-family="Consolas, 'Courier New', monospace" fill="#16212e">
+<title>UML class diagram — Employee in a Banking System</title>
+<defs>
+  <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" orient="auto">
+    <path d="M1 1 L11 6 L1 11 Z" fill="#fff" stroke="#44515f" stroke-width="1.2"/></marker>
+  <marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto">
+    <path d="M1 1 L11 6 L1 11" fill="none" stroke="#44515f" stroke-width="1.4"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<path d="M 605.0 240.0 L 605.0 172.0" fill="none" stroke="#44515f" stroke-width="1.4" marker-end="url(#tri)"/><text x="685" y="222" font-size="12" fill="#44515f" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">T = Employee, ID = Long</text>
+<path d="M 210.0 590.0 L 210.0 560.0 L 520.0 560.0 L 519.2 358.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M 605.0 590.0 L 605.0 358.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M 995.0 590.0 L 995.0 560.0 L 690.0 560.0 L 690.8 358.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M 390.0 171.9 L 415.0 171.9 L 415.0 281.3 L 440.0 281.3" fill="none" stroke="#44515f" stroke-width="1.4" marker-end="url(#open)"/><text x="428" y="275.3" font-size="12" fill="#44515f" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">1</text>
+<path d="M 770.0 275.4 L 810.0 275.4 L 810.0 203.8 L 850.0 203.8" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/><text x="810" y="290" font-size="12" fill="#44515f" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">«uses»</text>
+<path d="M 210.0 340.0 L 210.0 265.0" fill="none" stroke="#44515f" stroke-width="1.4" marker-end="url(#open)"/><text x="250" y="330" font-size="12" fill="#44515f" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">uses</text>
+<path d="M 390.0 472.8 L 405.0 472.8 L 405.0 820.0 L 330.0 820.0 L 330.0 840.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/><text x="405" y="800" font-size="12" fill="#44515f" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">«uses»</text>
+<path d="M 396.0 840.0 L 300.0 716.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<path d="M 564.0 840.0 L 560.6 750.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/><text x="558" y="815" font-size="12" fill="#44515f" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">«create»</text>
+<path d="M 732.0 840.0 L 925.0 699.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<path d="M 300.0 877.5 L 260.0 903.0" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<path d="M 780.0 877.5 L 810.0 876.8" fill="none" stroke="#44515f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<rect x="440" y="20" width="330" height="152" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="440" y="20" width="330" height="42" fill="#e3f1ed" stroke="#16212e" stroke-width="1.4"/>
+<text x="605.0" y="37.0" text-anchor="middle" font-size="12" font-style="italic">«interface»</text>
+<text x="605.0" y="54.0" text-anchor="middle" font-size="14" font-weight="700" font-style="italic">Repository&lt;T, ID&gt;</text>
+<text x="448" y="79.0" font-size="12.5">+ save(entity: T): T</text>
+<text x="448" y="96.0" font-size="12.5">+ findById(id: ID): Optional&lt;T&gt;</text>
+<text x="448" y="113.0" font-size="12.5">+ findAll(): List&lt;T&gt;</text>
+<text x="448" y="130.0" font-size="12.5">+ update(entity: T): boolean</text>
+<text x="448" y="147.0" font-size="12.5">+ deleteById(id: ID): boolean</text>
+<text x="448" y="164.0" font-size="12.5">+ count(): long</text>
+<rect x="440" y="240" width="330" height="118" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="440" y="240" width="330" height="42" fill="#e3f1ed" stroke="#16212e" stroke-width="1.4"/>
+<text x="605.0" y="257.0" text-anchor="middle" font-size="12" font-style="italic">«interface»</text>
+<text x="605.0" y="274.0" text-anchor="middle" font-size="14" font-weight="700" font-style="italic">EmployeeRepository</text>
+<text x="448" y="299.0" font-size="12.5">+ findByDepartment(d: String): List&lt;Employee&gt;</text>
+<text x="448" y="316.0" font-size="12.5">+ findByEmail(e: String): Optional&lt;Employee&gt;</text>
+<text x="448" y="333.0" font-size="12.5">+ storageName(): String</text>
+<text x="448" y="350.0" font-size="12.5">+ close(): void</text>
+<rect x="850" y="20" width="320" height="245" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="850" y="20" width="320" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
+<text x="1010.0" y="37.0" text-anchor="middle" font-size="14" font-weight="700">Employee</text>
+<text x="858" y="62.0" font-size="12.5">- id: Long</text>
+<text x="858" y="79.0" font-size="12.5">- firstName: String</text>
+<text x="858" y="96.0" font-size="12.5">- lastName: String</text>
+<text x="858" y="113.0" font-size="12.5">- email: String</text>
+<text x="858" y="130.0" font-size="12.5">- position: String</text>
+<text x="858" y="147.0" font-size="12.5">- department: String</text>
+<text x="858" y="164.0" font-size="12.5">- branchCode: String</text>
+<text x="858" y="181.0" font-size="12.5">- salary: BigDecimal</text>
+<text x="858" y="198.0" font-size="12.5">- hireDate: LocalDate</text>
+<text x="858" y="215.0" font-size="12.5">- active: boolean</text>
+<line x1="850" y1="223" x2="1170" y2="223" stroke="#16212e" stroke-width="1.2"/>
+<text x="858" y="240.0" font-size="12.5">+ getFullName(): String</text>
+<text x="858" y="257.0" font-size="12.5">+ getters / setters, toString()</text>
+<rect x="30" y="20" width="360" height="245" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="30" y="20" width="360" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
+<text x="210.0" y="37.0" text-anchor="middle" font-size="14" font-weight="700">EmployeeService</text>
+<text x="38" y="62.0" font-size="12.5">- repository: EmployeeRepository</text>
+<line x1="30" y1="70" x2="390" y2="70" stroke="#16212e" stroke-width="1.2"/>
+<text x="38" y="87.0" font-size="12.5">+ EmployeeService(repo: EmployeeRepository)</text>
+<text x="38" y="104.0" font-size="12.5">+ hire(e: Employee): Employee</text>
+<text x="38" y="121.0" font-size="12.5">+ listAll(): List&lt;Employee&gt;</text>
+<text x="38" y="138.0" font-size="12.5">+ getById(id: long): Employee</text>
+<text x="38" y="155.0" font-size="12.5">+ listByDepartment(d: String): List&lt;Employee&gt;</text>
+<text x="38" y="172.0" font-size="12.5">+ updateEmployee(e: Employee): Employee</text>
+<text x="38" y="189.0" font-size="12.5">+ raiseSalary(id: long, pct: double): Employee</text>
+<text x="38" y="206.0" font-size="12.5">+ transfer(id: long, branch: String): Employee</text>
+<text x="38" y="223.0" font-size="12.5">+ deactivate(id: long): Employee</text>
+<text x="38" y="240.0" font-size="12.5">+ fire(id: long): void</text>
+<text x="38" y="257.0" font-size="12.5">+ monthlyPayroll(): BigDecimal</text>
+<rect x="30" y="340" width="360" height="177" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="30" y="340" width="360" height="42" fill="#f3eefb" stroke="#16212e" stroke-width="1.4"/>
+<text x="210.0" y="357.0" text-anchor="middle" font-size="12" font-style="italic">«client / console UI»</text>
+<text x="210.0" y="374.0" text-anchor="middle" font-size="14" font-weight="700">Main</text>
+<text x="38" y="399.0" font-size="12.5">- config: AppConfig</text>
+<text x="38" y="416.0" font-size="12.5">- repository: EmployeeRepository</text>
+<text x="38" y="433.0" font-size="12.5">- service: EmployeeService</text>
+<line x1="30" y1="441" x2="390" y2="441" stroke="#16212e" stroke-width="1.2"/>
+<text x="38" y="458.0" font-size="12.5">+ main(args: String[]): void</text>
+<text x="38" y="475.0" font-size="12.5">- connect(type: StorageType): void</text>
+<text x="38" y="492.0" font-size="12.5">- menu(): void</text>
+<text x="38" y="509.0" font-size="12.5">~ runDemo(s: EmployeeService): void</text>
+<rect x="30" y="590" width="360" height="126" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="30" y="590" width="360" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
+<text x="210.0" y="607.0" text-anchor="middle" font-size="14" font-weight="700">PostgresEmployeeRepository</text>
+<text x="38" y="632.0" font-size="12.5">- connection: java.sql.Connection</text>
+<line x1="30" y1="640" x2="390" y2="640" stroke="#16212e" stroke-width="1.2"/>
+<text x="38" y="657.0" font-size="12.5">+ PostgresEmployeeRepository(url, user, pwd)</text>
+<text x="38" y="674.0" font-size="12.5">+ save / findById / findAll / update</text>
+<text x="38" y="691.0" font-size="12.5">+ deleteById / count / findByDepartment</text>
+<text x="38" y="708.0" font-size="12.5">- mapRow(rs: ResultSet): Employee</text>
+<rect x="420" y="590" width="370" height="160" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="420" y="590" width="370" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
+<text x="605.0" y="607.0" text-anchor="middle" font-size="14" font-weight="700">MongoEmployeeRepository</text>
+<text x="428" y="632.0" font-size="12.5">- client: MongoClient</text>
+<text x="428" y="649.0" font-size="12.5">- employees: MongoCollection&lt;Document&gt;</text>
+<text x="428" y="666.0" font-size="12.5">- counters: MongoCollection&lt;Document&gt;</text>
+<line x1="420" y1="674" x2="790" y2="674" stroke="#16212e" stroke-width="1.2"/>
+<text x="428" y="691.0" font-size="12.5">+ MongoEmployeeRepository(uri, dbName)</text>
+<text x="428" y="708.0" font-size="12.5">+ save / findById / findAll / update ...</text>
+<text x="428" y="725.0" font-size="12.5">- nextId(): long   // $inc in counters</text>
+<text x="428" y="742.0" font-size="12.5">- toDocument(e) / toEmployee(d)</text>
+<rect x="820" y="590" width="350" height="109" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="820" y="590" width="350" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
+<text x="995.0" y="607.0" text-anchor="middle" font-size="14" font-weight="700">InMemoryEmployeeRepository</text>
+<text x="828" y="632.0" font-size="12.5">- store: Map&lt;Long, Employee&gt;</text>
+<text x="828" y="649.0" font-size="12.5">- sequence: AtomicLong</text>
+<line x1="820" y1="657" x2="1170" y2="657" stroke="#16212e" stroke-width="1.2"/>
+<text x="828" y="674.0" font-size="12.5">+ save / findById / findAll / update ...</text>
+<text x="828" y="691.0" font-size="12.5">// tests and demo without a database</text>
+<rect x="300" y="840" width="480" height="75" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="300" y="840" width="480" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
+<text x="540.0" y="857.0" text-anchor="middle" font-size="14" font-weight="700">RepositoryFactory</text>
+<line x1="300" y1="890" x2="780" y2="890" stroke="#16212e" stroke-width="1.2"/>
+<text x="308" y="907.0" font-size="12.5">+ create(type: StorageType, cfg: AppConfig): EmployeeRepository</text>
+<rect x="30" y="840" width="230" height="126" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="30" y="840" width="230" height="42" fill="#fdf3e1" stroke="#16212e" stroke-width="1.4"/>
+<text x="145.0" y="857.0" text-anchor="middle" font-size="12" font-style="italic">«enumeration»</text>
+<text x="145.0" y="874.0" text-anchor="middle" font-size="14" font-weight="700">StorageType</text>
+<text x="38" y="899.0" font-size="12.5">POSTGRES</text>
+<text x="38" y="916.0" font-size="12.5">MONGO</text>
+<text x="38" y="933.0" font-size="12.5">MEMORY</text>
+<line x1="30" y1="941" x2="260" y2="941" stroke="#16212e" stroke-width="1.2"/>
+<text x="38" y="958.0" font-size="12.5">+ parse(v: String): StorageType</text>
+<rect x="810" y="840" width="360" height="92" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
+<rect x="810" y="840" width="360" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
+<text x="990.0" y="857.0" text-anchor="middle" font-size="14" font-weight="700">AppConfig</text>
+<text x="818" y="882.0" font-size="12.5">- props: Properties</text>
+<line x1="810" y1="890" x2="1170" y2="890" stroke="#16212e" stroke-width="1.2"/>
+<text x="818" y="907.0" font-size="12.5">+ load(): AppConfig</text>
+<text x="818" y="924.0" font-size="12.5">+ get(key: String): String  // env wins</text>
+<text x="600.0" y="1006" text-anchor="middle" font-size="13" fill="#44515f">EmployeeService and Main depend only on the EmployeeRepository interface; RepositoryFactory is the single place that creates a concrete repository.</text>
+</svg></div>
+</section><section>
+  <h2>Switching the database = one setting</h2>
+  <div class="cols2">
+<pre><code><span class="c">// Main.java — the client never names a database class</span>
+EmployeeRepository repository =
+    RepositoryFactory.create(type, config);
+EmployeeService service =
+    new EmployeeService(repository);
+
+service.hire(employee);      <span class="c">// polymorphic call</span>
+service.raiseSalary(id, 10);
+service.fire(id);</code></pre>
+    <ul class="points">
+      <li><code>db.type=postgres</code> or <code>mongo</code> in config, or a program argument</li>
+      <li>menu item 11 switches storage while running</li>
+      <li><code>RepositoryFactory</code> is the only place with <code>new PostgresEmployeeRepository</code> / <code>new MongoEmployeeRepository</code></li>
+      <li>a 3rd implementation (in-memory) proves it: the same tests pass on all of them</li>
+    </ul>
+  </div>
+</section><section>
+  <h2>Two databases, one record</h2>
+  <div class="cols2">
+    <div><h3>PostgreSQL · table</h3>
+<pre><code>CREATE TABLE employees (
+  id          SERIAL PRIMARY KEY,
+  first_name  VARCHAR(50) NOT NULL,
+  ...
+  email       VARCHAR(100) NOT NULL UNIQUE,
+  salary      NUMERIC(12,2) CHECK (salary &gt;= 0),
+  hire_date   DATE NOT NULL,
+  active      BOOLEAN NOT NULL DEFAULT TRUE);</code></pre>
+      <p>JDBC <code>PreparedStatement</code>, <code>INSERT … RETURNING id</code></p></div>
+    <div><h3>MongoDB · collection</h3>
+<pre><code>{ _id: 7, firstName: "Madiyar",
+  lastName: "Seilkhan",
+  email: "m.seilkhan@nkbank.kz",
+  position: "Teller", branchCode: "PTR-01",
+  salary: 350000.0, hireDate: "2026-12-16",
+  active: true }</code></pre>
+      <p><code>$jsonSchema</code> validator, unique index, ids from <code>counters</code> with atomic <code>$inc</code></p></div>
+  </div>
+</section><section>
+  <h2>Deployment</h2>
+  <div class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1290 650" width="1290" height="650"
+     font-family="Consolas, 'Courier New', monospace" fill="#16212e">
+<title>UML deployment diagram — Employee in a Banking System</title>
+<rect width="100%" height="100%" fill="#fff"/>
+
+<path d="M30 60 l14 -14 h300 v230 l-14 14" fill="#dfe6ee" stroke="#16212e" stroke-width="1.4"/>
+<path d="M330 60 l14 -14" stroke="#16212e" stroke-width="1.4"/>
+<rect x="30" y="60" width="300" height="230" fill="#f6f8fb" stroke="#16212e" stroke-width="1.4"/>
+<text x="180.0" y="82" text-anchor="middle" font-size="12" font-style="italic">«device»</text>
+<text x="180.0" y="100" text-anchor="middle" font-size="15" font-weight="700">Client PC</text>
+<rect x="50" y="120" width="260" height="78" rx="3" fill="#fff" stroke="#16212e" stroke-width="1.2"/>
+<path d="M288 126 h10 l6 6 v14 h-16 z M298 126 v6 h6" fill="#fff" stroke="#16212e" stroke-width="1"/>
+<text x="60" y="137" font-size="11.5" font-style="italic">«execution environment»</text>
+<text x="60" y="155" font-size="13.5" font-weight="700">Web browser</text>
+<text x="60" y="174" font-size="12">index.html, style.css, app.js</text>
+<text x="60" y="191" font-size="12">fetch() → JSON</text>
+
+<path d="M400 60 l14 -14 h420 v530 l-14 14" fill="#dfe6ee" stroke="#16212e" stroke-width="1.4"/>
+<path d="M820 60 l14 -14" stroke="#16212e" stroke-width="1.4"/>
+<rect x="400" y="60" width="420" height="530" fill="#f6f8fb" stroke="#16212e" stroke-width="1.4"/>
+<text x="610.0" y="82" text-anchor="middle" font-size="12" font-style="italic">«device» Windows 11</text>
+<text x="610.0" y="100" text-anchor="middle" font-size="15" font-weight="700">Application server (laptop)</text>
+<rect x="420" y="120" width="380" height="129" rx="3" fill="#fff" stroke="#16212e" stroke-width="1.2"/>
+<path d="M778 126 h10 l6 6 v14 h-16 z M788 126 v6 h6" fill="#fff" stroke="#16212e" stroke-width="1"/>
+<text x="430" y="137" font-size="11.5" font-style="italic">«execution environment»</text>
+<text x="430" y="155" font-size="13.5" font-weight="700">Node.js 22 runtime</text>
+<text x="430" y="174" font-size="12">server.js → Express 5 app (port 3000)</text>
+<text x="430" y="191" font-size="12">routes/items.js   REST /items</text>
+<text x="430" y="208" font-size="12">repository/employeeRepository.js</text>
+<text x="430" y="225" font-size="12">pg Pool (node-postgres)</text>
+<text x="430" y="242" font-size="12">public/  static frontend files</text>
+<rect x="420" y="340" width="380" height="112" rx="3" fill="#fff" stroke="#16212e" stroke-width="1.2"/>
+<path d="M778 346 h10 l6 6 v14 h-16 z M788 346 v6 h6" fill="#fff" stroke="#16212e" stroke-width="1"/>
+<text x="430" y="357" font-size="11.5" font-style="italic">«execution environment»</text>
+<text x="430" y="375" font-size="13.5" font-weight="700">JVM (Java 17+)</text>
+<text x="430" y="394" font-size="12">bank-employee-repository.jar</text>
+<text x="430" y="411" font-size="12">Main → EmployeeService → EmployeeRepository</text>
+<text x="430" y="428" font-size="12">PostgreSQL JDBC driver 42.7</text>
+<text x="430" y="445" font-size="12">MongoDB Java sync driver 5.6</text>
+
+<path d="M970 60 l14 -14 h290 v230 l-14 14" fill="#dfe6ee" stroke="#16212e" stroke-width="1.4"/>
+<path d="M1260 60 l14 -14" stroke="#16212e" stroke-width="1.4"/>
+<rect x="970" y="60" width="290" height="230" fill="#f6f8fb" stroke="#16212e" stroke-width="1.4"/>
+<text x="1115.0" y="82" text-anchor="middle" font-size="12" font-style="italic">«database server» 16/18</text>
+<text x="1115.0" y="100" text-anchor="middle" font-size="15" font-weight="700">PostgreSQL server</text>
+<rect x="990" y="120" width="250" height="95" rx="3" fill="#fff" stroke="#16212e" stroke-width="1.2"/>
+<path d="M1218 126 h10 l6 6 v14 h-16 z M1228 126 v6 h6" fill="#fff" stroke="#16212e" stroke-width="1"/>
+<text x="1000" y="137" font-size="11.5" font-style="italic">«schema»</text>
+<text x="1000" y="155" font-size="13.5" font-weight="700">bankdb</text>
+<text x="1000" y="174" font-size="12">table: employees</text>
+<text x="1000" y="191" font-size="12">id SERIAL PK, 9 columns</text>
+<text x="1000" y="208" font-size="12">UNIQUE(email), CHECK(salary≥0)</text>
+
+<path d="M970 360 l14 -14 h290 v230 l-14 14" fill="#dfe6ee" stroke="#16212e" stroke-width="1.4"/>
+<path d="M1260 360 l14 -14" stroke="#16212e" stroke-width="1.4"/>
+<rect x="970" y="360" width="290" height="230" fill="#f6f8fb" stroke="#16212e" stroke-width="1.4"/>
+<text x="1115.0" y="382" text-anchor="middle" font-size="12" font-style="italic">«database server» local / Atlas</text>
+<text x="1115.0" y="400" text-anchor="middle" font-size="15" font-weight="700">MongoDB server</text>
+<rect x="990" y="420" width="250" height="95" rx="3" fill="#fff" stroke="#16212e" stroke-width="1.2"/>
+<path d="M1218 426 h10 l6 6 v14 h-16 z M1228 426 v6 h6" fill="#fff" stroke="#16212e" stroke-width="1"/>
+<text x="1000" y="437" font-size="11.5" font-style="italic">«database»</text>
+<text x="1000" y="455" font-size="13.5" font-weight="700">bankdb</text>
+<text x="1000" y="474" font-size="12">collection: employees</text>
+<text x="1000" y="491" font-size="12">collection: counters</text>
+<text x="1000" y="508" font-size="12">$jsonSchema validator</text>
+<path d="M 330 175 L 400 175" fill="none" stroke="#44515f" stroke-width="1.6"/><text x="372" y="166" text-anchor="middle" font-size="12.5" fill="#16212e" paint-order="stroke" stroke="#fff" stroke-width="5">HTTP</text><text x="372" y="182" text-anchor="middle" font-size="11.5" fill="#44515f" paint-order="stroke" stroke="#fff" stroke-width="5">:3000</text>
+<path d="M 800 160 L 970 160" fill="none" stroke="#44515f" stroke-width="1.6"/><text x="900" y="151" text-anchor="middle" font-size="12.5" fill="#16212e" paint-order="stroke" stroke="#fff" stroke-width="5">TCP/IP (pg)</text><text x="900" y="167" text-anchor="middle" font-size="11.5" fill="#44515f" paint-order="stroke" stroke="#fff" stroke-width="5">:5432</text>
+<path d="M 800 400 L 900 400 L 900 240 L 970 240" fill="none" stroke="#44515f" stroke-width="1.6"/><text x="900" y="320" text-anchor="middle" font-size="12.5" fill="#16212e" paint-order="stroke" stroke="#fff" stroke-width="5">JDBC</text><text x="900" y="336" text-anchor="middle" font-size="11.5" fill="#44515f" paint-order="stroke" stroke="#fff" stroke-width="5">:5432</text>
+<path d="M 800 430 L 900 430 L 900 470 L 970 470" fill="none" stroke="#44515f" stroke-width="1.6"/><text x="900" y="491" text-anchor="middle" font-size="12.5" fill="#16212e" paint-order="stroke" stroke="#fff" stroke-width="5">MongoDB wire</text><text x="900" y="507" text-anchor="middle" font-size="11.5" fill="#44515f" paint-order="stroke" stroke="#fff" stroke-width="5">:27017 / TLS</text>
+<text x="645.0" y="628" text-anchor="middle" font-size="13" fill="#44515f">The web service uses PostgreSQL only; the Java application can use PostgreSQL or MongoDB (chosen by db.type).</text>
+</svg></div>
+</section><section>
+  <h2>Web service — REST API</h2>
+  <table class="api">
+    <tr><th>Method</th><th>Endpoint</th><th>Result</th></tr>
+    <tr><td class="m get">GET</td><td>/items?search=&amp;department=&amp;active=&amp;sort=</td><td>200 list</td></tr>
+    <tr><td class="m get">GET</td><td>/items/:id</td><td>200 · 404 · 400</td></tr>
+    <tr><td class="m post">POST</td><td>/items</td><td>201 + Location · 400 · 409 duplicate e-mail</td></tr>
+    <tr><td class="m put">PUT</td><td>/items/:id</td><td>200 · 400 · 404</td></tr>
+    <tr><td class="m put">PATCH</td><td>/items/:id</td><td>200 — only sent fields change</td></tr>
+    <tr><td class="m del">DELETE</td><td>/items/:id</td><td>204 · 404</td></tr>
+  </table>
+  <p class="note">Express 5 + pg · routes → validation → repository (only file with SQL) · parameterised queries, sort whitelist</p>
+</section><section>
+  <h2>Web interface</h2>
+  <div class="shots">
+    <img src="screenshots/ui-list.jpg" alt="Employee list">
+    <img src="screenshots/ui-edit.jpg" alt="Edit form">
+  </div>
+  <p class="note">Search · filters · sortable columns · status badge = PATCH · confirm before delete · no page reloads</p>
+</section><section>
+  <h2>Testing</h2>
+  <div class="cols2">
+    <div class="card"><h3>Java · JUnit 5</h3>
+      <p>Each test runs for every <code>StorageType</code>: full CRUD cycle, business rules, payroll.</p>
+      <p class="big">3 tests × 3 storages</p></div>
+    <div class="card"><h3>Node.js · node:test</h3>
+      <p>Real Express app on an in-memory PostgreSQL built from the same schema file.</p>
+      <p class="big">11 / 11 passed</p></div>
+  </div>
+</section><section class="title end">
+  <h2>Conclusion</h2>
+  <ul class="points big-list">
+    <li>Interface + factory → the storage is replaceable, business logic untouched</li>
+    <li>Same Employee record in PostgreSQL and MongoDB, validated in code and in the database</li>
+    <li>REST service with all CRUD endpoints and a working web interface</li>
+  </ul>
+  <p class="lead">Now — live demo. Thank you!</p>
+</section><script>
+// keyboard navigation in the browser: arrows / PageUp / PageDown / Space
+const s = [...document.querySelectorAll('section')]; let i = 0;
+const go = (n) => { i = Math.max(0, Math.min(s.length - 1, n)); s[i].scrollIntoView({behavior: 'smooth', block: 'center'}); };
+addEventListener('keydown', (e) => {
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(i + 1); }
+  if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(i - 1); }
+});
+</script></body></html>
