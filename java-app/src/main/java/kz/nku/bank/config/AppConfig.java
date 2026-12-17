@@ -28,10 +28,13 @@ public final class AppConfig {
             if (in != null) {
                 config.props.load(in);
             }
-            Path local = Path.of("config.properties");
-            if (Files.exists(local)) {
-                try (Reader reader = Files.newBufferedReader(local)) {
-                    config.props.load(reader);
+            // Works when started from java-app/ (Maven) and from the project root (IntelliJ)
+            for (Path local : new Path[]{Path.of("config.properties"), Path.of("java-app", "config.properties")}) {
+                if (Files.exists(local)) {
+                    try (Reader reader = Files.newBufferedReader(local)) {
+                        config.props.load(reader);
+                    }
+                    break;
                 }
             }
         } catch (IOException e) {
