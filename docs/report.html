@@ -1045,7 +1045,8 @@ public class EmployeeMongodbImplementation implements IEmployeeRepository {
             this.counters = db.getCollection(&quot;counters&quot;);
             db.runCommand(new Document(&quot;ping&quot;, 1)); // fail fast if the server is unreachable
         } catch (MongoException e) {
-            throw new RepositoryException(&quot;Cannot connect to MongoDB at &quot; + uri, e);
+            throw new RepositoryException(&quot;Cannot connect to MongoDB at &quot; + uri.replaceAll(&quot;//[^@/]*@&quot;, &quot;//***@&quot;)
+                    + &quot; (Atlas: check Network Access / IP list)&quot;, e);
         }
     }
 
