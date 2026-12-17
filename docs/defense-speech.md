@@ -23,14 +23,14 @@ in the payroll.
 
 **[4] Class diagram**
 This is the core of the Java part. At the top is a generic interface `Repository<T, ID>` with save,
-findById, findAll, update, deleteById and count. `EmployeeRepository` extends it with two employee
+findById, findAll, update, deleteById and count. `IEmployeeRepository` extends it with two employee
 queries — by department and by e-mail. Below are three implementations: PostgreSQL, MongoDB and an
 in-memory one. `EmployeeService` on the left holds only a reference of the interface type. It has the
 business operations: hire, raise salary, transfer to another branch, deactivate, fire and payroll.
 
 **[5] Switching**
 Here is how the switch works. `RepositoryFactory` is the only class that creates a concrete repository.
-The service receives an `EmployeeRepository` and calls its methods — that is polymorphism: the same call
+The service receives an `IEmployeeRepository` and calls its methods — that is polymorphism: the same call
 `service.hire()` goes to PostgreSQL or to MongoDB depending on the object behind the interface.
 The choice is one setting, `db.type`, or a program argument, and menu item eleven switches it while the
 program is running. The in-memory implementation proves the design: the same JUnit tests run on all three.
@@ -57,7 +57,7 @@ a PATCH, and delete with confirmation. Everything updates without reloading the 
 
 **[10] Testing**
 For Java, three JUnit tests run for each storage type: the full CRUD cycle, the business rules and the
-payroll. For the web service, eleven API tests start the real server and call every endpoint. All pass.
+payroll. For the web service, twelve API tests start the real server and call every endpoint. All pass.
 
 **[11] Conclusion**
 To sum up: an interface plus a factory made the database replaceable without touching business logic;
@@ -88,7 +88,7 @@ Prepare before the defense: PostgreSQL service running, MongoDB running (or Atla
 - **What is the Repository Pattern?** A layer that hides how data is stored behind an interface with
   collection-like methods; the rest of the program works with objects, not SQL or BSON.
 - **Where is polymorphism?** `EmployeeService.repository` has the interface type; at runtime it is a
-  `PostgresEmployeeRepository` or `MongoEmployeeRepository`, and the overridden methods are called.
+  `EmployeePostgresqlImplementation` or `EmployeeMongodbImplementation`, and the overridden methods are called.
 - **Why a factory?** So exactly one place knows the concrete classes (open/closed principle).
 - **Why BigDecimal for salary?** `double` cannot store money exactly; NUMERIC ↔ BigDecimal keeps cents.
 - **PUT vs PATCH?** PUT sends the whole object (all fields required); PATCH sends only changed fields.

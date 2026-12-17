@@ -86,7 +86,7 @@ def class_diagram():
         "+ update(entity: T): boolean",
         "+ deleteById(id: ID): boolean",
         "+ count(): long"])
-    erepo = Box(440, 240, 330, "EmployeeRepository", "interface", "«interface»", methods=[
+    erepo = Box(440, 240, 330, "IEmployeeRepository", "interface", "«interface»", methods=[
         "+ findByDepartment(d: String): List<Employee>",
         "+ findByEmail(e: String): Optional<Employee>",
         "+ storageName(): String",
@@ -105,8 +105,8 @@ def class_diagram():
         "+ getFullName(): String",
         "+ getters / setters, toString()"])
     service = Box(30, 20, 360, "EmployeeService", fields=[
-        "- repository: EmployeeRepository"], methods=[
-        "+ EmployeeService(repo: EmployeeRepository)",
+        "- repository: IEmployeeRepository"], methods=[
+        "+ EmployeeService(repo: IEmployeeRepository)",
         "+ hire(e: Employee): Employee",
         "+ listAll(): List<Employee>",
         "+ getById(id: long): Employee",
@@ -117,37 +117,37 @@ def class_diagram():
         "+ deactivate(id: long): Employee",
         "+ fire(id: long): void",
         "+ monthlyPayroll(): BigDecimal"])
-    main = Box(30, 340, 360, "Main", "main", "«client / console UI»", fields=[
+    main = Box(30, 340, 360, "EmployeeRepositoryMain", "main", "«client / console UI»", fields=[
         "- config: AppConfig",
-        "- repository: EmployeeRepository",
+        "- repository: IEmployeeRepository",
         "- service: EmployeeService"], methods=[
         "+ main(args: String[]): void",
         "- connect(type: StorageType): void",
         "- menu(): void",
         "~ runDemo(s: EmployeeService): void"])
     y3 = 590
-    pg = Box(30, y3, 360, "PostgresEmployeeRepository", fields=[
+    pg = Box(30, y3, 360, "EmployeePostgresqlImplementation", fields=[
         "- connection: java.sql.Connection"], methods=[
-        "+ PostgresEmployeeRepository(url, user, pwd)",
+        "+ EmployeePostgresqlImplementation(url, user, pwd)",
         "+ save / findById / findAll / update",
         "+ deleteById / count / findByDepartment",
         "- mapRow(rs: ResultSet): Employee"])
-    mongo = Box(420, y3, 370, "MongoEmployeeRepository", fields=[
+    mongo = Box(420, y3, 370, "EmployeeMongodbImplementation", fields=[
         "- client: MongoClient",
         "- employees: MongoCollection<Document>",
         "- counters: MongoCollection<Document>"], methods=[
-        "+ MongoEmployeeRepository(uri, dbName)",
+        "+ EmployeeMongodbImplementation(uri, dbName)",
         "+ save / findById / findAll / update ...",
         "- nextId(): long   // $inc in counters",
         "- toDocument(e) / toEmployee(d)"])
-    mem = Box(820, y3, 350, "InMemoryEmployeeRepository", fields=[
+    mem = Box(820, y3, 350, "EmployeeInMemoryImplementation", fields=[
         "- store: Map<Long, Employee>",
         "- sequence: AtomicLong"], methods=[
         "+ save / findById / findAll / update ...",
         "// tests and demo without a database"])
     y4 = 840
     factory = Box(300, y4, 480, "RepositoryFactory", methods=[
-        "+ create(type: StorageType, cfg: AppConfig): EmployeeRepository"])
+        "+ create(type: StorageType, cfg: AppConfig): IEmployeeRepository"])
     stype = Box(30, y4, 230, "StorageType", "enum", "«enumeration»", fields=[
         "POSTGRES", "MONGO", "MEMORY"], methods=["+ parse(v: String): StorageType"])
     cfg = Box(810, y4, 360, "AppConfig", fields=[
@@ -176,7 +176,7 @@ def class_diagram():
     ]
     width, height = 1200, max(b.y + b.h for b in boxes) + 60
     note = (f'<text x="{width / 2}" y="{height - 20}" text-anchor="middle" font-size="13" fill="{LINE}">'
-            'EmployeeService and Main depend only on the EmployeeRepository interface; '
+            'EmployeeService and EmployeeRepositoryMain depend only on the IEmployeeRepository interface; '
             'RepositoryFactory is the single place that creates a concrete repository.</text>')
     return wrap(width, height, "UML class diagram — Employee in a Banking System", boxes, lines, note)
 
@@ -245,7 +245,7 @@ def deployment_diagram():
     parts.append(a)
     a, _ = artifact(420, 340, 380, "JVM (Java 17+)", [
         "bank-employee-repository.jar",
-        "Main → EmployeeService → EmployeeRepository",
+        "EmployeeRepositoryMain → EmployeeService → IEmployeeRepository",
         "PostgreSQL JDBC driver 42.7",
         "MongoDB Java sync driver 5.6"], "«execution environment»")
     parts.append(a)

@@ -14,17 +14,17 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * {@link EmployeeRepository} backed by a PostgreSQL table {@code employees} (JDBC).
+ * {@link IEmployeeRepository} backed by a PostgreSQL table {@code employees} (JDBC).
  * Every query uses a PreparedStatement, so user input never becomes part of the SQL text.
  */
-public class PostgresEmployeeRepository implements EmployeeRepository {
+public class EmployeePostgresqlImplementation implements IEmployeeRepository {
 
     private static final String COLUMNS =
             "id, first_name, last_name, email, position, department, branch_code, salary, hire_date, active";
 
     private final Connection connection;
 
-    public PostgresEmployeeRepository(String url, String user, String password) {
+    public EmployeePostgresqlImplementation(String url, String user, String password) {
         try {
             this.connection = DriverManager.getConnection(url, user, password);
         } catch (SQLException e) {

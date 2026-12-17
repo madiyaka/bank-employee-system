@@ -1,7 +1,7 @@
 package kz.nku.bank.service;
 
 import kz.nku.bank.model.Employee;
-import kz.nku.bank.repository.EmployeeRepository;
+import kz.nku.bank.repository.IEmployeeRepository;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
 /**
  * Business logic for bank employees.
  * <p>
- * It is written only against the {@link EmployeeRepository} interface
+ * It is written only against the {@link IEmployeeRepository} interface
  * (dependency injection through the constructor), so the same code runs on
  * PostgreSQL, MongoDB or the in-memory store — this is the polymorphism the
  * Repository Pattern gives us.
@@ -22,9 +22,9 @@ public class EmployeeService {
     private static final Pattern EMAIL = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
     private static final Pattern BRANCH_CODE = Pattern.compile("^[A-Z]{3}-\\d{2}$");
 
-    private final EmployeeRepository repository;
+    private final IEmployeeRepository repository;
 
-    public EmployeeService(EmployeeRepository repository) {
+    public EmployeeService(IEmployeeRepository repository) {
         this.repository = repository;
     }
 

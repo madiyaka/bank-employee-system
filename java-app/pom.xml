@@ -55,7 +55,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.5.0</version>
                 <configuration>
-                    <mainClass>kz.nku.bank.Main</mainClass>
+                    <mainClass>kz.nku.bank.EmployeeRepositoryMain</mainClass>
                 </configuration>
             </plugin>
         </plugins>

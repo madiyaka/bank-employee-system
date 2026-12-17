@@ -9,11 +9,11 @@ import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * {@link EmployeeRepository} that keeps data in a map. Used by the self-test and
+ * {@link IEmployeeRepository} that keeps data in a map. Used by the self-test and
  * for a demo without any database; it also shows that a third storage can be
  * added without touching the service layer.
  */
-public class InMemoryEmployeeRepository implements EmployeeRepository {
+public class EmployeeInMemoryImplementation implements IEmployeeRepository {
 
     private final Map<Long, Employee> store = new TreeMap<>();
     private final AtomicLong sequence = new AtomicLong();

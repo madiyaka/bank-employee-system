@@ -85,7 +85,7 @@ record, and checks the monthly payroll. <b>Developer / administrator</b> — cho
 <table class=""><thead><tr><th>ID</th><th>Requirement</th></tr></thead><tbody><tr><td>FR-1</td><td>Store bank employees with an id and nine attributes (name, e-mail, position, department, branch, salary, hire date, status).</td></tr><tr><td>FR-2</td><td>Create, read (all / by id / by department), update and delete employees from a Java application.</td></tr><tr><td>FR-3</td><td>The Java application works with PostgreSQL and MongoDB; the database is chosen by configuration, not by changing the business logic.</td></tr><tr><td>FR-4</td><td>Business operations: hire, raise salary by a percentage, transfer to another branch, deactivate, fire, monthly payroll of active staff.</td></tr><tr><td>FR-5</td><td>A Node.js web service offers the REST endpoints GET/POST /items and GET/PUT/PATCH/DELETE /items/:id over PostgreSQL.</td></tr><tr><td>FR-6</td><td>A web page lets the user list, search, filter, sort, add, edit, activate/deactivate and delete employees and shows results without reloading.</td></tr></tbody></table>
 
 <h3>2.3 Non-functional requirements</h3>
-<table class=""><thead><tr><th>Quality</th><th>How it is met</th></tr></thead><tbody><tr><td>Correctness</td><td>Input is validated twice: in the service / API layer and by database constraints (UNIQUE, CHECK, $jsonSchema).</td></tr><tr><td>Security</td><td>All SQL uses parameters ($1, ?); sort columns come from a whitelist; HTML output is escaped; passwords live in .env / config.properties, not in Git.</td></tr><tr><td>Maintainability</td><td>Layers: model → repository → service → UI. Database code is only in repository classes.</td></tr><tr><td>Extensibility</td><td>A new storage needs one new class implementing EmployeeRepository and one line in RepositoryFactory.</td></tr><tr><td>Usability</td><td>One-page interface, inline form errors, confirmation before deletion, toast messages, works on narrow screens.</td></tr><tr><td>Testability</td><td>Automated tests: 3 Java tests × 3 storages, 11 HTTP API tests.</td></tr></tbody></table>
+<table class=""><thead><tr><th>Quality</th><th>How it is met</th></tr></thead><tbody><tr><td>Correctness</td><td>Input is validated twice: in the service / API layer and by database constraints (UNIQUE, CHECK, $jsonSchema).</td></tr><tr><td>Security</td><td>All SQL uses parameters ($1, ?); sort columns come from a whitelist; HTML output is escaped; passwords live in .env / config.properties, not in Git.</td></tr><tr><td>Maintainability</td><td>Layers: model → repository → service → UI. Database code is only in repository classes.</td></tr><tr><td>Extensibility</td><td>A new storage needs one new class implementing IEmployeeRepository and one line in RepositoryFactory.</td></tr><tr><td>Usability</td><td>One-page interface, inline form errors, confirmation before deletion, toast messages, works on narrow screens.</td></tr><tr><td>Testability</td><td>Automated tests: 3 Java tests × 3 storages, 12 HTTP API tests.</td></tr></tbody></table>
 
 <h3>2.4 Entity attributes</h3>
 <p>Each record has an <code>id</code> and nine further attributes (the task asks for at least three).
@@ -97,7 +97,7 @@ camelCase in MongoDB and JSON).</p>
 <section class="page-break">
 <h2>3. UML Class Diagram</h2>
 <p>The diagram shows the Java application. <code>Repository&lt;T, ID&gt;</code> is a generic CRUD contract;
-<code>EmployeeRepository</code> extends it with employee-specific queries. Three classes implement the
+<code>IEmployeeRepository</code> extends it with employee-specific queries. Three classes implement the
 interface. <code>EmployeeService</code> holds a reference of the interface type only, so it calls the same
 methods whatever object is behind the reference — this is the polymorphism required by criterion 2.</p>
 <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1026" width="1200" height="1026"
@@ -136,7 +136,7 @@ methods whatever object is behind the reference — this is the polymorphism req
 <rect x="440" y="240" width="330" height="118" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
 <rect x="440" y="240" width="330" height="42" fill="#e3f1ed" stroke="#16212e" stroke-width="1.4"/>
 <text x="605.0" y="257.0" text-anchor="middle" font-size="12" font-style="italic">«interface»</text>
-<text x="605.0" y="274.0" text-anchor="middle" font-size="14" font-weight="700" font-style="italic">EmployeeRepository</text>
+<text x="605.0" y="274.0" text-anchor="middle" font-size="14" font-weight="700" font-style="italic">IEmployeeRepository</text>
 <text x="448" y="299.0" font-size="12.5">+ findByDepartment(d: String): List&lt;Employee&gt;</text>
 <text x="448" y="316.0" font-size="12.5">+ findByEmail(e: String): Optional&lt;Employee&gt;</text>
 <text x="448" y="333.0" font-size="12.5">+ storageName(): String</text>
@@ -160,9 +160,9 @@ methods whatever object is behind the reference — this is the polymorphism req
 <rect x="30" y="20" width="360" height="245" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
 <rect x="30" y="20" width="360" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
 <text x="210.0" y="37.0" text-anchor="middle" font-size="14" font-weight="700">EmployeeService</text>
-<text x="38" y="62.0" font-size="12.5">- repository: EmployeeRepository</text>
+<text x="38" y="62.0" font-size="12.5">- repository: IEmployeeRepository</text>
 <line x1="30" y1="70" x2="390" y2="70" stroke="#16212e" stroke-width="1.2"/>
-<text x="38" y="87.0" font-size="12.5">+ EmployeeService(repo: EmployeeRepository)</text>
+<text x="38" y="87.0" font-size="12.5">+ EmployeeService(repo: IEmployeeRepository)</text>
 <text x="38" y="104.0" font-size="12.5">+ hire(e: Employee): Employee</text>
 <text x="38" y="121.0" font-size="12.5">+ listAll(): List&lt;Employee&gt;</text>
 <text x="38" y="138.0" font-size="12.5">+ getById(id: long): Employee</text>
@@ -176,9 +176,9 @@ methods whatever object is behind the reference — this is the polymorphism req
 <rect x="30" y="340" width="360" height="177" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
 <rect x="30" y="340" width="360" height="42" fill="#f3eefb" stroke="#16212e" stroke-width="1.4"/>
 <text x="210.0" y="357.0" text-anchor="middle" font-size="12" font-style="italic">«client / console UI»</text>
-<text x="210.0" y="374.0" text-anchor="middle" font-size="14" font-weight="700">Main</text>
+<text x="210.0" y="374.0" text-anchor="middle" font-size="14" font-weight="700">EmployeeRepositoryMain</text>
 <text x="38" y="399.0" font-size="12.5">- config: AppConfig</text>
-<text x="38" y="416.0" font-size="12.5">- repository: EmployeeRepository</text>
+<text x="38" y="416.0" font-size="12.5">- repository: IEmployeeRepository</text>
 <text x="38" y="433.0" font-size="12.5">- service: EmployeeService</text>
 <line x1="30" y1="441" x2="390" y2="441" stroke="#16212e" stroke-width="1.2"/>
 <text x="38" y="458.0" font-size="12.5">+ main(args: String[]): void</text>
@@ -187,27 +187,27 @@ methods whatever object is behind the reference — this is the polymorphism req
 <text x="38" y="509.0" font-size="12.5">~ runDemo(s: EmployeeService): void</text>
 <rect x="30" y="590" width="360" height="126" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
 <rect x="30" y="590" width="360" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
-<text x="210.0" y="607.0" text-anchor="middle" font-size="14" font-weight="700">PostgresEmployeeRepository</text>
+<text x="210.0" y="607.0" text-anchor="middle" font-size="14" font-weight="700">EmployeePostgresqlImplementation</text>
 <text x="38" y="632.0" font-size="12.5">- connection: java.sql.Connection</text>
 <line x1="30" y1="640" x2="390" y2="640" stroke="#16212e" stroke-width="1.2"/>
-<text x="38" y="657.0" font-size="12.5">+ PostgresEmployeeRepository(url, user, pwd)</text>
+<text x="38" y="657.0" font-size="12.5">+ EmployeePostgresqlImplementation(url, user, pwd)</text>
 <text x="38" y="674.0" font-size="12.5">+ save / findById / findAll / update</text>
 <text x="38" y="691.0" font-size="12.5">+ deleteById / count / findByDepartment</text>
 <text x="38" y="708.0" font-size="12.5">- mapRow(rs: ResultSet): Employee</text>
 <rect x="420" y="590" width="370" height="160" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
 <rect x="420" y="590" width="370" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
-<text x="605.0" y="607.0" text-anchor="middle" font-size="14" font-weight="700">MongoEmployeeRepository</text>
+<text x="605.0" y="607.0" text-anchor="middle" font-size="14" font-weight="700">EmployeeMongodbImplementation</text>
 <text x="428" y="632.0" font-size="12.5">- client: MongoClient</text>
 <text x="428" y="649.0" font-size="12.5">- employees: MongoCollection&lt;Document&gt;</text>
 <text x="428" y="666.0" font-size="12.5">- counters: MongoCollection&lt;Document&gt;</text>
 <line x1="420" y1="674" x2="790" y2="674" stroke="#16212e" stroke-width="1.2"/>
-<text x="428" y="691.0" font-size="12.5">+ MongoEmployeeRepository(uri, dbName)</text>
+<text x="428" y="691.0" font-size="12.5">+ EmployeeMongodbImplementation(uri, dbName)</text>
 <text x="428" y="708.0" font-size="12.5">+ save / findById / findAll / update ...</text>
 <text x="428" y="725.0" font-size="12.5">- nextId(): long   // $inc in counters</text>
 <text x="428" y="742.0" font-size="12.5">- toDocument(e) / toEmployee(d)</text>
 <rect x="820" y="590" width="350" height="109" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
 <rect x="820" y="590" width="350" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
-<text x="995.0" y="607.0" text-anchor="middle" font-size="14" font-weight="700">InMemoryEmployeeRepository</text>
+<text x="995.0" y="607.0" text-anchor="middle" font-size="14" font-weight="700">EmployeeInMemoryImplementation</text>
 <text x="828" y="632.0" font-size="12.5">- store: Map&lt;Long, Employee&gt;</text>
 <text x="828" y="649.0" font-size="12.5">- sequence: AtomicLong</text>
 <line x1="820" y1="657" x2="1170" y2="657" stroke="#16212e" stroke-width="1.2"/>
@@ -217,7 +217,7 @@ methods whatever object is behind the reference — this is the polymorphism req
 <rect x="300" y="840" width="480" height="25" fill="#eef2f7" stroke="#16212e" stroke-width="1.4"/>
 <text x="540.0" y="857.0" text-anchor="middle" font-size="14" font-weight="700">RepositoryFactory</text>
 <line x1="300" y1="890" x2="780" y2="890" stroke="#16212e" stroke-width="1.2"/>
-<text x="308" y="907.0" font-size="12.5">+ create(type: StorageType, cfg: AppConfig): EmployeeRepository</text>
+<text x="308" y="907.0" font-size="12.5">+ create(type: StorageType, cfg: AppConfig): IEmployeeRepository</text>
 <rect x="30" y="840" width="230" height="126" fill="#fff" stroke="#16212e" stroke-width="1.4"/>
 <rect x="30" y="840" width="230" height="42" fill="#fdf3e1" stroke="#16212e" stroke-width="1.4"/>
 <text x="145.0" y="857.0" text-anchor="middle" font-size="12" font-style="italic">«enumeration»</text>
@@ -234,7 +234,7 @@ methods whatever object is behind the reference — this is the polymorphism req
 <line x1="810" y1="890" x2="1170" y2="890" stroke="#16212e" stroke-width="1.2"/>
 <text x="818" y="907.0" font-size="12.5">+ load(): AppConfig</text>
 <text x="818" y="924.0" font-size="12.5">+ get(key: String): String  // env wins</text>
-<text x="600.0" y="1006" text-anchor="middle" font-size="13" fill="#44515f">EmployeeService and Main depend only on the EmployeeRepository interface; RepositoryFactory is the single place that creates a concrete repository.</text>
+<text x="600.0" y="1006" text-anchor="middle" font-size="13" fill="#44515f">EmployeeService and EmployeeRepositoryMain depend only on the IEmployeeRepository interface; RepositoryFactory is the single place that creates a concrete repository.</text>
 </svg><figcaption>Figure 1. UML class diagram of the Java application</figcaption></figure>
 </section>
 
@@ -279,7 +279,7 @@ TLS to the cloud instead of localhost, and only the connection string changes.</
 <text x="430" y="357" font-size="11.5" font-style="italic">«execution environment»</text>
 <text x="430" y="375" font-size="13.5" font-weight="700">JVM (Java 17+)</text>
 <text x="430" y="394" font-size="12">bank-employee-repository.jar</text>
-<text x="430" y="411" font-size="12">Main → EmployeeService → EmployeeRepository</text>
+<text x="430" y="411" font-size="12">EmployeeRepositoryMain → EmployeeService → IEmployeeRepository</text>
 <text x="430" y="428" font-size="12">PostgreSQL JDBC driver 42.7</text>
 <text x="430" y="445" font-size="12">MongoDB Java sync driver 5.6</text>
 
@@ -320,34 +320,34 @@ TLS to the cloud instead of localhost, and only the connection string changes.</
 <ul>
   <li><b>Model</b> — <code>Employee</code> is a plain Java object with private fields, getters/setters and a
   copy constructor. It contains no database code.</li>
-  <li><b>Repository</b> — the interfaces <code>Repository&lt;T, ID&gt;</code> and <code>EmployeeRepository</code>
+  <li><b>Repository</b> — the interfaces <code>Repository&lt;T, ID&gt;</code> and <code>IEmployeeRepository</code>
   and their implementations. Driver exceptions (<code>SQLException</code>, <code>MongoException</code>) are
   wrapped into one unchecked <code>RepositoryException</code>, so upper layers do not depend on drivers.</li>
   <li><b>Service</b> — <code>EmployeeService</code> has the business rules: required fields, e-mail format and
   uniqueness, branch code format <code>AAA-00</code>, non-negative salary, no future hire date, raise limited
   to 0–50 %, payroll counts only active employees.</li>
-  <li><b>Client</b> — <code>Main</code>: console menu (11 operations) and a scripted demo.</li>
+  <li><b>Client</b> — <code>EmployeeRepositoryMain</code>: console menu (11 operations) and a scripted demo.</li>
 </ul>
 
 <h3>5.2 How switching works</h3>
 <p><code>RepositoryFactory.create(StorageType, AppConfig)</code> is the only place where the concrete
 classes are named. The type comes from <code>db.type</code> in <code>config.properties</code>, the
 <code>DB_TYPE</code> environment variable, the first program argument, or menu item 11 at runtime:</p>
-<pre><code>EmployeeRepository repository = RepositoryFactory.create(type, config); // Postgres, Mongo or memory
+<pre><code>IEmployeeRepository repository = RepositoryFactory.create(type, config); // Postgres, Mongo or memory
 EmployeeService service = new EmployeeService(repository);              // the same class every time
 service.hire(employee);                                                 // polymorphic call</code></pre>
 <p>Adding a fourth storage (for example MySQL) means writing one class that implements
-<code>EmployeeRepository</code> and adding one <code>case</code> to the factory; <code>EmployeeService</code>
-and <code>Main</code> stay unchanged (open/closed principle).</p>
+<code>IEmployeeRepository</code> and adding one <code>case</code> to the factory; <code>EmployeeService</code>
+and <code>EmployeeRepositoryMain</code> stay unchanged (open/closed principle).</p>
 
 <h3>5.3 PostgreSQL implementation</h3>
-<p><code>PostgresEmployeeRepository</code> uses JDBC with <code>PreparedStatement</code> for every query,
+<p><code>EmployeePostgresqlImplementation</code> uses JDBC with <code>PreparedStatement</code> for every query,
 <code>INSERT … RETURNING id</code> to get the generated key, and maps rows with one <code>mapRow</code> method.
 Money is <code>NUMERIC(12,2)</code> ↔ <code>BigDecimal</code>, so there are no rounding errors. The table has a
 <code>UNIQUE</code> e-mail, a <code>CHECK (salary &gt;= 0)</code> and indexes on department and branch.</p>
 
 <h3>5.4 MongoDB implementation</h3>
-<p><code>MongoEmployeeRepository</code> stores one document per employee. To keep numeric ids like in
+<p><code>EmployeeMongodbImplementation</code> stores one document per employee. To keep numeric ids like in
 PostgreSQL, the next id comes from a <code>counters</code> document with an atomic
 <code>findOneAndUpdate({_id:"employees"}, {$inc:{seq:1}})</code>. Department and e-mail searches use a
 case-insensitive collation. The <code>mongo-init.js</code> script creates the collection with a
@@ -358,7 +358,7 @@ case-insensitive collation. The <code>mongo-init.js</code> script creates the co
 <code>routes/items.js</code> (HTTP), <code>validation.js</code> (rules), <code>repository/employeeRepository.js</code>
 (the only file with SQL). The app object is created by <code>createApp(repository)</code>, which lets the
 tests run the real app on an in-memory PostgreSQL (<code>pg-mem</code>) built from the same schema file.</p>
-<table class="small"><thead><tr><th>Method</th><th>Endpoint</th><th>Body</th><th>Status codes</th><th>Purpose</th></tr></thead><tbody><tr><td>GET</td><td>/items</td><td>—</td><td>200</td><td>List employees. Optional ?search=, ?department=, ?active=, ?sort=, ?order=</td></tr><tr><td>GET</td><td>/items/:id</td><td>—</td><td>200 / 400 / 404</td><td>One employee</td></tr><tr><td>POST</td><td>/items</td><td>employee JSON</td><td>201 / 400 / 409</td><td>Create (hire). Returns the new row and a Location header</td></tr><tr><td>PUT</td><td>/items/:id</td><td>all fields</td><td>200 / 400 / 404 / 409</td><td>Replace every field</td></tr><tr><td>PATCH</td><td>/items/:id</td><td>some fields</td><td>200 / 400 / 404 / 409</td><td>Change only the fields sent, e.g. {&quot;active&quot;: false}</td></tr><tr><td>DELETE</td><td>/items/:id</td><td>—</td><td>204 / 400 / 404</td><td>Delete</td></tr><tr><td>GET</td><td>/items/stats</td><td>—</td><td>200</td><td>Totals for the dashboard: employees, active, departments, payroll</td></tr></tbody></table>
+<table class="small"><thead><tr><th>Method</th><th>Endpoint</th><th>Body</th><th>Status codes</th><th>Purpose</th></tr></thead><tbody><tr><td>GET</td><td>/items</td><td>—</td><td>200</td><td>List employees. Optional ?search=, ?department=, ?active=, ?sort=, ?order=</td></tr><tr><td>GET</td><td>/items/:id</td><td>—</td><td>200 / 400 / 404</td><td>One employee</td></tr><tr><td>POST</td><td>/items</td><td>employee JSON</td><td>201 / 400 / 409</td><td>Create (hire). Returns the new row and a Location header</td></tr><tr><td>PUT</td><td>/items/:id</td><td>all fields</td><td>200 / 400 / 404 / 409</td><td>Replace every field</td></tr><tr><td>PATCH</td><td>/items/:id</td><td>some fields</td><td>200 / 400 / 404 / 409</td><td>Change only the fields sent, e.g. {&quot;active&quot;: false}</td></tr><tr><td>DELETE</td><td>/items/:id</td><td>—</td><td>204 / 400 / 404</td><td>Delete</td></tr><tr><td>GET</td><td>/items/stats</td><td>—</td><td>200</td><td>Totals for the dashboard: employees, active, departments, payroll</td></tr><tr><td>ANY</td><td>/api/items…</td><td>—</td><td>same</td><td>The same router is also mounted at /api/items, the URL style used in the course (module 6)</td></tr></tbody></table>
 <p>Errors always come back as JSON: 400 with a list of validation problems, 404 for a missing id,
 409 for a duplicate e-mail (PostgreSQL error 23505), 500 only for unexpected failures. PATCH builds the
 <code>SET</code> list from the fields that were actually sent; sorting uses a whitelist of columns so the
@@ -432,7 +432,7 @@ PATCH 200, PUT 200, duplicate e-mail 409, DELETE 204, then GET 404.</p>
 
 <h3>6.2 Web service (node:test)</h3>
 <p><code>npm test</code> starts the real Express app on a random port and calls it with <code>fetch</code>:</p>
-<pre><code># pass 11
+<pre><code># pass 12
 # fail 0
 ok 1 - GET /items returns the seeded employees ordered by id
 ok 2 - GET /items supports search, department, status and sort
@@ -444,7 +444,8 @@ ok 7 - PUT /items/:id replaces all fields
 ok 8 - PATCH /items/:id changes only the sent fields
 ok 9 - GET /items/stats summarises active staff and payroll
 ok 10 - DELETE /items/:id removes the employee (204), then 404
-ok 11 - unknown routes return JSON 404 and the UI is served</code></pre>
+ok 11 - the same API is available at /api/items (course style)
+ok 12 - unknown routes return JSON 404 and the UI is served</code></pre>
 
 <h2>7. How to Run</h2>
 <pre><code># 1. Databases
@@ -468,7 +469,7 @@ npm start                       http://localhost:3000</code></pre>
 
 <h2>8. Conclusion</h2>
 <p>The project delivers the three required parts for the “Employee in a Banking System” topic. The Java
-application keeps all database code behind the <code>EmployeeRepository</code> interface; PostgreSQL, MongoDB
+application keeps all database code behind the <code>IEmployeeRepository</code> interface; PostgreSQL, MongoDB
 and an in-memory store are interchangeable through one factory and a configuration value, while the
 business rules in <code>EmployeeService</code> and the console client stay the same. Both databases hold the
 same ten-field employee record, and each enforces it with its own tools: SQL constraints in PostgreSQL,
@@ -637,7 +638,7 @@ print(&quot;bankdb.employees ready: &quot; + bank.employees.countDocuments() + &
                 &lt;artifactId&gt;exec-maven-plugin&lt;/artifactId&gt;
                 &lt;version&gt;3.5.0&lt;/version&gt;
                 &lt;configuration&gt;
-                    &lt;mainClass&gt;kz.nku.bank.Main&lt;/mainClass&gt;
+                    &lt;mainClass&gt;kz.nku.bank.EmployeeRepositoryMain&lt;/mainClass&gt;
                 &lt;/configuration&gt;
             &lt;/plugin&gt;
         &lt;/plugins&gt;
@@ -793,7 +794,7 @@ public interface Repository&lt;T, ID&gt; {
     long count();
 }
 </code></pre>
-<h3 class="file">A.7 &nbsp;java-app/src/main/java/kz/nku/bank/repository/EmployeeRepository.java</h3><pre><code>package kz.nku.bank.repository;
+<h3 class="file">A.7 &nbsp;java-app/src/main/java/kz/nku/bank/repository/IEmployeeRepository.java</h3><pre><code>package kz.nku.bank.repository;
 
 import kz.nku.bank.model.Employee;
 
@@ -804,7 +805,7 @@ import java.util.Optional;
  * Repository for {@link Employee}. The business logic ({@code EmployeeService})
  * depends only on this interface, never on PostgreSQL or MongoDB classes.
  */
-public interface EmployeeRepository extends Repository&lt;Employee, Long&gt;, AutoCloseable {
+public interface IEmployeeRepository extends Repository&lt;Employee, Long&gt;, AutoCloseable {
 
     /** All employees of one department (case-insensitive). */
     List&lt;Employee&gt; findByDepartment(String department);
@@ -819,7 +820,7 @@ public interface EmployeeRepository extends Repository&lt;Employee, Long&gt;, Au
     void close();
 }
 </code></pre>
-<h3 class="file">A.8 &nbsp;java-app/src/main/java/kz/nku/bank/repository/PostgresEmployeeRepository.java</h3><pre><code>package kz.nku.bank.repository;
+<h3 class="file">A.8 &nbsp;java-app/src/main/java/kz/nku/bank/repository/EmployeePostgresqlImplementation.java</h3><pre><code>package kz.nku.bank.repository;
 
 import kz.nku.bank.model.Employee;
 
@@ -835,17 +836,17 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * {@link EmployeeRepository} backed by a PostgreSQL table {@code employees} (JDBC).
+ * {@link IEmployeeRepository} backed by a PostgreSQL table {@code employees} (JDBC).
  * Every query uses a PreparedStatement, so user input never becomes part of the SQL text.
  */
-public class PostgresEmployeeRepository implements EmployeeRepository {
+public class EmployeePostgresqlImplementation implements IEmployeeRepository {
 
     private static final String COLUMNS =
             &quot;id, first_name, last_name, email, position, department, branch_code, salary, hire_date, active&quot;;
 
     private final Connection connection;
 
-    public PostgresEmployeeRepository(String url, String user, String password) {
+    public EmployeePostgresqlImplementation(String url, String user, String password) {
         try {
             this.connection = DriverManager.getConnection(url, user, password);
         } catch (SQLException e) {
@@ -988,7 +989,7 @@ public class PostgresEmployeeRepository implements EmployeeRepository {
     }
 }
 </code></pre>
-<h3 class="file">A.9 &nbsp;java-app/src/main/java/kz/nku/bank/repository/MongoEmployeeRepository.java</h3><pre><code>package kz.nku.bank.repository;
+<h3 class="file">A.9 &nbsp;java-app/src/main/java/kz/nku/bank/repository/EmployeeMongodbImplementation.java</h3><pre><code>package kz.nku.bank.repository;
 
 import com.mongodb.ConnectionString;
 import com.mongodb.MongoClientSettings;
@@ -1016,13 +1017,13 @@ import java.util.concurrent.TimeUnit;
 import static com.mongodb.client.model.Filters.eq;
 
 /**
- * {@link EmployeeRepository} backed by the MongoDB collection {@code employees}.
+ * {@link IEmployeeRepository} backed by the MongoDB collection {@code employees}.
  * &lt;p&gt;
  * The numeric id is kept in {@code _id}. New ids come from the {@code counters}
  * collection with an atomic {@code $inc}, the usual MongoDB way to get
  * auto-increment ids like PostgreSQL SERIAL.
  */
-public class MongoEmployeeRepository implements EmployeeRepository {
+public class EmployeeMongodbImplementation implements IEmployeeRepository {
 
     /** Case-insensitive comparison for department / email look-ups. */
     private static final Collation CASE_INSENSITIVE =
@@ -1032,7 +1033,7 @@ public class MongoEmployeeRepository implements EmployeeRepository {
     private final MongoCollection&lt;Document&gt; employees;
     private final MongoCollection&lt;Document&gt; counters;
 
-    public MongoEmployeeRepository(String uri, String databaseName) {
+    public EmployeeMongodbImplementation(String uri, String databaseName) {
         try {
             MongoClientSettings settings = MongoClientSettings.builder()
                     .applyConnectionString(new ConnectionString(uri))
@@ -1063,7 +1064,7 @@ public class MongoEmployeeRepository implements EmployeeRepository {
     @Override
     public Optional&lt;Employee&gt; findById(Long id) {
         return wrap(() -&gt; Optional.ofNullable(employees.find(eq(&quot;_id&quot;, id)).first())
-                .map(MongoEmployeeRepository::toEmployee));
+                .map(EmployeeMongodbImplementation::toEmployee));
     }
 
     @Override
@@ -1081,7 +1082,7 @@ public class MongoEmployeeRepository implements EmployeeRepository {
     public Optional&lt;Employee&gt; findByEmail(String email) {
         return wrap(() -&gt; Optional.ofNullable(
                         employees.find(eq(&quot;email&quot;, email)).collation(CASE_INSENSITIVE).first())
-                .map(MongoEmployeeRepository::toEmployee));
+                .map(EmployeeMongodbImplementation::toEmployee));
     }
 
     @Override
@@ -1164,7 +1165,7 @@ public class MongoEmployeeRepository implements EmployeeRepository {
     }
 }
 </code></pre>
-<h3 class="file">A.10 &nbsp;java-app/src/main/java/kz/nku/bank/repository/InMemoryEmployeeRepository.java</h3><pre><code>package kz.nku.bank.repository;
+<h3 class="file">A.10 &nbsp;java-app/src/main/java/kz/nku/bank/repository/EmployeeInMemoryImplementation.java</h3><pre><code>package kz.nku.bank.repository;
 
 import kz.nku.bank.model.Employee;
 
@@ -1175,11 +1176,11 @@ import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * {@link EmployeeRepository} that keeps data in a map. Used by the self-test and
+ * {@link IEmployeeRepository} that keeps data in a map. Used by the self-test and
  * for a demo without any database; it also shows that a third storage can be
  * added without touching the service layer.
  */
-public class InMemoryEmployeeRepository implements EmployeeRepository {
+public class EmployeeInMemoryImplementation implements IEmployeeRepository {
 
     private final Map&lt;Long, Employee&gt; store = new TreeMap&lt;&gt;();
     private final AtomicLong sequence = new AtomicLong();
@@ -1282,20 +1283,20 @@ import kz.nku.bank.config.AppConfig;
 /**
  * Factory: the only place that knows the concrete repository classes.
  * Switching storage = changing {@code db.type}; the service and the console UI
- * receive an {@link EmployeeRepository} and work the same way with any of them.
+ * receive an {@link IEmployeeRepository} and work the same way with any of them.
  */
 public final class RepositoryFactory {
 
     private RepositoryFactory() {
     }
 
-    public static EmployeeRepository create(StorageType type, AppConfig config) {
+    public static IEmployeeRepository create(StorageType type, AppConfig config) {
         return switch (type) {
-            case POSTGRES -&gt; new PostgresEmployeeRepository(
+            case POSTGRES -&gt; new EmployeePostgresqlImplementation(
                     config.get(&quot;pg.url&quot;), config.get(&quot;pg.user&quot;), config.get(&quot;pg.password&quot;));
-            case MONGO -&gt; new MongoEmployeeRepository(
+            case MONGO -&gt; new EmployeeMongodbImplementation(
                     config.get(&quot;mongo.uri&quot;), config.get(&quot;mongo.database&quot;));
-            case MEMORY -&gt; new InMemoryEmployeeRepository();
+            case MEMORY -&gt; new EmployeeInMemoryImplementation();
         };
     }
 }
@@ -1355,7 +1356,7 @@ public final class AppConfig {
 <h3 class="file">A.15 &nbsp;java-app/src/main/java/kz/nku/bank/service/EmployeeService.java</h3><pre><code>package kz.nku.bank.service;
 
 import kz.nku.bank.model.Employee;
-import kz.nku.bank.repository.EmployeeRepository;
+import kz.nku.bank.repository.IEmployeeRepository;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -1366,7 +1367,7 @@ import java.util.regex.Pattern;
 /**
  * Business logic for bank employees.
  * &lt;p&gt;
- * It is written only against the {@link EmployeeRepository} interface
+ * It is written only against the {@link IEmployeeRepository} interface
  * (dependency injection through the constructor), so the same code runs on
  * PostgreSQL, MongoDB or the in-memory store — this is the polymorphism the
  * Repository Pattern gives us.
@@ -1376,9 +1377,9 @@ public class EmployeeService {
     private static final Pattern EMAIL = Pattern.compile(&quot;^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$&quot;);
     private static final Pattern BRANCH_CODE = Pattern.compile(&quot;^[A-Z]{3}-\\d{2}$&quot;);
 
-    private final EmployeeRepository repository;
+    private final IEmployeeRepository repository;
 
-    public EmployeeService(EmployeeRepository repository) {
+    public EmployeeService(IEmployeeRepository repository) {
         this.repository = repository;
     }
 
@@ -1510,11 +1511,11 @@ public class EmployeeService {
     }
 }
 </code></pre>
-<h3 class="file">A.16 &nbsp;java-app/src/main/java/kz/nku/bank/Main.java</h3><pre><code>package kz.nku.bank;
+<h3 class="file">A.16 &nbsp;java-app/src/main/java/kz/nku/bank/EmployeeRepositoryMain.java</h3><pre><code>package kz.nku.bank;
 
 import kz.nku.bank.config.AppConfig;
 import kz.nku.bank.model.Employee;
-import kz.nku.bank.repository.EmployeeRepository;
+import kz.nku.bank.repository.IEmployeeRepository;
 import kz.nku.bank.repository.RepositoryException;
 import kz.nku.bank.repository.RepositoryFactory;
 import kz.nku.bank.repository.StorageType;
@@ -1531,23 +1532,23 @@ import java.util.Scanner;
  * &lt;p&gt;
  * Usage:
  * &lt;pre&gt;
- *   java ... kz.nku.bank.Main                 -&gt; menu, storage from db.type
- *   java ... kz.nku.bank.Main mongo           -&gt; menu on MongoDB
- *   java ... kz.nku.bank.Main postgres demo   -&gt; scripted CRUD demo on PostgreSQL
+ *   java ... kz.nku.bank.EmployeeRepositoryMain                 -&gt; menu, storage from db.type
+ *   java ... kz.nku.bank.EmployeeRepositoryMain mongo           -&gt; menu on MongoDB
+ *   java ... kz.nku.bank.EmployeeRepositoryMain postgres demo   -&gt; scripted CRUD demo on PostgreSQL
  * &lt;/pre&gt;
- * This class never names PostgresEmployeeRepository or MongoEmployeeRepository:
- * it gets an {@link EmployeeRepository} from the factory and talks to the service.
+ * This class never names EmployeePostgresqlImplementation or EmployeeMongodbImplementation:
+ * it gets an {@link IEmployeeRepository} from the factory and talks to the service.
  *
  * @author Seilkhan Madiyar Kuanyshuly, ISU(US)-24-1-a
  */
-public class Main {
+public class EmployeeRepositoryMain {
 
     private final Scanner in = new Scanner(System.in);
     private final AppConfig config;
-    private EmployeeRepository repository;
+    private IEmployeeRepository repository;
     private EmployeeService service;
 
-    private Main(AppConfig config) {
+    private EmployeeRepositoryMain(AppConfig config) {
         this.config = config;
     }
 
@@ -1556,7 +1557,7 @@ public class Main {
         StorageType type = StorageType.parse(args.length &gt; 0 ? args[0] : config.get(&quot;db.type&quot;));
         boolean demo = args.length &gt; 1 &amp;&amp; args[1].equalsIgnoreCase(&quot;demo&quot;);
 
-        Main app = new Main(config);
+        EmployeeRepositoryMain app = new EmployeeRepositoryMain(config);
         try {
             app.connect(type);
             if (demo) {
@@ -1577,7 +1578,7 @@ public class Main {
 
     private void connect(StorageType type) {
         // Open the new storage first: if it fails, the program keeps working with the old one.
-        EmployeeRepository next = RepositoryFactory.create(type, config);
+        IEmployeeRepository next = RepositoryFactory.create(type, config);
         disconnect();
         repository = next;
         service = new EmployeeService(repository);   // the same service class for every storage
@@ -1716,8 +1717,8 @@ public class Main {
 
 import kz.nku.bank.config.AppConfig;
 import kz.nku.bank.model.Employee;
-import kz.nku.bank.repository.EmployeeRepository;
-import kz.nku.bank.repository.InMemoryEmployeeRepository;
+import kz.nku.bank.repository.IEmployeeRepository;
+import kz.nku.bank.repository.EmployeeInMemoryImplementation;
 import kz.nku.bank.repository.RepositoryFactory;
 import kz.nku.bank.repository.StorageType;
 import kz.nku.bank.service.EmployeeService;
@@ -1739,11 +1740,11 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class EmployeeServiceTest {
 
-    private EmployeeRepository repository;
+    private IEmployeeRepository repository;
 
     private EmployeeService serviceFor(StorageType type) {
         if (type == StorageType.MEMORY) {
-            repository = new InMemoryEmployeeRepository();
+            repository = new EmployeeInMemoryImplementation();
         } else {
             String wanted = System.getenv().getOrDefault(&quot;TEST_DB&quot;, &quot;&quot;);
             Assumptions.assumeTrue(wanted.toLowerCase().contains(type.name().toLowerCase()),
@@ -1904,7 +1905,8 @@ function createApp(repository) {
   app.use(express.static(path.join(__dirname, &#x27;..&#x27;, &#x27;public&#x27;)));
 
   app.get(&#x27;/health&#x27;, (req, res) =&gt; res.json({ status: &#x27;ok&#x27; }));
-  app.use(&#x27;/items&#x27;, itemsRouter(repository));
+  app.use(&quot;/items&quot;, itemsRouter(repository));      // path required by the exam task
+  app.use(&quot;/api/items&quot;, itemsRouter(repository));  // same API in the course style (/api/...)
 
   app.use((req, res) =&gt; res.status(404).json({ error: `No route ${req.method} ${req.path}` }));
 
@@ -2850,12 +2852,62 @@ test(&#x27;DELETE /items/:id removes the employee (204), then 404&#x27;, async (
   assert.equal((await call(&#x27;DELETE&#x27;, &#x27;/items/7&#x27;)).status, 404);
 });
 
+test(&#x27;the same API is available at /api/items (course style)&#x27;, async () =&gt; {
+  const r = await call(&#x27;GET&#x27;, &#x27;/api/items/1&#x27;);
+  assert.equal(r.status, 200);
+  assert.equal(r.body.firstName, &#x27;Aidos&#x27;);
+});
+
 test(&#x27;unknown routes return JSON 404 and the UI is served&#x27;, async () =&gt; {
   assert.equal((await call(&#x27;GET&#x27;, &#x27;/nope&#x27;)).status, 404);
   const page = await fetch(`${base}/`);
   assert.equal(page.status, 200);
   assert.match(await page.text(), /Bank Employees/);
 });
+</code></pre>
+<h3 class="file">A.30 &nbsp;web-app/rest.http</h3><pre><code>### Retrieve all employees
+GET http://localhost:3000/items
+
+### Search / filter / sort
+GET http://localhost:3000/items?search=teller&amp;department=Operations&amp;active=true&amp;sort=salary&amp;order=desc
+
+### Find employee by id
+GET http://localhost:3000/items/1
+
+### Create (hire) an employee
+POST http://localhost:3000/items
+Content-Type: application/json
+
+{ &quot;firstName&quot;: &quot;Madiyar&quot;, &quot;lastName&quot;: &quot;Seilkhan&quot;, &quot;email&quot;: &quot;m.seilkhan@nkbank.kz&quot;,
+  &quot;position&quot;: &quot;Teller&quot;, &quot;department&quot;: &quot;Operations&quot;, &quot;branchCode&quot;: &quot;PTR-01&quot;, &quot;salary&quot;: 350000 }
+
+### Full replacement (all fields required)
+PUT http://localhost:3000/items/7
+Content-Type: application/json
+
+{ &quot;firstName&quot;: &quot;Madiyar&quot;, &quot;lastName&quot;: &quot;Seilkhan&quot;, &quot;email&quot;: &quot;m.seilkhan@nkbank.kz&quot;,
+  &quot;position&quot;: &quot;Loan Officer&quot;, &quot;department&quot;: &quot;Lending&quot;, &quot;branchCode&quot;: &quot;PTR-02&quot;, &quot;salary&quot;: 420000, &quot;active&quot;: true }
+
+### Partial update (only sent fields change)
+PATCH http://localhost:3000/items/7
+Content-Type: application/json
+
+{ &quot;active&quot;: false }
+
+### Delete
+DELETE http://localhost:3000/items/7
+
+### Invalid data -&gt; 400
+POST http://localhost:3000/items
+Content-Type: application/json
+
+{ &quot;firstName&quot;: &quot;X&quot;, &quot;email&quot;: &quot;not-an-email&quot;, &quot;salary&quot;: -5 }
+
+### Same API in the course style
+GET http://localhost:3000/api/items/1
+
+### Dashboard totals
+GET http://localhost:3000/items/stats
 </code></pre>
 </section>
 </body></html>

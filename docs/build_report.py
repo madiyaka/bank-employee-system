@@ -29,16 +29,16 @@ SOURCE_FILES = [
     "java-app/src/main/resources/app.properties",
     "java-app/src/main/java/kz/nku/bank/model/Employee.java",
     "java-app/src/main/java/kz/nku/bank/repository/Repository.java",
-    "java-app/src/main/java/kz/nku/bank/repository/EmployeeRepository.java",
-    "java-app/src/main/java/kz/nku/bank/repository/PostgresEmployeeRepository.java",
-    "java-app/src/main/java/kz/nku/bank/repository/MongoEmployeeRepository.java",
-    "java-app/src/main/java/kz/nku/bank/repository/InMemoryEmployeeRepository.java",
+    "java-app/src/main/java/kz/nku/bank/repository/IEmployeeRepository.java",
+    "java-app/src/main/java/kz/nku/bank/repository/EmployeePostgresqlImplementation.java",
+    "java-app/src/main/java/kz/nku/bank/repository/EmployeeMongodbImplementation.java",
+    "java-app/src/main/java/kz/nku/bank/repository/EmployeeInMemoryImplementation.java",
     "java-app/src/main/java/kz/nku/bank/repository/RepositoryException.java",
     "java-app/src/main/java/kz/nku/bank/repository/StorageType.java",
     "java-app/src/main/java/kz/nku/bank/repository/RepositoryFactory.java",
     "java-app/src/main/java/kz/nku/bank/config/AppConfig.java",
     "java-app/src/main/java/kz/nku/bank/service/EmployeeService.java",
-    "java-app/src/main/java/kz/nku/bank/Main.java",
+    "java-app/src/main/java/kz/nku/bank/EmployeeRepositoryMain.java",
     "java-app/src/test/java/kz/nku/bank/EmployeeServiceTest.java",
     "web-app/package.json",
     "web-app/src/server.js",
@@ -52,6 +52,7 @@ SOURCE_FILES = [
     "web-app/public/style.css",
     "web-app/public/app.js",
     "web-app/tests/items.test.js",
+    "web-app/rest.http",
 ]
 
 ATTRIBUTES = [
@@ -75,6 +76,7 @@ ENDPOINTS = [
     ("PATCH", "/items/:id", "some fields", "200 / 400 / 404 / 409", "Change only the fields sent, e.g. {\"active\": false}"),
     ("DELETE", "/items/:id", "—", "204 / 400 / 404", "Delete"),
     ("GET", "/items/stats", "—", "200", "Totals for the dashboard: employees, active, departments, payroll"),
+    ("ANY", "/api/items…", "—", "same", "The same router is also mounted at /api/items, the URL style used in the course (module 6)"),
 ]
 
 FUNCTIONAL = [
@@ -90,9 +92,9 @@ NON_FUNCTIONAL = [
     ("Correctness", "Input is validated twice: in the service / API layer and by database constraints (UNIQUE, CHECK, $jsonSchema)."),
     ("Security", "All SQL uses parameters ($1, ?); sort columns come from a whitelist; HTML output is escaped; passwords live in .env / config.properties, not in Git."),
     ("Maintainability", "Layers: model → repository → service → UI. Database code is only in repository classes."),
-    ("Extensibility", "A new storage needs one new class implementing EmployeeRepository and one line in RepositoryFactory."),
+    ("Extensibility", "A new storage needs one new class implementing IEmployeeRepository and one line in RepositoryFactory."),
     ("Usability", "One-page interface, inline form errors, confirmation before deletion, toast messages, works on narrow screens."),
-    ("Testability", "Automated tests: 3 Java tests × 3 storages, 11 HTTP API tests."),
+    ("Testability", "Automated tests: 3 Java tests × 3 storages, 12 HTTP API tests."),
 ]
 
 TEST_JAVA = [
@@ -235,7 +237,7 @@ camelCase in MongoDB and JSON).</p>
 <section class="page-break">
 <h2>3. UML Class Diagram</h2>
 <p>The diagram shows the Java application. <code>Repository&lt;T, ID&gt;</code> is a generic CRUD contract;
-<code>EmployeeRepository</code> extends it with employee-specific queries. Three classes implement the
+<code>IEmployeeRepository</code> extends it with employee-specific queries. Three classes implement the
 interface. <code>EmployeeService</code> holds a reference of the interface type only, so it calls the same
 methods whatever object is behind the reference — this is the polymorphism required by criterion 2.</p>
 <figure>{svg("class-diagram.svg")}<figcaption>Figure 1. UML class diagram of the Java application</figcaption></figure>
@@ -253,34 +255,34 @@ TLS to the cloud instead of localhost, and only the connection string changes.</
 <ul>
   <li><b>Model</b> — <code>Employee</code> is a plain Java object with private fields, getters/setters and a
   copy constructor. It contains no database code.</li>
-  <li><b>Repository</b> — the interfaces <code>Repository&lt;T, ID&gt;</code> and <code>EmployeeRepository</code>
+  <li><b>Repository</b> — the interfaces <code>Repository&lt;T, ID&gt;</code> and <code>IEmployeeRepository</code>
   and their implementations. Driver exceptions (<code>SQLException</code>, <code>MongoException</code>) are
   wrapped into one unchecked <code>RepositoryException</code>, so upper layers do not depend on drivers.</li>
   <li><b>Service</b> — <code>EmployeeService</code> has the business rules: required fields, e-mail format and
   uniqueness, branch code format <code>AAA-00</code>, non-negative salary, no future hire date, raise limited
   to 0–50 %, payroll counts only active employees.</li>
-  <li><b>Client</b> — <code>Main</code>: console menu (11 operations) and a scripted demo.</li>
+  <li><b>Client</b> — <code>EmployeeRepositoryMain</code>: console menu (11 operations) and a scripted demo.</li>
 </ul>
 
 <h3>5.2 How switching works</h3>
 <p><code>RepositoryFactory.create(StorageType, AppConfig)</code> is the only place where the concrete
 classes are named. The type comes from <code>db.type</code> in <code>config.properties</code>, the
 <code>DB_TYPE</code> environment variable, the first program argument, or menu item 11 at runtime:</p>
-<pre><code>EmployeeRepository repository = RepositoryFactory.create(type, config); // Postgres, Mongo or memory
+<pre><code>IEmployeeRepository repository = RepositoryFactory.create(type, config); // Postgres, Mongo or memory
 EmployeeService service = new EmployeeService(repository);              // the same class every time
 service.hire(employee);                                                 // polymorphic call</code></pre>
 <p>Adding a fourth storage (for example MySQL) means writing one class that implements
-<code>EmployeeRepository</code> and adding one <code>case</code> to the factory; <code>EmployeeService</code>
-and <code>Main</code> stay unchanged (open/closed principle).</p>
+<code>IEmployeeRepository</code> and adding one <code>case</code> to the factory; <code>EmployeeService</code>
+and <code>EmployeeRepositoryMain</code> stay unchanged (open/closed principle).</p>
 
 <h3>5.3 PostgreSQL implementation</h3>
-<p><code>PostgresEmployeeRepository</code> uses JDBC with <code>PreparedStatement</code> for every query,
+<p><code>EmployeePostgresqlImplementation</code> uses JDBC with <code>PreparedStatement</code> for every query,
 <code>INSERT … RETURNING id</code> to get the generated key, and maps rows with one <code>mapRow</code> method.
 Money is <code>NUMERIC(12,2)</code> ↔ <code>BigDecimal</code>, so there are no rounding errors. The table has a
 <code>UNIQUE</code> e-mail, a <code>CHECK (salary &gt;= 0)</code> and indexes on department and branch.</p>
 
 <h3>5.4 MongoDB implementation</h3>
-<p><code>MongoEmployeeRepository</code> stores one document per employee. To keep numeric ids like in
+<p><code>EmployeeMongodbImplementation</code> stores one document per employee. To keep numeric ids like in
 PostgreSQL, the next id comes from a <code>counters</code> document with an atomic
 <code>findOneAndUpdate({{_id:"employees"}}, {{$inc:{{seq:1}}}})</code>. Department and e-mail searches use a
 case-insensitive collation. The <code>mongo-init.js</code> script creates the collection with a
@@ -355,7 +357,7 @@ npm start                       http://localhost:3000</code></pre>
 
 <h2>8. Conclusion</h2>
 <p>The project delivers the three required parts for the “Employee in a Banking System” topic. The Java
-application keeps all database code behind the <code>EmployeeRepository</code> interface; PostgreSQL, MongoDB
+application keeps all database code behind the <code>IEmployeeRepository</code> interface; PostgreSQL, MongoDB
 and an in-memory store are interchangeable through one factory and a configuration value, while the
 business rules in <code>EmployeeService</code> and the console client stay the same. Both databases hold the
 same ten-field employee record, and each enforces it with its own tools: SQL constraints in PostgreSQL,
@@ -386,7 +388,8 @@ with roles (HR vs. read-only), a link to a Branch entity, and pagination for lar
     subprocess.run([edge, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                     f"--print-to-pdf={pdf}", out.as_uri()], check=True,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    print("report.pdf written")
+    shutil.copyfile(pdf, DOCS / "MadiyarSeilkhan-creative-exam-report.pdf")
+    print("report.pdf + MadiyarSeilkhan-creative-exam-report.pdf written")
 
 
 if __name__ == "__main__":

@@ -9,7 +9,7 @@ import java.util.Optional;
  * Repository for {@link Employee}. The business logic ({@code EmployeeService})
  * depends only on this interface, never on PostgreSQL or MongoDB classes.
  */
-public interface EmployeeRepository extends Repository<Employee, Long>, AutoCloseable {
+public interface IEmployeeRepository extends Repository<Employee, Long>, AutoCloseable {
 
     /** All employees of one department (case-insensitive). */
     List<Employee> findByDepartment(String department);

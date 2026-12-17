@@ -2,8 +2,8 @@ package kz.nku.bank;
 
 import kz.nku.bank.config.AppConfig;
 import kz.nku.bank.model.Employee;
-import kz.nku.bank.repository.EmployeeRepository;
-import kz.nku.bank.repository.InMemoryEmployeeRepository;
+import kz.nku.bank.repository.IEmployeeRepository;
+import kz.nku.bank.repository.EmployeeInMemoryImplementation;
 import kz.nku.bank.repository.RepositoryFactory;
 import kz.nku.bank.repository.StorageType;
 import kz.nku.bank.service.EmployeeService;
@@ -25,11 +25,11 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class EmployeeServiceTest {
 
-    private EmployeeRepository repository;
+    private IEmployeeRepository repository;
 
     private EmployeeService serviceFor(StorageType type) {
         if (type == StorageType.MEMORY) {
-            repository = new InMemoryEmployeeRepository();
+            repository = new EmployeeInMemoryImplementation();
         } else {
             String wanted = System.getenv().getOrDefault("TEST_DB", "");
             Assumptions.assumeTrue(wanted.toLowerCase().contains(type.name().toLowerCase()),

@@ -216,8 +216,8 @@ def s4():
 def s5():
     s = base(5, "Switching the database = one setting")
     code_block(s, LEFT, Inches(1.65), Inches(6.2), Inches(3.9), [
-        "// Main.java — no database class here",
-        "EmployeeRepository repository =",
+        "// EmployeeRepositoryMain.java — no DB class",
+        "IEmployeeRepository repository =",
         "    RepositoryFactory.create(type, config);",
         "EmployeeService service =",
         "    new EmployeeService(repository);",
@@ -299,7 +299,7 @@ def s10():
          "Run on in-memory, local PostgreSQL and MongoDB Atlas.", big="9 / 9 passed, 0 skipped")
     card(s, LEFT + cw + Inches(0.4), Inches(1.7), cw, Inches(4.2), None, "Node.js · node:test",
          "Real Express app on an in-memory PostgreSQL built from the same schema; "
-         "checked again on real PostgreSQL with curl.", big="11 / 11 passed")
+         "checked again on real PostgreSQL with curl.", big="12 / 12 passed")
 
 
 def s11():

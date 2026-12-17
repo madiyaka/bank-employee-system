@@ -2,7 +2,7 @@ package kz.nku.bank;
 
 import kz.nku.bank.config.AppConfig;
 import kz.nku.bank.model.Employee;
-import kz.nku.bank.repository.EmployeeRepository;
+import kz.nku.bank.repository.IEmployeeRepository;
 import kz.nku.bank.repository.RepositoryException;
 import kz.nku.bank.repository.RepositoryFactory;
 import kz.nku.bank.repository.StorageType;
@@ -19,23 +19,23 @@ import java.util.Scanner;
  * <p>
  * Usage:
  * <pre>
- *   java ... kz.nku.bank.Main                 -> menu, storage from db.type
- *   java ... kz.nku.bank.Main mongo           -> menu on MongoDB
- *   java ... kz.nku.bank.Main postgres demo   -> scripted CRUD demo on PostgreSQL
+ *   java ... kz.nku.bank.EmployeeRepositoryMain                 -> menu, storage from db.type
+ *   java ... kz.nku.bank.EmployeeRepositoryMain mongo           -> menu on MongoDB
+ *   java ... kz.nku.bank.EmployeeRepositoryMain postgres demo   -> scripted CRUD demo on PostgreSQL
  * </pre>
- * This class never names PostgresEmployeeRepository or MongoEmployeeRepository:
- * it gets an {@link EmployeeRepository} from the factory and talks to the service.
+ * This class never names EmployeePostgresqlImplementation or EmployeeMongodbImplementation:
+ * it gets an {@link IEmployeeRepository} from the factory and talks to the service.
  *
  * @author Seilkhan Madiyar Kuanyshuly, ISU(US)-24-1-a
  */
-public class Main {
+public class EmployeeRepositoryMain {
 
     private final Scanner in = new Scanner(System.in);
     private final AppConfig config;
-    private EmployeeRepository repository;
+    private IEmployeeRepository repository;
     private EmployeeService service;
 
-    private Main(AppConfig config) {
+    private EmployeeRepositoryMain(AppConfig config) {
         this.config = config;
     }
 
@@ -44,7 +44,7 @@ public class Main {
         StorageType type = StorageType.parse(args.length > 0 ? args[0] : config.get("db.type"));
         boolean demo = args.length > 1 && args[1].equalsIgnoreCase("demo");
 
-        Main app = new Main(config);
+        EmployeeRepositoryMain app = new EmployeeRepositoryMain(config);
         try {
             app.connect(type);
             if (demo) {
@@ -65,7 +65,7 @@ public class Main {
 
     private void connect(StorageType type) {
         // Open the new storage first: if it fails, the program keeps working with the old one.
-        EmployeeRepository next = RepositoryFactory.create(type, config);
+        IEmployeeRepository next = RepositoryFactory.create(type, config);
         disconnect();
         repository = next;
         service = new EmployeeService(repository);   // the same service class for every storage

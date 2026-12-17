@@ -13,7 +13,8 @@ function createApp(repository) {
   app.use(express.static(path.join(__dirname, '..', 'public')));
 
   app.get('/health', (req, res) => res.json({ status: 'ok' }));
-  app.use('/items', itemsRouter(repository));
+  app.use("/items", itemsRouter(repository));      // path required by the exam task
+  app.use("/api/items", itemsRouter(repository));  // same API in the course style (/api/...)
 
   app.use((req, res) => res.status(404).json({ error: `No route ${req.method} ${req.path}` }));
 

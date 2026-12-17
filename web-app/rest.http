@@ -1,0 +1,43 @@
+### Retrieve all employees
+GET http://localhost:3000/items
+
+### Search / filter / sort
+GET http://localhost:3000/items?search=teller&department=Operations&active=true&sort=salary&order=desc
+
+### Find employee by id
+GET http://localhost:3000/items/1
+
+### Create (hire) an employee
+POST http://localhost:3000/items
+Content-Type: application/json
+
+{ "firstName": "Madiyar", "lastName": "Seilkhan", "email": "m.seilkhan@nkbank.kz",
+  "position": "Teller", "department": "Operations", "branchCode": "PTR-01", "salary": 350000 }
+
+### Full replacement (all fields required)
+PUT http://localhost:3000/items/7
+Content-Type: application/json
+
+{ "firstName": "Madiyar", "lastName": "Seilkhan", "email": "m.seilkhan@nkbank.kz",
+  "position": "Loan Officer", "department": "Lending", "branchCode": "PTR-02", "salary": 420000, "active": true }
+
+### Partial update (only sent fields change)
+PATCH http://localhost:3000/items/7
+Content-Type: application/json
+
+{ "active": false }
+
+### Delete
+DELETE http://localhost:3000/items/7
+
+### Invalid data -> 400
+POST http://localhost:3000/items
+Content-Type: application/json
+
+{ "firstName": "X", "email": "not-an-email", "salary": -5 }
+
+### Same API in the course style
+GET http://localhost:3000/api/items/1
+
+### Dashboard totals
+GET http://localhost:3000/items/stats

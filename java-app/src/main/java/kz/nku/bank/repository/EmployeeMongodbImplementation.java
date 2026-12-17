@@ -26,13 +26,13 @@ import java.util.concurrent.TimeUnit;
 import static com.mongodb.client.model.Filters.eq;
 
 /**
- * {@link EmployeeRepository} backed by the MongoDB collection {@code employees}.
+ * {@link IEmployeeRepository} backed by the MongoDB collection {@code employees}.
  * <p>
  * The numeric id is kept in {@code _id}. New ids come from the {@code counters}
  * collection with an atomic {@code $inc}, the usual MongoDB way to get
  * auto-increment ids like PostgreSQL SERIAL.
  */
-public class MongoEmployeeRepository implements EmployeeRepository {
+public class EmployeeMongodbImplementation implements IEmployeeRepository {
 
     /** Case-insensitive comparison for department / email look-ups. */
     private static final Collation CASE_INSENSITIVE =
@@ -42,7 +42,7 @@ public class MongoEmployeeRepository implements EmployeeRepository {
     private final MongoCollection<Document> employees;
     private final MongoCollection<Document> counters;
 
-    public MongoEmployeeRepository(String uri, String databaseName) {
+    public EmployeeMongodbImplementation(String uri, String databaseName) {
         try {
             MongoClientSettings settings = MongoClientSettings.builder()
                     .applyConnectionString(new ConnectionString(uri))
@@ -73,7 +73,7 @@ public class MongoEmployeeRepository implements EmployeeRepository {
     @Override
     public Optional<Employee> findById(Long id) {
         return wrap(() -> Optional.ofNullable(employees.find(eq("_id", id)).first())
-                .map(MongoEmployeeRepository::toEmployee));
+                .map(EmployeeMongodbImplementation::toEmployee));
     }
 
     @Override
@@ -91,7 +91,7 @@ public class MongoEmployeeRepository implements EmployeeRepository {
     public Optional<Employee> findByEmail(String email) {
         return wrap(() -> Optional.ofNullable(
                         employees.find(eq("email", email)).collation(CASE_INSENSITIVE).first())
-                .map(MongoEmployeeRepository::toEmployee));
+                .map(EmployeeMongodbImplementation::toEmployee));
     }
 
     @Override

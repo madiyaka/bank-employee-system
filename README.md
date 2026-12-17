@@ -48,7 +48,7 @@ $env:TEST_DB="postgres,mongo"; mvn test              # same tests on both real d
 ```
 
 Switching the database changes **only** `db.type` (or the first argument). `EmployeeService` and
-`Main` work with the `EmployeeRepository` interface and never mention a concrete database class;
+`EmployeeRepositoryMain` work with the `IEmployeeRepository` interface and never mention a concrete database class;
 menu item 11 switches storage while the program is running.
 
 ## 3. Web application
@@ -59,7 +59,7 @@ npm install
 copy .env.example .env      # set PGPASSWORD
 npm run db:init             # creates bankdb, the table and 6 sample employees
 npm start                   # http://localhost:3000
-npm test                    # 11 API tests (in-memory PostgreSQL, no setup needed)
+npm test                    # 12 API tests (in-memory PostgreSQL, no setup needed)
 npm run demo                # UI on an in-memory database, if PostgreSQL is not running
 ```
 

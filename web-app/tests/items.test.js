@@ -123,6 +123,12 @@ test('DELETE /items/:id removes the employee (204), then 404', async () => {
   assert.equal((await call('DELETE', '/items/7')).status, 404);
 });
 
+test('the same API is available at /api/items (course style)', async () => {
+  const r = await call('GET', '/api/items/1');
+  assert.equal(r.status, 200);
+  assert.equal(r.body.firstName, 'Aidos');
+});
+
 test('unknown routes return JSON 404 and the UI is served', async () => {
   assert.equal((await call('GET', '/nope')).status, 404);
   const page = await fetch(`${base}/`);
