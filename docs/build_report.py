@@ -11,7 +11,7 @@ import subprocess
 
 STUDENT_NAME = "Seilkhan Madiyar Kuanyshuly"
 STUDENT_ID = "10624227"
-GROUP = "ISU(US)-24-2-a"
+GROUP = "ISU(US)-24-1-a"
 COURSE_NAME = "Information and Communication Technologies"
 TOPIC_NO = 19
 TITLE = "Employee in a Banking System"

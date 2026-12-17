@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Employee in a Banking System — PostgreSQL schema
---  Author : Seilkhan Madiyar Kuanyshuly, ISU(US)-24-2-a
+--  Author : Seilkhan Madiyar Kuanyshuly, ISU(US)-24-1-a
 --  Usage  : psql -U postgres -c "CREATE DATABASE bankdb;"
 --           psql -U postgres -d bankdb -f database/postgres-schema.sql
 -- =====================================================================

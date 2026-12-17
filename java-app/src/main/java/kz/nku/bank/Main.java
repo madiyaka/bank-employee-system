@@ -26,7 +26,7 @@ import java.util.Scanner;
  * This class never names PostgresEmployeeRepository or MongoEmployeeRepository:
  * it gets an {@link EmployeeRepository} from the factory and talks to the service.
  *
- * @author Seilkhan Madiyar Kuanyshuly, ISU(US)-24-2-a
+ * @author Seilkhan Madiyar Kuanyshuly, ISU(US)-24-1-a
  */
 public class Main {
 

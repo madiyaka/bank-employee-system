@@ -1,6 +1,6 @@
 // =====================================================================
 //  Employee in a Banking System — MongoDB collection setup
-//  Author : Seilkhan Madiyar Kuanyshuly, ISU(US)-24-2-a
+//  Author : Seilkhan Madiyar Kuanyshuly, ISU(US)-24-1-a
 //  Usage  : mongosh "mongodb://localhost:27017" database/mongo-init.js
 //           (or paste into mongosh connected to your Atlas cluster)
 // =====================================================================

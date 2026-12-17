@@ -47,7 +47,7 @@ ul, ol { margin: 0 0 8pt; padding-left: 20pt; }
   <table class="info">
     <tr><td>Student:</td><td><b>Seilkhan Madiyar Kuanyshuly</b></td></tr>
     <tr><td>Student ID:</td><td>10624227</td></tr>
-    <tr><td>Group:</td><td>ISU(US)-24-2-a</td></tr>
+    <tr><td>Group:</td><td>ISU(US)-24-1-a</td></tr>
     <tr><td>Course:</td><td>Information and Communication Technologies</td></tr>
     <tr><td>Chairman:</td><td>Celal Ceken</td></tr>
     <tr><td>Submitted:</td><td>December 2026</td></tr>
@@ -489,7 +489,7 @@ with roles (HR vs. read-only), a link to a Branch entity, and pagination for lar
 <h2>Appendix A. Source Code</h2>
 <h3 class="file">A.1 &nbsp;database/postgres-schema.sql</h3><pre><code>-- =====================================================================
 --  Employee in a Banking System — PostgreSQL schema
---  Author : Seilkhan Madiyar Kuanyshuly, ISU(US)-24-2-a
+--  Author : Seilkhan Madiyar Kuanyshuly, ISU(US)-24-1-a
 --  Usage  : psql -U postgres -c &quot;CREATE DATABASE bankdb;&quot;
 --           psql -U postgres -d bankdb -f database/postgres-schema.sql
 -- =====================================================================
@@ -522,7 +522,7 @@ INSERT INTO employees (first_name, last_name, email, position, department, branc
 </code></pre>
 <h3 class="file">A.2 &nbsp;database/mongo-init.js</h3><pre><code>// =====================================================================
 //  Employee in a Banking System — MongoDB collection setup
-//  Author : Seilkhan Madiyar Kuanyshuly, ISU(US)-24-2-a
+//  Author : Seilkhan Madiyar Kuanyshuly, ISU(US)-24-1-a
 //  Usage  : mongosh &quot;mongodb://localhost:27017&quot; database/mongo-init.js
 //           (or paste into mongosh connected to your Atlas cluster)
 // =====================================================================
@@ -1538,7 +1538,7 @@ import java.util.Scanner;
  * This class never names PostgresEmployeeRepository or MongoEmployeeRepository:
  * it gets an {@link EmployeeRepository} from the factory and talks to the service.
  *
- * @author Seilkhan Madiyar Kuanyshuly, ISU(US)-24-2-a
+ * @author Seilkhan Madiyar Kuanyshuly, ISU(US)-24-1-a
  */
 public class Main {
 

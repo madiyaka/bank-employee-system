@@ -5,7 +5,7 @@ About 600 words; at a calm pace that is 4½–5 minutes. Slide numbers are in br
 ---
 
 **[1] Title**
-Good afternoon. My name is Madiyar Seilkhan, group ISU(US)-24-2-a. My topic is number nineteen,
+Good afternoon. My name is Madiyar Seilkhan, group ISU(US)-24-1-a. My topic is number nineteen,
 "Employee in a Banking System".
 
 **[2] Task**

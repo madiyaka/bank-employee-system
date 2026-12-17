@@ -1,6 +1,6 @@
 # Employee in a Banking System
 
-ICT creative exam project, topic №19 — **Seilkhan Madiyar Kuanyshuly**, group ISU(US)-24-2-a,
+ICT creative exam project, topic №19 — **Seilkhan Madiyar Kuanyshuly**, group ISU(US)-24-1-a,
 Manash Kozybayev North Kazakhstan University.
 
 | Part | Technology | Folder |

@@ -21,7 +21,7 @@ SLIDES = [
   <p class="kicker">ICT creative exam · Topic №19</p>
   <h1>Employee in a<br>Banking System</h1>
   <p class="lead">Java Repository Pattern on PostgreSQL &amp; MongoDB<br>Node.js REST service with a web CRUD interface</p>
-  <p class="who"><b>Seilkhan Madiyar Kuanyshuly</b><br>ISU(US)-24-2-a · NKU named after M. Kozybayev · Petropavl 2026</p>
+  <p class="who"><b>Seilkhan Madiyar Kuanyshuly</b><br>ISU(US)-24-1-a · NKU named after M. Kozybayev · Petropavl 2026</p>
 </section>""",
     # 2
     """<section>
